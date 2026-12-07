@@ -6,14 +6,14 @@
 <title>RZX Mining — Game Simulator</title>
 <style>
   :root{
-    --langit:#101736; --panel:#232c5e; --panel2:#2b3570; --garis:#0b1030;
-    --teks:#ffffff; --redup:#aeb9e8; --cyan:#35c4ff; --kuning:#ffc93c; --hijau:#4be07a;
-    --oranye:#ff9a3c; --pink:#ff7eb0; --merah:#ff5d73; --krim:#fff3d6;
+    --langit:#0b0f2a; --panel:#232b5e; --panel2:#2d3780; --garis:#060927;
+    --teks:#ffffff; --redup:#aeb9e8; --cyan:#3fd2ff; --kuning:#ffd23c; --hijau:#51e884;
+    --oranye:#ff9a3c; --pink:#ff7eb0; --merah:#ff5d73; --krim:#fff3d6; --ungu:#b388ff;
   }
   *{margin:0;padding:0;box-sizing:border-box}
   body{
     background:
-      radial-gradient(900px 420px at 50% -140px,#2a3a8f 0%,transparent 60%),
+      radial-gradient(1000px 480px at 50% -160px,#2c3c96 0%,transparent 60%),
       radial-gradient(rgba(255,255,255,.05) 1.5px, transparent 1.6px) 0 0/22px 22px,
       var(--langit);
     color:var(--teks);
@@ -21,79 +21,117 @@
     padding:14px 12px 30px; max-width:1360px; margin:0 auto;
   }
   /* ---------- HUD ala game ---------- */
-  .hud{display:flex;gap:10px;flex-wrap:wrap;align-items:stretch;margin-bottom:14px}
+  .hud{display:flex;gap:10px;flex-wrap:wrap;align-items:stretch;margin-bottom:12px}
   .logo{
-    background:linear-gradient(180deg,#2e3d94,#1c2658);border:3px solid var(--garis);border-radius:18px;
-    box-shadow:0 4px 0 var(--garis);padding:8px 16px 10px;display:flex;flex-direction:column;justify-content:center;min-width:170px;
+    background:linear-gradient(180deg,#37479f,#1a2456);border:3px solid var(--garis);border-radius:18px;
+    box-shadow:0 4px 0 var(--garis),0 0 22px rgba(63,210,255,.22);padding:8px 16px 10px;display:flex;flex-direction:column;justify-content:center;min-width:180px;
   }
   .logo .rzx{font-size:30px;font-weight:900;letter-spacing:1px;color:#fff;line-height:1;text-shadow:0 3px 0 #0b1030}
   .logo .rzx span{color:var(--cyan)}
   .logo .tag{margin-top:5px;background:var(--hijau);color:#0b2e16;font-size:10px;font-weight:900;letter-spacing:1.2px;
     border-radius:999px;padding:2.5px 9px;align-self:flex-start;border:2px solid var(--garis)}
+  .logo .lvl{margin-top:6px;font-size:12px;font-weight:900;color:var(--kuning);letter-spacing:.5px;text-shadow:0 2px 0 rgba(11,16,48,.7)}
+  .logo .lvl .bintang{color:#525c94;letter-spacing:2px}
+  .logo .lvl .bintang .isi{color:var(--kuning);text-shadow:0 0 8px rgba(255,210,60,.8)}
   .pil{
     flex:1 1 150px;background:linear-gradient(180deg,var(--panel2),var(--panel));border:3px solid var(--garis);border-radius:18px;
     box-shadow:0 4px 0 var(--garis);padding:9px 14px;display:flex;align-items:center;gap:11px;min-width:150px;
   }
   .pil .ikon{width:42px;height:42px;flex:none;border-radius:50%;border:3px solid var(--garis);display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:900}
-  .ikon.koin{background:radial-gradient(circle at 35% 30%,#ffe98a,var(--kuning) 65%,#e8a812);color:#7a5200}
-  .ikon.power{background:radial-gradient(circle at 35% 30%,#a8ecff,var(--cyan) 65%,#1d8fd0);color:#063a55}
+  .ikon.koin{background:radial-gradient(circle at 35% 30%,#fff3a0,var(--kuning) 65%,#e8a812);color:#7a5200;animation:putarKoin 4.5s ease-in-out infinite}
+  @keyframes putarKoin{0%,100%{transform:rotateY(0deg)}50%{transform:rotateY(180deg) scale(1.08)}}
   .ikon.miner{background:radial-gradient(circle at 35% 30%,#c4ffd9,var(--hijau) 65%,#22a354);color:#0b2e16}
   .ikon.jam{background:radial-gradient(circle at 35% 30%,#e3d5ff,#9a7bff 65%,#6a48d8);color:#fff;font-size:16px}
   .pil .label{font-size:10px;text-transform:uppercase;letter-spacing:1.4px;color:var(--redup);font-weight:900}
   .pil .nilai{font-size:19px;font-weight:900;line-height:1.15;text-shadow:0 2px 0 rgba(11,16,48,.7)}
   .pil .kaki{font-size:11px;color:var(--hijau);font-weight:700}
-  /* ---------- Tata letak utama ---------- */
-  .utama{display:grid;grid-template-columns:302px minmax(0,1fr) 322px;gap:14px;align-items:start}
-  @media (max-width:1120px){ .utama{grid-template-columns:1fr} }
+  /* ---------- Panel POWER ---------- */
+  .powerPanel{
+    display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin-bottom:12px;
+    background:linear-gradient(180deg,#2b3f8f,#1b2450);border:3px solid #0e5f6e;border-radius:20px;
+    box-shadow:0 5px 0 var(--garis),0 0 26px rgba(63,210,255,.18);padding:14px 18px;
+  }
+  .powerPanel .ppLabel{font-size:13px;font-weight:900;letter-spacing:2px;color:var(--ungu);text-shadow:0 2px 0 rgba(11,16,48,.7)}
+  .powerPanel .ppTotal{font-size:37px;font-weight:900;line-height:1.05;color:#fff;text-shadow:0 3px 0 rgba(11,16,48,.75)}
+  .powerPanel .ppTotal span{color:var(--kuning)}
+  .powerPanel .ppSub{font-size:11.5px;color:var(--redup);font-weight:700}
+  .ppGrid{display:flex;gap:10px;flex-wrap:wrap;margin-left:auto}
+  .ppGrid .sel{background:rgba(9,13,38,.55);border:2.5px solid var(--garis);border-radius:14px;padding:8px 13px;min-width:128px}
+  .ppGrid .sel span{display:block;font-size:9.5px;font-weight:900;text-transform:uppercase;letter-spacing:1.1px;color:var(--redup)}
+  .ppGrid .sel b{font-size:16.5px;font-weight:900;color:#fff}
+  /* ---------- Bar baterai payout ---------- */
+  .bateraiBungkus{display:flex;align-items:center;gap:0;margin-bottom:14px}
+  .baterai{position:relative;flex:1;height:46px;border:3px solid var(--garis);border-radius:13px;background:#101736;overflow:hidden;box-shadow:0 4px 0 var(--garis)}
+  .bateraiIsi{height:100%;width:0%;background:repeating-linear-gradient(115deg,#51e884 0 18px,#35cf68 18px 36px);transition:width .8s ease;box-shadow:inset 0 0 18px rgba(255,255,255,.25)}
+  .bateraiTeks{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:16.5px;letter-spacing:.6px;color:#fff;text-shadow:0 2px 0 rgba(11,16,48,.85);padding:0 8px;text-align:center}
+  .bateraiKepala{flex:none;width:11px;height:24px;background:#101736;border:3px solid var(--garis);border-left:0;border-radius:0 7px 7px 0}
+  /* ---------- Ruangan rak ala game ---------- */
+  .ruangRak{
+    position:relative;border:3px solid var(--garis);border-radius:20px;overflow:hidden;box-shadow:0 5px 0 var(--garis);
+    padding:16px 12px 20px;margin-bottom:14px;
+    background:
+      linear-gradient(180deg,#232c52 0%,#1b2244 76%,#3d3230 76.2%,#2b2320 100%);
+  }
+  .ruangRak::before{content:'';position:absolute;left:0;right:0;top:0;height:76%;
+    background:radial-gradient(rgba(255,255,255,.09) 1.5px, transparent 1.6px) 0 0/26px 26px;pointer-events:none}
+  .ruangRak h2{position:relative;font-size:17px;font-weight:900;letter-spacing:.6px;margin:0 2px 12px;color:#fff;text-shadow:0 2px 0 rgba(11,16,48,.8)}
+  .ruangRak h2 .kuning{color:var(--kuning)}
+  .gridRak{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  @media (max-width:900px){ .gridRak{grid-template-columns:repeat(2,1fr)} }
+  .rakKartu{background:linear-gradient(180deg,#39406b,#272d52);border:3px solid var(--garis);border-radius:14px;padding:7px 5px 9px;box-shadow:0 4px 0 var(--garis)}
+  .rakKartu svg{width:100%;height:auto;display:block}
+  .koinTerbang{position:absolute;top:-34px;width:26px;height:26px;border-radius:50%;pointer-events:none;z-index:5;
+    background:radial-gradient(circle at 35% 30%,#fff3a0,var(--kuning) 62%,#d9930d);border:2px solid #a86e00;
+    color:#7a5200;font-weight:900;font-size:14px;display:flex;align-items:center;justify-content:center;
+    box-shadow:0 3px 8px rgba(0,0,0,.4);animation:jatuh linear infinite;opacity:0}
+  @keyframes jatuh{0%{transform:translateY(0) rotate(0deg);opacity:0}8%{opacity:.95}82%{opacity:.9}100%{transform:translateY(640px) rotate(330deg);opacity:0}}
+  /* animasi SVG bersama */
+  .kipas{transform-box:fill-box;transform-origin:center;animation:putar 1.6s linear infinite}
+  @keyframes putar{to{transform:rotate(360deg)}}
+  .ringRGB{animation:denyutRing 2.6s ease-in-out infinite}
+  @keyframes denyutRing{0%,100%{opacity:1}50%{opacity:.55}}
+  .ledkedip{animation:kedip 1.5s ease-in-out infinite}
+  @keyframes kedip{0%,100%{opacity:1}50%{opacity:.2}}
+  .mata{transform-box:fill-box;transform-origin:center;animation:kedipMata 4.8s infinite}
+  @keyframes kedipMata{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
+  .denyut{animation:denyut 1.6s ease-in-out infinite}
+  @keyframes denyut{0%,100%{opacity:1}50%{opacity:.35}}
+  .zzzT{animation:naik 2.2s ease-in-out infinite}
+  @keyframes naik{0%{transform:translateY(3px);opacity:.35}50%{transform:translateY(-5px);opacity:1}100%{transform:translateY(3px);opacity:.35}}
+  /* ---------- Tata letak bawah ---------- */
+  .utama2{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+  @media (max-width:900px){ .utama2{grid-template-columns:1fr} }
   .kotak{background:linear-gradient(180deg,var(--panel2),var(--panel));border:3px solid var(--garis);border-radius:20px;box-shadow:0 5px 0 var(--garis);padding:14px}
   .kotak h2{font-size:16px;font-weight:900;letter-spacing:.6px;margin-bottom:11px;color:#fff;text-shadow:0 2px 0 rgba(11,16,48,.7)}
   .kotak h2 .kuning{color:var(--kuning)}
   /* ---------- Daftar miner ala kartu karakter ---------- */
-  .daftar{display:flex;flex-direction:column;gap:9px;max-height:640px;overflow-y:auto;padding-right:2px}
+  .daftar{display:flex;flex-direction:column;gap:9px;max-height:760px;overflow-y:auto;padding-right:2px}
   .daftar::-webkit-scrollbar{width:8px}.daftar::-webkit-scrollbar-thumb{background:#46539c;border-radius:6px}
-  .kartu{display:flex;gap:10px;align-items:center;background:linear-gradient(180deg,#313d85,#252d63);border:3px solid var(--garis);border-radius:16px;padding:8px 10px;box-shadow:0 3px 0 var(--garis)}
+  .kartu{display:flex;gap:10px;align-items:center;background:linear-gradient(180deg,#35429a,#252d63);border:3px solid var(--garis);border-radius:16px;padding:8px 10px;box-shadow:0 3px 0 var(--garis)}
   .kartu.mati{filter:grayscale(.65) brightness(.62)}
-  .kartu svg{width:46px;height:46px;flex:none}
+  .kartu svg{width:48px;height:48px;flex:none}
   .kartu .isi{flex:1;min-width:0}
   .kartu .nama{font-weight:900;font-size:14.5px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
   .lencana{font-size:9px;font-weight:900;letter-spacing:.8px;padding:2px 7px;border-radius:999px;border:2px solid var(--garis)}
   .lencana.on{background:var(--hijau);color:#0b2e16}
   .lencana.off{background:var(--merah);color:#fff}
-  .kartu .rzx{font-size:10.5px;color:var(--kuning);font-weight:900;letter-spacing:.8px}
+  .lencana.lvl{background:var(--ungu);color:#1d0b38}
+  .kartu .rzx{font-size:10.5px;color:var(--kuning);font-weight:900;letter-spacing:.6px;margin-top:1px}
   .energi{height:11px;background:#12183d;border:2px solid var(--garis);border-radius:999px;overflow:hidden;margin-top:5px}
-  .energi>i{display:block;height:100%;background:linear-gradient(90deg,#2fbf5a,var(--hijau));border-radius:999px;transition:width .8s ease}
-  .kartu .bawah{display:flex;justify-content:space-between;font-size:11px;color:var(--redup);font-weight:700;margin-top:4px}
+  .energi>i{display:block;height:100%;background:linear-gradient(90deg,#2fbf5a,var(--hijau));border-radius:999px;transition:width .8s ease;position:relative;overflow:hidden}
+  .energi>i::after,.barmisi>i::after{content:'';position:absolute;top:0;bottom:0;width:38%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);animation:geser 2.2s linear infinite}
+  @keyframes geser{from{transform:translateX(-110%)}to{transform:translateX(280%)}}
+  .kartu .bawah{display:flex;justify-content:space-between;gap:6px;font-size:11px;color:var(--redup);font-weight:700;margin-top:4px;flex-wrap:wrap}
   .kartu .bawah b{color:#fff}
   .kartu .bawah .hash{color:var(--kuning)}
-  /* ---------- Adegan ruangan ---------- */
-  .adegan{position:relative;border:3px solid var(--garis);border-radius:20px;overflow:hidden;box-shadow:0 5px 0 var(--garis);background:#17384a}
-  .adegan svg.latar{width:100%;display:block}
-  .kipas{transform-box:fill-box;transform-origin:center;animation:putar 2.6s linear infinite}
-  .kipas.lambat{animation-duration:4.2s}
-  @keyframes putar{to{transform:rotate(360deg)}}
-  .ledkedip{animation:kedip 1.5s ease-in-out infinite}
-  @keyframes kedip{0%,100%{opacity:1}50%{opacity:.25}}
-  .kar-grid{position:absolute;left:1.5%;right:1.5%;bottom:2.5%;display:grid;grid-template-columns:repeat(7,1fr);gap:6px 2px}
-  .kar{text-align:center;animation:bob 2.4s ease-in-out infinite alternate}
-  .kar:nth-child(3n){animation-delay:.5s}.kar:nth-child(4n){animation-delay:1.1s}.kar:nth-child(5n){animation-delay:.8s}
-  @keyframes bob{from{transform:translateY(0)}to{transform:translateY(-3.5px)}}
-  .kar .wajah{width:72%;max-width:76px;margin:0 auto;filter:drop-shadow(0 5px 4px rgba(0,0,0,.45))}
-  .kar .wajah svg{width:100%;height:auto;display:block}
-  .kar .chip{display:inline-block;margin-top:2px;background:rgba(9,13,38,.88);border:2px solid var(--cyan);border-radius:999px;padding:2px 8px 3px;line-height:1.25}
-  .kar .chip .nm{font-size:11px;font-weight:900;color:#fff;display:block;white-space:nowrap}
-  .kar .chip .hs{font-size:10px;font-weight:900;color:var(--kuning);display:block;white-space:nowrap}
-  .kar.tidur{animation:none;filter:grayscale(.7) brightness(.55)}
-  .kar .zzz{display:none;font-weight:900;color:#bcd2ff;font-size:14px;animation:naik 2s ease-in-out infinite}
-  .kar.tidur .zzz{display:block}
-  @keyframes naik{0%{transform:translateY(2px);opacity:.4}50%{transform:translateY(-4px);opacity:1}100%{transform:translateY(2px);opacity:.4}}
-  @media (max-width:640px){ .kar .chip .nm{font-size:8.5px} .kar .chip .hs{font-size:8px} .kar .chip{padding:1px 5px 2px} }
+  .kartu .detak{font-size:10px;color:var(--redup);font-weight:700;margin-top:2px}
   /* ---------- Panel misi payout ---------- */
-  .misi{background:linear-gradient(180deg,#ffb03a,var(--oranye));border:3px solid var(--garis);border-radius:20px;box-shadow:0 5px 0 var(--garis);padding:14px;color:#3a2403}
+  .misi{background:linear-gradient(180deg,#ffb03a,var(--oranye));border:3px solid var(--garis);border-radius:20px;box-shadow:0 5px 0 var(--garis),0 0 24px rgba(255,154,60,.3);padding:14px;color:#3a2403}
   .misi h2{font-size:17px;font-weight:900;letter-spacing:.5px;color:#5b2d00;text-shadow:0 1px 0 rgba(255,255,255,.35);margin-bottom:11px}
   .submisi{background:var(--krim);border:3px solid var(--garis);border-radius:16px;padding:11px 13px;margin-bottom:11px;box-shadow:0 3px 0 var(--garis)}
   .submisi .label{font-size:10.5px;font-weight:900;text-transform:uppercase;letter-spacing:1.2px;color:#9a6a1c}
   .barmisi{height:20px;background:#fff;border:3px solid var(--garis);border-radius:999px;overflow:hidden;margin:7px 0 5px}
-  .barmisi>i{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--kuning),#7ed957);transition:width .8s ease}
+  .barmisi>i{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--kuning),#7ed957);transition:width .8s ease;position:relative;overflow:hidden}
   .persen{font-size:30px;font-weight:900;color:#2e7d1e;line-height:1}
   .hitung{font-size:21px;font-weight:900;color:#7a2dff;letter-spacing:.3px}
   .kecil{font-size:12.5px;color:#6b4d16;font-weight:700}
@@ -123,14 +161,11 @@
   <div class="logo">
     <div class="rzx">⛏ ROZ<span>RX</span></div>
     <div class="tag">RZX MINING • GAME SIMULATOR</div>
+    <div class="lvl">⭐ <span id="lvlKeluarga">Lv. —</span> <span class="bintang" id="bintangKeluarga"></span></div>
   </div>
   <div class="pil">
     <div class="ikon koin">X</div>
     <div><div class="label">Saldo XMR</div><div class="nilai" id="hudSaldo">…</div><div class="kaki" id="hudLaju">memuat…</div></div>
-  </div>
-  <div class="pil">
-    <div class="ikon power">⚡</div>
-    <div><div class="label">Total Power / Hashrate</div><div class="nilai" id="hudPower">…</div><div class="kaki" style="color:var(--cyan)">hashrate keluarga sesaat</div></div>
   </div>
   <div class="pil">
     <div class="ikon miner">✓</div>
@@ -142,79 +177,47 @@
   </div>
 </div>
 
-<div class="utama">
+<!-- ===== Panel POWER keluarga ===== -->
+<div class="powerPanel">
+  <div>
+    <div class="ppLabel">⚡ MY POWER — KELUARGA RZX</div>
+    <div class="ppTotal" id="powerTotal">…</div>
+    <div class="ppSub">total hashrate keluarga sesaat</div>
+  </div>
+  <div class="ppGrid">
+    <div class="sel"><span>Rata-rata 1 jam</span><b id="powerAvg1">…</b></div>
+    <div class="sel"><span>Rata-rata 24 jam</span><b id="powerAvg24">…</b></div>
+    <div class="sel"><span>Miner online</span><b id="powerOnline">…</b></div>
+    <div class="sel"><span>Total shares</span><b id="powerShares">…</b></div>
+  </div>
+</div>
+
+<!-- ===== Bar baterai payout ===== -->
+<div class="bateraiBungkus">
+  <div class="baterai">
+    <div class="bateraiIsi" id="bateraiIsi"></div>
+    <div class="bateraiTeks" id="bateraiTeks">🔋 PAYOUT …</div>
+  </div>
+  <div class="bateraiKepala"></div>
+</div>
+
+<!-- ===== Ruangan rak miner ===== -->
+<div class="ruangRak" id="ruangRak">
+  <h2>🏭 RUANG MINING — <span class="kuning">RAK KELUARGA RZX</span></h2>
+  <div class="gridRak" id="gridRak"></div>
+  <div class="koinTerbang" style="left:10%;animation-duration:8s;animation-delay:.6s">X</div>
+  <div class="koinTerbang" style="left:31%;animation-duration:10s;animation-delay:3s;width:20px;height:20px;font-size:11px">X</div>
+  <div class="koinTerbang" style="left:52%;animation-duration:9s;animation-delay:5s">X</div>
+  <div class="koinTerbang" style="left:71%;animation-duration:11s;animation-delay:1.8s;width:22px;height:22px;font-size:12px">X</div>
+  <div class="koinTerbang" style="left:88%;animation-duration:8.6s;animation-delay:4.2s;width:19px;height:19px;font-size:10px">X</div>
+  <div class="koinTerbang" style="left:42%;animation-duration:12s;animation-delay:7s;width:17px;height:17px;font-size:9px">X</div>
+</div>
+
+<div class="utama2">
   <!-- ===== Daftar miner ala kartu karakter ===== -->
   <div class="kotak">
     <h2>🐾 DAFTAR <span class="kuning">MINER</span></h2>
     <div class="daftar" id="daftarMiner"><p style="color:var(--redup);font-size:13px;font-weight:700">Memuat miner…</p></div>
-  </div>
-
-  <!-- ===== Adegan ruangan mining ===== -->
-  <div class="adegan">
-    <svg class="latar" viewBox="0 0 800 520" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
-      <defs>
-        <linearGradient id="dinding" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#1d4b63"/><stop offset="1" stop-color="#14303f"/>
-        </linearGradient>
-        <linearGradient id="lantai" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#2b6f7e"/><stop offset="1" stop-color="#1a4453"/>
-        </linearGradient>
-        <pattern id="ubin" width="64" height="36" patternUnits="userSpaceOnUse">
-          <path d="M32 2 L62 18 L32 34 L2 18 Z" fill="none" stroke="#3d8b9c" stroke-width="1.4"/>
-        </pattern>
-      </defs>
-      <rect x="0" y="0" width="800" height="240" fill="url(#dinding)"/>
-      <polygon points="0,240 800,240 800,520 0,520" fill="url(#lantai)"/>
-      <polygon points="0,240 800,240 800,520 0,520" fill="url(#ubin)" opacity=".55"/>
-      <!-- pipa dinding -->
-      <path d="M0 52 H800 M0 78 H800" stroke="#0f2733" stroke-width="10" opacity=".55"/>
-      <path d="M0 52 H800" stroke="#3d8b9c" stroke-width="3" opacity=".6"/>
-      <!-- neon sign -->
-      <g font-family="Arial Rounded MT Bold, Arial, sans-serif" font-weight="900">
-        <rect x="286" y="26" width="228" height="46" rx="12" fill="rgba(10,16,40,.55)" stroke="#ff7eb0" stroke-width="3"/>
-        <text x="400" y="58" text-anchor="middle" font-size="25" fill="#ffd7ec">MINING BAY</text>
-        <rect x="596" y="92" width="150" height="36" rx="10" fill="rgba(10,16,40,.55)" stroke="#35c4ff" stroke-width="3"/>
-        <text x="671" y="117" text-anchor="middle" font-size="19" fill="#c9efff">RZX ZONE</text>
-      </g>
-      <!-- rak rig kiri -->
-      <g>
-        <rect x="36" y="104" width="196" height="118" rx="12" fill="#10182e" stroke="#0b1030" stroke-width="3"/>
-        <rect x="50" y="116" width="80" height="80" rx="10" fill="#1a2447"/>
-        <rect x="140" y="116" width="80" height="80" rx="10" fill="#1a2447"/>
-        <g class="kipas"><circle cx="90" cy="156" r="30" fill="#28355f"/><path d="M90 156 L90 130 A26 26 0 0 1 112 169 Z M90 156 L112 169 A26 26 0 0 1 68 169 Z M90 156 L68 169 A26 26 0 0 1 90 130 Z" fill="#b388ff"/><circle cx="90" cy="156" r="7" fill="#0b1030"/></g>
-        <g class="kipas lambat"><circle cx="180" cy="156" r="30" fill="#28355f"/><path d="M180 156 L180 130 A26 26 0 0 1 202 169 Z M180 156 L202 169 A26 26 0 0 1 158 169 Z M180 156 L158 169 A26 26 0 0 1 180 130 Z" fill="#35c4ff"/><circle cx="180" cy="156" r="7" fill="#0b1030"/></g>
-        <circle class="ledkedip" cx="56" cy="208" r="4" fill="#4be07a"/><circle class="ledkedip" cx="72" cy="208" r="4" fill="#ff7eb0" style="animation-delay:.4s"/><circle class="ledkedip" cx="88" cy="208" r="4" fill="#ffc93c" style="animation-delay:.8s"/>
-        <rect x="120" y="86" width="86" height="24" rx="6" fill="#0b1030"/><text x="163" y="103" text-anchor="middle" font-size="13" font-weight="900" fill="#fff" font-family="Arial, sans-serif">RIG-01</text>
-      </g>
-      <!-- rak rig kanan -->
-      <g>
-        <rect x="568" y="104" width="196" height="118" rx="12" fill="#10182e" stroke="#0b1030" stroke-width="3"/>
-        <rect x="582" y="116" width="80" height="80" rx="10" fill="#1a2447"/>
-        <rect x="672" y="116" width="80" height="80" rx="10" fill="#1a2447"/>
-        <g class="kipas lambat"><circle cx="622" cy="156" r="30" fill="#28355f"/><path d="M622 156 L622 130 A26 26 0 0 1 644 169 Z M622 156 L644 169 A26 26 0 0 1 600 169 Z M622 156 L600 169 A26 26 0 0 1 622 130 Z" fill="#ff9a3c"/><circle cx="622" cy="156" r="7" fill="#0b1030"/></g>
-        <g class="kipas"><circle cx="712" cy="156" r="30" fill="#28355f"/><path d="M712 156 L712 130 A26 26 0 0 1 734 169 Z M712 156 L734 169 A26 26 0 0 1 690 169 Z M712 156 L690 169 A26 26 0 0 1 712 130 Z" fill="#4be07a"/><circle cx="712" cy="156" r="7" fill="#0b1030"/></g>
-        <circle class="ledkedip" cx="588" cy="208" r="4" fill="#35c4ff" style="animation-delay:.2s"/><circle class="ledkedip" cx="604" cy="208" r="4" fill="#4be07a" style="animation-delay:.6s"/><circle class="ledkedip" cx="620" cy="208" r="4" fill="#ff5d73" style="animation-delay:1s"/>
-        <rect x="652" y="86" width="86" height="24" rx="6" fill="#0b1030"/><text x="695" y="103" text-anchor="middle" font-size="13" font-weight="900" fill="#fff" font-family="Arial, sans-serif">RIG-02</text>
-      </g>
-      <!-- rak rig tengah -->
-      <g>
-        <rect x="302" y="118" width="196" height="104" rx="12" fill="#10182e" stroke="#0b1030" stroke-width="3"/>
-        <rect x="316" y="130" width="76" height="72" rx="10" fill="#1a2447"/>
-        <rect x="402" y="130" width="76" height="72" rx="10" fill="#1a2447"/>
-        <g class="kipas"><circle cx="354" cy="166" r="27" fill="#28355f"/><path d="M354 166 L354 143 A23 23 0 0 1 374 178 Z M354 166 L374 178 A23 23 0 0 1 334 178 Z M354 166 L334 178 A23 23 0 0 1 354 143 Z" fill="#ff7eb0"/><circle cx="354" cy="166" r="6" fill="#0b1030"/></g>
-        <g class="kipas"><circle cx="440" cy="166" r="27" fill="#28355f"/><path d="M440 166 L440 143 A23 23 0 0 1 460 178 Z M440 166 L460 178 A23 23 0 0 1 420 178 Z M440 166 L420 178 A23 23 0 0 1 440 143 Z" fill="#ffc93c"/><circle cx="440" cy="166" r="6" fill="#0b1030"/></g>
-        <circle class="ledkedip" cx="322" cy="212" r="3.6" fill="#4be07a" style="animation-delay:.3s"/><circle class="ledkedip" cx="337" cy="212" r="3.6" fill="#35c4ff" style="animation-delay:.9s"/>
-        <rect x="358" y="98" width="86" height="24" rx="6" fill="#0b1030"/><text x="401" y="115" text-anchor="middle" font-size="13" font-weight="900" fill="#fff" font-family="Arial, sans-serif">RIG-03</text>
-      </g>
-      <!-- boks + tanaman -->
-      <g>
-        <rect x="52" y="428" width="62" height="48" rx="6" fill="#8a5a2b" stroke="#0b1030" stroke-width="3"/>
-        <path d="M52 446 h62 M83 428 v48" stroke="#0b1030" stroke-width="2.5" opacity=".5"/>
-        <path d="M690 452 q6 -22 22 -26 q-2 16 -12 24 q14 -4 24 4 q-16 8 -30 2z" fill="#3fae5f"/>
-        <rect x="694" y="452" width="42" height="28" rx="5" fill="#c9542e" stroke="#0b1030" stroke-width="3"/>
-      </g>
-    </svg>
-    <div class="kar-grid" id="adeganKarakter"></div>
   </div>
 
   <!-- ===== Panel misi payout ===== -->
@@ -227,14 +230,21 @@
       </div>
       <div class="barmisi"><i id="barPayout"></i></div>
       <p class="kecil" id="saldoTeks">Memuat saldo…</p>
+      <div class="baris"><span>Saldo ≈</span><b id="saldoRp">…</b></div>
+      <div class="baris"><span>Sisa ke ambang</span><b id="sisaTeks">…</b></div>
+      <div class="baris"><span>Laju kredit</span><b id="lajuTeks">…</b></div>
+      <div class="baris"><span>Blok hari ini</span><b id="blokHariIni">…</b></div>
       <p class="kecil" style="margin-top:9px">⏳ Estimasi cair dalam</p>
       <p class="hitung" id="hitungMundur">…</p>
       <p class="kecil" id="estimasiTeks" style="margin-top:5px"></p>
     </div>
     <div class="submisi">
-      <div class="label" style="margin-bottom:3px">🧱 Blok &amp; Pembayaran Terakhir</div>
-      <div id="blokTerbaru"><p class="kecil">Memuat…</p></div>
-      <div id="bayarTerbaru" style="margin-top:6px"></div>
+      <div class="label" style="margin-bottom:3px">🧱 5 Blok Terakhir</div>
+      <div id="blokList"><p class="kecil">Memuat…</p></div>
+    </div>
+    <div class="submisi">
+      <div class="label" style="margin-bottom:3px">💸 3 Pembayaran Terakhir</div>
+      <div id="bayarList"><p class="kecil">Memuat…</p></div>
     </div>
     <button class="tombol" onclick="muatSemua()">↻ SEGARKAN</button>
     <p class="kecil" id="teksWaktu" style="text-align:center;margin-top:8px"></p>
@@ -247,6 +257,12 @@
   <div class="stat"><div class="label">Estimasi 24 Jam</div><div class="nilai" id="kEst24">…</div><div class="kaki">rata-rata berjalan (dailyCredited)</div></div>
   <div class="stat"><div class="label">Total Dibayar Pool</div><div class="nilai" style="color:var(--kuning)" id="kTotalBayar">…</div><div class="kaki" id="kTotalBayarRp">sepanjang masa</div></div>
   <div class="stat"><div class="label">Harga XMR</div><div class="nilai" id="kHarga">…</div><div class="kaki">CoinGecko</div></div>
+</div>
+<div class="stat-row">
+  <div class="stat"><div class="label">Total Shares Keluarga</div><div class="nilai" style="color:var(--cyan)" id="kTotalShares">…</div><div class="kaki">akumulasi semua miner</div></div>
+  <div class="stat"><div class="label">Rata-rata 24 Jam Keluarga</div><div class="nilai" id="kAvg24Keluarga">…</div><div class="kaki">jumlah avg24 semua miner</div></div>
+  <div class="stat"><div class="label">Miner Online</div><div class="nilai" style="color:var(--hijau)" id="kOnlineFam">…</div><div class="kaki">dari 14 miner keluarga</div></div>
+  <div class="stat"><div class="label">Miner Tercepat Saat Ini</div><div class="nilai" style="color:var(--pink)" id="kTercepat">…</div><div class="kaki" id="kTercepatHash">hashrate sesaat tertinggi</div></div>
 </div>
 
 <div class="kotak grafik-kotak">
@@ -278,6 +294,12 @@ const KELUARGA = [
   {worker:'Wowo',   nama:'Wowo',    rzx:14, bulu:'#8a7a68', pola:'lorek', aksesoris:'kopiah', gemuk:true},
 ];
 const DETAK_SAJA = {AntoJr:true, Badrih:true, Baros:true, Wowo:true};
+const SUSUNAN_RAK = [
+  ['ryu-vm','vm2','adik2','adik3'],
+  ['adik4','rzx6','rzx7','rzx8'],
+  ['joko','mega','AntoJr'],
+  ['Badrih','Baros','Wowo'],
+];
 
 async function ambil(path){
   for(const h of HOSTS){
@@ -302,21 +324,43 @@ async function harga(){
     const j = await r.json(); hargaXmr = j.monero.idr || 0;
   }catch(e){ hargaXmr = 0; }
 }
+function denyutAngka(el){
+  if(el && el.animate) el.animate(
+    [{transform:'scale(1.18)', color:'#ffd23c'}, {transform:'scale(1)'}],
+    {duration:380, easing:'ease-out'}
+  );
+}
+const levelDariShares = s => Math.max(1, Math.floor(Math.log2((s || 0) / 100 + 1)));
+function roman(n){
+  if(n <= 0) return 'I';
+  const tabel = [[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']];
+  let hasil = '';
+  for(const [v, s] of tabel){ while(n >= v){ hasil += s; n -= v; } }
+  return hasil || 'I';
+}
+function shade(hex, f){
+  const n = parseInt(hex.slice(1), 16);
+  const r = Math.min(255, Math.max(0, Math.round(((n >> 16) & 255) * f)));
+  const g = Math.min(255, Math.max(0, Math.round(((n >> 8) & 255) * f)));
+  const b = Math.min(255, Math.max(0, Math.round((n & 255) * f)));
+  return '#' + ((r << 16) | (g << 8) | b).toString(16).padStart(6, '0');
+}
 
-/* ---------- Avatar SVG datar sederhana ---------- */
-function avatar(k, online){
+/* ---------- Wajah karakter (dipakai kartu + unit) ---------- */
+function wajahIsi(k, online){
   const b = k.bulu, redup = online ? '' : ' opacity=".45"';
   if(k.jenis === 'naga'){
-    return `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"${redup}>
+    return `<g${redup}>
       <path d="M14 26 q-12 0 -13 -12 q8 3 11 1 q-2 -7 1 -12 q6 6 6 13z M50 26 q12 0 13 -12 q-8 3 -11 1 q2 -7 -1 -12 q-6 6 -6 13z" fill="#a01e27"/>
       <path d="M20 14 l-4 -9 l9 5 M44 14 l4 -9 l-9 5" fill="#e8b64c"/>
       <circle cx="32" cy="36" r="20" fill="${b}"/>
       <path d="M14 30 q3 -14 18 -15 q15 1 18 15 l-5 -4 q-2 -7 -6 -8 l1 6 q-4 -5 -8 -5 q-4 0 -8 5 l1 -6 q-4 1 -6 8z" fill="#c1272d"/>
       <ellipse cx="32" cy="45" rx="10" ry="7" fill="#d9d0bd"/>
-      <circle cx="24" cy="34" r="3.2" fill="#ff4747"/><circle cx="40" cy="34" r="3.2" fill="#ff4747"/>
+      <path d="M19 28 q4 -3 8 -1 M45 28 q-4 -3 -8 -1" stroke="#e8b64c" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+      <circle class="mata" cx="24" cy="34" r="3.2" fill="#ff4747"/><circle class="mata" cx="40" cy="34" r="3.2" fill="#ff4747"/>
       <circle cx="28.5" cy="43" r="1.3" fill="#5a5344"/><circle cx="35.5" cy="43" r="1.3" fill="#5a5344"/>
-      <path d="M27 49 q5 3 10 0" stroke="#5a5344" stroke-width="1.8" fill="none" stroke-linecap="round"/>
-    </svg>`;
+      <path d="M26 49 q6 4 12 0 l-2 3.4 h-2.4 l-1.6 -2.6 l-1.6 2.6 h-2.4z" fill="#5a5344"/>
+    </g>`;
   }
   let belakang = '', pola = '', atas = '';
   if(k.aksesoris === 'kerudung'){
@@ -330,23 +374,141 @@ function avatar(k, online){
   if(k.pola === 'bercak') pola = `<circle cx="43" cy="27" r="5.5" fill="#26262e"/><circle cx="20" cy="42" r="4.5" fill="#8a5a2b"/>`;
   if(k.aksesoris === 'pita') atas = `<path d="M38 12 l10 -5 v10z M38 12 l-9 -6 v11z" fill="#ff7eb0"/><circle cx="38" cy="12" r="3" fill="#ff5c96"/>`;
   if(k.aksesoris === 'kopiah') atas = `<path d="M14 24 h36 v-11 a18 10 0 0 0 -36 0z" fill="#101014"/><rect x="14" y="23" width="36" height="3.2" fill="#efe3c2"/>`;
-  if(k.aksesoris === 'kacamata') atas = `<g fill="rgba(255,255,255,.14)" stroke="#101014" stroke-width="2"><circle cx="23.5" cy="35" r="7.5"/><circle cx="40.5" cy="35" r="7.5"/><path d="M31 35 h2 M16 33 l-4 -2 M48 33 l4 -2" fill="none"/></g>`;
+  if(k.aksesoris === 'kacamata') atas = `<g fill="rgba(255,255,255,.16)" stroke="#101014" stroke-width="2"><circle cx="23.5" cy="35" r="7.5"/><circle cx="40.5" cy="35" r="7.5"/><path d="M31 35 h2 M16 33 l-4 -2 M48 33 l4 -2" fill="none"/></g>`;
   const kepala = k.gemuk
     ? `<ellipse cx="32" cy="37" rx="22" ry="19" fill="${b}"/>`
     : `<circle cx="32" cy="36" r="20" fill="${b}"/>`;
-  return `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"${redup}>
+  return `<g${redup}>
     ${belakang}
-    <path d="M14 22 l-3 -12 l12 6z M50 22 l3 -12 l-12 6z" fill="${b}"/>
+    <path d="M15 23 l-5 -13 l13 7z M49 23 l5 -13 l-13 7z" fill="${b}"/>
+    <path d="M17.5 19.5 l-2.5 -6.5 l7 4z M46.5 19.5 l2.5 -6.5 l-7 4z" fill="#f7c8d8" opacity=".8"/>
     ${kepala}
     ${pola}
-    <circle cx="24.5" cy="35" r="2.7" fill="#14141c"/><circle cx="39.5" cy="35" r="2.7" fill="#14141c"/>
-    <path d="M29 43 q3 2.4 6 0" stroke="#14141c" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+    <path d="M19 28.5 q4 -2.8 8 -.8 M45 28.5 q-4 -2.8 -8 -.8" stroke="#26262e" stroke-width="1.7" fill="none" stroke-linecap="round" opacity=".75"/>
+    <circle class="mata" cx="24.5" cy="35" r="2.9" fill="#14141c"/><circle class="mata" cx="39.5" cy="35" r="2.9" fill="#14141c"/>
+    <circle cx="25.4" cy="34" r=".95" fill="#fff"/><circle cx="40.4" cy="34" r=".95" fill="#fff"/>
+    <ellipse cx="17.5" cy="42" rx="4" ry="2.4" fill="#ff9db1" opacity=".55"/>
+    <ellipse cx="46.5" cy="42" rx="4" ry="2.4" fill="#ff9db1" opacity=".55"/>
+    <path d="M29.5 41.5 q2.5 2 5 0" stroke="#14141c" stroke-width="1.7" fill="none" stroke-linecap="round"/>
+    <path d="M27 46 q5 3.6 10 0" stroke="#14141c" stroke-width="1.8" fill="none" stroke-linecap="round"/>
     <path d="M4 38 h9 M5 45 l8 -2 M60 38 h-9 M59 45 l-8 -2" stroke="#9aa3b2" stroke-width="1.3" stroke-linecap="round" opacity=".7"/>
     ${atas}
-  </svg>`;
+  </g>`;
+}
+function avatar(k, online){
+  return `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">${wajahIsi(k, online)}</svg>`;
 }
 
-/* ---------- Data ---------- */
+/* ---------- Unit miner bertema per anggota (desain orisinal RZX) ---------- */
+function bilahKipas(r, warna){
+  let s = '';
+  for(let i = 0; i < 5; i++){
+    s += `<path d="M0 0 Q ${0.52*r} ${-0.30*r} ${0.28*r} ${-0.82*r} Q ${-0.10*r} ${-0.44*r} 0 0 Z" fill="${warna}" opacity=".93" transform="rotate(${i*72})"/>`;
+  }
+  return s;
+}
+function unitSVG(k){
+  const b = k.bulu;
+  const lum = (parseInt(b.slice(1,3),16)*299 + parseInt(b.slice(3,5),16)*587 + parseInt(b.slice(5,7),16)*114) / 1000;
+  const warnaBilah = lum < 70 ? '#9fd8ff' : shade(b, 1.35);
+  let ornamen = '', lapis = '';
+  if(k.jenis === 'naga'){
+    ornamen = `<path d="M96 15 l7 -13 l8 11 l7 -13 l8 11 l7 -13 l8 12 l6 -9 l4 14z" fill="#c1272d" stroke="#060927" stroke-width="2"/>
+      <path d="M58 14 l-9 -11 l15 4z M206 14 l9 -11 l-15 4z" fill="#e8b64c" stroke="#060927" stroke-width="2"/>
+      <path d="M6 34 q-6 12 2 22 l10 -6 q-6 -8 -4 -16z M258 34 q6 12 -2 22 l-10 -6 q6 -8 4 -16z" fill="#a01e27" opacity=".9"/>`;
+  } else if(k.aksesoris === 'kerudung'){
+    lapis = `<path d="M4 32 v-8 a10 10 0 0 1 10 -10 h236 a10 10 0 0 1 10 10 v32 q-15 10 -25 3 v-33 h-202 v33 q-10 7 -25 -3z" fill="#f78fb8" opacity=".96"/>`;
+  } else if(k.aksesoris === 'kopiah'){
+    ornamen = `<path d="M92 14 v-7 a40 13 0 0 1 80 0 v7z" fill="#101014" stroke="#060927" stroke-width="2"/><rect x="92" y="10" width="80" height="4.6" fill="#efe3c2"/>`;
+  } else if(k.aksesoris === 'rambut'){
+    lapis = `<path d="M5 14 q-4 32 2 60 l13 0 q-5 -30 -3 -60z M259 14 q4 32 -2 60 l-13 0 q5 -30 3 -60z" fill="#e9e2f5"/>`;
+  } else {
+    ornamen = `<path d="M24 15 L31 -5 L48 12 Z M60 12 L76 -5 L84 15 Z" fill="${b}" stroke="#060927" stroke-width="2"/>
+      <path d="M30 11 L33 1 L42 9 Z M66 9 L73 1 L77 11 Z" fill="#f7a8c0"/>`;
+    if(k.aksesoris === 'pita') ornamen += `<path d="M216 8 l17 -8 v15z M216 8 l-15 -9 v16z" fill="#ff7eb0" stroke="#060927" stroke-width="1.8"/><circle cx="216" cy="8" r="4" fill="#ff5c96"/>`;
+  }
+  if(k.pola === 'belang-hitam') lapis += `<path d="M134 14 h112 a10 10 0 0 1 10 10 v44 a10 10 0 0 1 -10 10 h-112z" fill="#26262e" opacity=".9"/>`;
+  if(k.pola === 'bercak') lapis += `<circle cx="150" cy="26" r="7" fill="#26262e" opacity=".85"/><circle cx="118" cy="66" r="6" fill="#8a5a2b" opacity=".85"/><circle cx="196" cy="20" r="5" fill="#26262e" opacity=".7"/>`;
+  if(k.pola === 'lorek') lapis += `<path d="M112 17 v9 M124 16 v10 M136 17 v9" stroke="#26262e" stroke-width="3" stroke-linecap="round" opacity=".8"/>`;
+  let tengah;
+  if(k.rzx % 2 === 0){
+    tengah = `<rect x="94" y="32" width="62" height="32" rx="4" fill="#0d1531" stroke="#3fd2ff" stroke-width="2"/>
+      <polyline points="99,56 108,44 117,50 126,38 135,46 144,40 151,48" fill="none" stroke="#51e884" stroke-width="2"/>`;
+  } else {
+    tengah = `<rect x="96" y="36" width="9" height="26" rx="3" fill="${shade(b,.5)}"/><rect x="109" y="36" width="9" height="26" rx="3" fill="${shade(b,.5)}"/><rect x="122" y="36" width="9" height="26" rx="3" fill="${shade(b,.5)}"/>
+      <circle cx="145" cy="49" r="11" fill="#10182e" stroke="#46539c" stroke-width="2"/><path d="M145 49 L152 41" stroke="#ffd23c" stroke-width="2.4" stroke-linecap="round"/>`;
+  }
+  if(k.aksesoris === 'kacamata'){
+    tengah += `<g fill="rgba(255,255,255,.15)" stroke="#101014" stroke-width="2.6"><circle cx="108" cy="42" r="12.5"/><circle cx="142" cy="42" r="12.5"/><path d="M120.5 42 h7 M95.5 40 l-8 -3 M154.5 40 l8 -3" fill="none"/></g>`;
+  }
+  return `<g id="ug-${k.worker}">
+    <path d="M118 78 q8 12 -4 16 M196 78 q-6 10 2 15" stroke="#060927" stroke-width="3" fill="none" opacity=".55"/>
+    <rect x="4" y="14" width="256" height="64" rx="11" fill="${shade(b,.94)}" stroke="#060927" stroke-width="3"/>
+    <rect x="10" y="19" width="244" height="9" rx="4.5" fill="#ffffff" opacity=".16"/>
+    ${lapis}
+    ${ornamen}
+    <g transform="translate(50,46)">
+      <circle r="27" fill="#10182e" stroke="#060927" stroke-width="3"/>
+      <circle class="ringRGB" r="23.5" fill="none" stroke="url(#gradRGB)" stroke-width="3.5"/>
+      <circle r="16.5" fill="none" stroke="#2c3a5f" stroke-width="1.8"/>
+      <circle r="9" fill="none" stroke="#2c3a5f" stroke-width="1.8"/>
+      <path d="M-23.5 0 H23.5 M0 -23.5 V23.5 M-16.6 -16.6 L16.6 16.6 M16.6 -16.6 L-16.6 16.6" stroke="#2c3a5f" stroke-width="1.6"/>
+      <g id="ufan-${k.worker}" class="kipas">${bilahKipas(21, warnaBilah)}</g>
+      <circle r="5.5" fill="#060927" stroke="#46539c" stroke-width="1.8"/>
+    </g>
+    <circle id="uled-${k.worker}" class="ledkedip" cx="88" cy="24" r="3.6" fill="#51e884"/>
+    <text x="97" y="26" font-size="13" font-weight="900" fill="#ffffff" font-family="Arial, sans-serif">${k.nama}</text>
+    ${tengah}
+    <text id="uhs-${k.worker}" x="163" y="42" font-size="15" font-weight="900" fill="#ffd23c" font-family="Arial, sans-serif">… H/s</text>
+    <text id="uavg-${k.worker}" x="224" y="58" text-anchor="end" font-size="10.5" font-weight="700" fill="#c9efff" font-family="Arial, sans-serif">24j …</text>
+    <text id="ush-${k.worker}" x="224" y="72" text-anchor="end" font-size="10.5" font-weight="700" fill="#aeb9e8" font-family="Arial, sans-serif">⛏ …</text>
+    <svg x="227" y="40" width="37" height="37" viewBox="0 0 64 64">${wajahIsi(k, true)}</svg>
+    <text id="uzzz-${k.worker}" class="zzzT" x="240" y="22" font-size="15" font-weight="900" fill="#bcd2ff" font-family="Arial, sans-serif" style="display:none">Z z z</text>
+    <g>
+      <rect x="2" y="2" width="37" height="21" rx="5" fill="#ffd23c" stroke="#060927" stroke-width="2.5"/>
+      <text id="ulvl-${k.worker}" x="20.5" y="16.5" text-anchor="middle" font-size="12.5" font-weight="900" fill="#5b3a00" font-family="Arial, sans-serif">I</text>
+    </g>
+  </g>`;
+}
+
+/* ---------- Rak besi bertingkat 4 ---------- */
+function rakSVG(idx, anggota){
+  let isi = `<defs><linearGradient id="gradRGB" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff5d73"/><stop offset=".35" stop-color="#ffc93c"/>
+      <stop offset=".65" stop-color="#4be07a"/><stop offset="1" stop-color="#35c4ff"/>
+    </linearGradient></defs>`;
+  isi += `<rect x="102" y="0" width="96" height="21" rx="6" fill="#ffd23c" stroke="#060927" stroke-width="2.5"/>
+    <text x="150" y="15" text-anchor="middle" font-size="13" font-weight="900" fill="#5b3a00" font-family="Arial, sans-serif">RAK ${idx+1}</text>
+    <rect x="2" y="25" width="296" height="11" rx="4" fill="#39406b" stroke="#060927" stroke-width="2.5"/>
+    <rect x="5" y="25" width="8" height="435" fill="#2c3357" stroke="#060927" stroke-width="2"/>
+    <rect x="287" y="25" width="8" height="435" fill="#2c3357" stroke="#060927" stroke-width="2"/>`;
+  for(let i = 0; i < 4; i++){
+    const top = 46 + i * 106, shelfY = top + 80;
+    const k = anggota[i];
+    if(k){
+      isi += `<g transform="translate(18,${top})">${unitSVG(k)}</g>`;
+    } else if(i % 2 === 0){
+      isi += `<g><rect x="64" y="${shelfY-32}" width="92" height="32" rx="3" fill="#8a5a2b" stroke="#060927" stroke-width="2.5"/>
+        <path d="M64 ${shelfY-16} h92 M110 ${shelfY-32} v32" stroke="#060927" stroke-width="2" opacity=".45"/></g>`;
+    } else {
+      isi += `<g><path d="M196 ${shelfY-24} q3 -14 15 -17 q-1 11 -8 16 q10 -3 17 3 q-11 6 -21 2z" fill="#3fae5f"/>
+        <rect x="192" y="${shelfY-24}" width="34" height="24" rx="4" fill="#c9542e" stroke="#060927" stroke-width="2.5"/></g>`;
+    }
+    isi += `<rect x="11" y="${shelfY}" width="278" height="9" rx="3" fill="#4a5878" stroke="#060927" stroke-width="2"/>`;
+  }
+  isi += `<rect x="2" y="449" width="296" height="11" rx="4" fill="#39406b" stroke="#060927" stroke-width="2.5"/>
+    <rect x="16" y="460" width="26" height="7" rx="2" fill="#060927"/><rect x="258" y="460" width="26" height="7" rx="2" fill="#060927"/>`;
+  return `<svg viewBox="0 0 300 468" xmlns="http://www.w3.org/2000/svg">${isi}</svg>`;
+}
+function bangunRak(){
+  document.getElementById('gridRak').innerHTML = SUSUNAN_RAK.map((grup, i) => {
+    const anggota = grup.map(nm => KELUARGA.find(k => k.worker === nm)).filter(Boolean);
+    return `<div class="rakKartu">${rakSVG(i, anggota)}</div>`;
+  }).join('');
+}
+const setTeks = (id, txt) => { const e = document.getElementById(id); if(e) e.textContent = txt; };
+
+/* ---------- Data riwayat ---------- */
 async function ambilRewards(){
   const batas = Date.now()/1000 - 7*86400;
   const semua = [];
@@ -368,8 +530,16 @@ async function ambilRewards(){
 }
 const kunciHariWib = ts => new Date((ts + 7*3600)*1000).toISOString().slice(0,10);
 const awalHariIniWib = () => (Math.floor((Date.now() + 7*3600*1000) / 86400000) * 86400) - 7*3600;
+const fmtWaktu = ts => new Date(ts*1000).toLocaleString('id-ID', {timeZone:'Asia/Jakarta', day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'}) + ' WIB';
+function relatif(tsMs){
+  const d = Date.now() - tsMs;
+  if(d < 60000) return Math.max(0, Math.round(d/1000)) + ' dtk lalu';
+  if(d < 3600000) return Math.round(d/60000) + ' mnt lalu';
+  if(d < 86400000) return (d/3600000).toFixed(1).replace('.', ',') + ' jam lalu';
+  return Math.round(d/86400000) + ' hari lalu';
+}
 
-let targetCair = 0;
+let targetCair = 0, persenPayout = 0;
 function formatSisa(ms){
   if(ms <= 0) return 'Sebentar lagi';
   let s = Math.floor(ms/1000);
@@ -378,9 +548,21 @@ function formatSisa(ms){
   const menit = Math.floor(s/60); const detik = s % 60;
   return hari + ' hari ' + jam + ' jam ' + menit + ' menit ' + detik + ' detik';
 }
+function formatSisaPendek(ms){
+  if(ms <= 0) return 'sebentar lagi';
+  const m = Math.floor(ms/60000);
+  const d = Math.floor(m/1440), h = Math.floor((m % 1440)/60), mm = m % 60;
+  return d > 0 ? d + ' hari ' + h + 'j' : h + 'j ' + String(mm).padStart(2, '0') + 'm';
+}
 setInterval(() => {
   const el = document.getElementById('hitungMundur');
   if(el && targetCair) el.textContent = formatSisa(targetCair - Date.now());
+  const bt = document.getElementById('bateraiTeks');
+  if(bt){
+    bt.textContent = targetCair
+      ? '🔋 PAYOUT ' + persenPayout.toFixed(1).replace('.', ',') + '% • cair ± ' + formatSisaPendek(targetCair - Date.now())
+      : '🔋 PAYOUT ' + persenPayout.toFixed(1).replace('.', ',') + '%';
+  }
 }, 1000);
 
 function gambarGrafik(rewards){
@@ -431,55 +613,108 @@ async function muatSemua(){
     const peta = {};
     (workers.collective || []).forEach(w => peta[w.name] = w);
     const kini = Date.now();
-    let online = 0, totalHash = 0, maksHash = 0;
+    let online = 0, totalHash = 0, totalAvg1 = 0, totalAvg24 = 0, totalShares = 0, maksHash = 0;
+    let tercepat = null;
     KELUARGA.forEach(k => {
       const w = peta[k.worker];
-      if(w) maksHash = Math.max(maksHash, w.hashRate || 0);
+      if(!w) return;
+      totalAvg1 += w.avg1hashRate || 0;
+      totalAvg24 += w.avg24hashRate || 0;
+      totalShares += w.validShares || 0;
+      if((w.hashRate || 0) > maksHash){ maksHash = w.hashRate; tercepat = k; }
     });
-    const kartuHtml = [], adeganHtml = [];
+    const kartuHtml = [];
     KELUARGA.forEach(k => {
       const w = peta[k.worker];
       const hidup = !!w && (kini - w.lastHeartBeat <= 600000) && (DETAK_SAJA[k.worker] || w.avg1hashRate > 0);
       if(hidup) online++;
       const hash = w ? (w.hashRate || 0) : 0;
-      if(w) totalHash += hash;
+      totalHash += hash;
+      const shares = w ? (w.validShares || 0) : 0;
+      const lvl = levelDariShares(shares);
       const energi = maksHash > 0 ? Math.round(hash / maksHash * 100) : 0;
+      const mentahShare = w ? (w.lastShareTime ?? w.lastShare ?? w.last_share_time ?? null) : null;
+      const tsShare = mentahShare ? (mentahShare < 1e12 ? mentahShare * 1000 : mentahShare) : 0;
       kartuHtml.push(`<div class="kartu${hidup ? '' : ' mati'}">
         ${avatar(k, hidup)}
         <div class="isi">
-          <div class="nama">${k.nama} <span class="lencana ${hidup ? 'on' : 'off'}">${hidup ? 'ONLINE' : 'OFFLINE'}</span></div>
-          <div class="rzx">RZX ${k.rzx} • SHARES ${w ? (w.validShares || 0).toLocaleString('id-ID') : 0}</div>
+          <div class="nama">${k.nama} <span class="lencana ${hidup ? 'on' : 'off'}">${hidup ? 'ONLINE' : 'OFFLINE'}</span> <span class="lencana lvl">Lv.${lvl} • ${roman(lvl)}</span></div>
+          <div class="rzx">RZX ${k.rzx} • SHARES ${shares.toLocaleString('id-ID')}</div>
           <div class="energi"><i style="width:${hidup ? energi : 0}%"></i></div>
-          <div class="bawah"><span>⚡ <b class="hash">${angka(hash)} H/s</b></span><span>24j <b>${w ? angka(w.avg24hashRate || 0) : 0} H/s</b></span><span><b>${hidup ? energi : 0}%</b></span></div>
+          <div class="bawah"><span>⚡ <b class="hash">${angka(hash)} H/s</b></span><span>1j <b>${w ? angka(w.avg1hashRate || 0) : 0}</b></span><span>24j <b>${w ? angka(w.avg24hashRate || 0) : 0}</b></span><span><b>${hidup ? energi : 0}%</b></span></div>
+          <div class="detak">${w ? 'detak ' + relatif(w.lastHeartBeat) : 'tidak ada di pool'}${tsShare ? ' • share terakhir ' + relatif(tsShare) : ''}</div>
         </div>
       </div>`);
-      adeganHtml.push(`<div class="kar${hidup ? '' : ' tidur'}">
-        <span class="zzz">Z z z</span>
-        <div class="wajah">${avatar(k, hidup)}</div>
-        <span class="chip"><span class="nm">${k.nama}</span><span class="hs">${hidup ? angka(hash) + ' H/s' : 'tidur…'}</span></span>
-      </div>`);
+      /* perbarui unit di rak */
+      const ug = document.getElementById('ug-' + k.worker);
+      if(ug){
+        ug.style.opacity = hidup ? '1' : '.48';
+        ug.style.filter = hidup ? '' : 'grayscale(.8) brightness(.55)';
+        setTeks('uhs-' + k.worker, angka(hash) + ' H/s');
+        setTeks('uavg-' + k.worker, '24j ' + angka(w ? (w.avg24hashRate || 0) : 0) + ' H/s');
+        setTeks('ush-' + k.worker, '⛏ ' + angka(shares));
+        setTeks('ulvl-' + k.worker, roman(lvl));
+        const uf = document.getElementById('ufan-' + k.worker);
+        if(uf) uf.setAttribute('class', hidup ? 'kipas' : '');
+        const ul = document.getElementById('uled-' + k.worker);
+        if(ul){ ul.setAttribute('fill', hidup ? '#51e884' : '#ff5d73'); ul.setAttribute('class', hidup ? 'ledkedip' : ''); }
+        const uz = document.getElementById('uzzz-' + k.worker);
+        if(uz) uz.style.display = hidup ? 'none' : 'block';
+      }
     });
     document.getElementById('daftarMiner').innerHTML = kartuHtml.join('');
-    document.getElementById('adeganKarakter').innerHTML = adeganHtml.join('');
-    document.getElementById('hudPower').textContent = angka(totalHash) + ' H/s';
-    document.getElementById('hudOnline').textContent = online + ' / ' + KELUARGA.length;
 
+    /* HUD + panel POWER */
+    const elPower = document.getElementById('powerTotal');
+    elPower.innerHTML = angka(totalHash) + ' <span>H/s</span>';
+    denyutAngka(elPower);
+    setTeks('powerAvg1', angka(totalAvg1) + ' H/s');
+    setTeks('powerAvg24', angka(totalAvg24) + ' H/s');
+    setTeks('powerOnline', online + ' / ' + KELUARGA.length);
+    setTeks('powerShares', angka(totalShares));
+    const elHudOnline = document.getElementById('hudOnline');
+    elHudOnline.textContent = online + ' / ' + KELUARGA.length;
+    denyutAngka(elHudOnline);
+    const lvlFam = Math.max(1, Math.floor(Math.log2(totalShares / 1000 + 1)));
+    setTeks('lvlKeluarga', 'Lv. ' + lvlFam + ' Keluarga');
+    const bintangIsi = Math.round(online / KELUARGA.length * 5);
+    document.getElementById('bintangKeluarga').innerHTML =
+      '<span class="isi">' + '★'.repeat(bintangIsi) + '</span>' + '★'.repeat(5 - bintangIsi);
+
+    /* statistik keluarga */
+    setTeks('kTotalShares', angka(totalShares));
+    setTeks('kAvg24Keluarga', angka(totalAvg24) + ' H/s');
+    setTeks('kOnlineFam', online + ' / ' + KELUARGA.length);
+    if(tercepat){
+      setTeks('kTercepat', tercepat.nama);
+      setTeks('kTercepatHash', angka(maksHash) + ' H/s sesaat • RZX ' + tercepat.rzx);
+    }
+
+    /* payout */
     const rev = (stats && stats.revenue) || {};
     const saldo = (rev.confirmedBalance || 0) / 1e12;
     const totalBayar = (rev.totalPaid || 0) / 1e12;
     const harian = (rev.dailyCredited || 0) / 1e12;
 
-    document.getElementById('hudSaldo').textContent = fmtXmr(saldo);
+    const elSaldo = document.getElementById('hudSaldo');
+    elSaldo.textContent = fmtXmr(saldo);
+    denyutAngka(elSaldo);
     document.getElementById('hudLaju').textContent = harian > 0
       ? '+' + fmtXmr(harian/24) + ' /jam • laju 24 jam'
       : 'laju 24 jam belum terbaca';
 
-    const persen = Math.min(100, saldo / AMBANG * 100);
-    document.getElementById('persen').textContent = persen.toFixed(1).replace('.', ',') + '%';
-    document.getElementById('barPayout').style.width = persen + '%';
+    persenPayout = Math.min(100, saldo / AMBANG * 100);
+    setTeks('persen', persenPayout.toFixed(1).replace('.', ',') + '%');
+    document.getElementById('barPayout').style.width = persenPayout + '%';
+    document.getElementById('bateraiIsi').style.width = persenPayout + '%';
     document.getElementById('saldoTeks').textContent =
-      'Saldo ' + fmtXmr(saldo) + ' dari ambang 0,001 XMR' + (hargaXmr ? ' • ≈ ' + rp(saldo*hargaXmr) : '');
+      'Saldo ' + fmtXmr(saldo) + ' dari ambang 0,001 XMR';
+    setTeks('saldoRp', hargaXmr ? rp(saldo * hargaXmr) : 'harga belum terbaca');
     const sisa = Math.max(0, AMBANG - saldo);
+    setTeks('sisaTeks', fmtXmr(sisa) + (hargaXmr ? ' ≈ ' + rp(sisa * hargaXmr) : ''));
+    setTeks('lajuTeks', harian > 0 ? fmtXmr(harian/24) + ' /jam' : '—');
+    const blokHariIni = rewards.filter(r => r.ts >= awalHariIniWib());
+    setTeks('blokHariIni', blokHariIni.length + ' blok');
     if(sisa <= 0){
       targetCair = Date.now();
       document.getElementById('estimasiTeks').textContent = 'Ambang payout tercapai — menunggu pembayaran pool berikutnya.';
@@ -495,26 +730,24 @@ async function muatSemua(){
       document.getElementById('estimasiTeks').textContent = 'Laju kredit 24 jam belum terbaca.';
     }
 
-    const kreditHariIni = rewards.filter(r => r.ts >= awalHariIniWib()).reduce((s,r) => s + r.amt/1e12, 0);
-    document.getElementById('kHariIni').textContent = fmtXmr(kreditHariIni);
-    if(hargaXmr) document.getElementById('kHariIniRp').textContent = '≈ ' + rp(kreditHariIni*hargaXmr) + ' • sejak 00:00 WIB';
-    document.getElementById('kEst24').textContent = fmtXmr(harian);
-    document.getElementById('kTotalBayar').textContent = fmtXmr(totalBayar);
-    if(hargaXmr) document.getElementById('kTotalBayarRp').textContent = '≈ ' + rp(totalBayar*hargaXmr) + ' • sepanjang masa';
+    const kreditHariIni = blokHariIni.reduce((s,r) => s + r.amt/1e12, 0);
+    setTeks('kHariIni', fmtXmr(kreditHariIni));
+    if(hargaXmr) setTeks('kHariIniRp', '≈ ' + rp(kreditHariIni*hargaXmr) + ' • sejak 00:00 WIB');
+    setTeks('kEst24', fmtXmr(harian));
+    setTeks('kTotalBayar', fmtXmr(totalBayar));
+    if(hargaXmr) setTeks('kTotalBayarRp', '≈ ' + rp(totalBayar*hargaXmr) + ' • sepanjang masa');
     const elHarga = document.getElementById('kHarga');
     if(hargaXmr){ elHarga.textContent = rp(hargaXmr); elHarga.parentElement.style.display = ''; }
     else { elHarga.parentElement.style.display = 'none'; }
 
-    if(rewards.length){
-      const b = rewards[0];
-      document.getElementById('blokTerbaru').innerHTML =
-        `<div class="baris"><span>Blok terakhir</span><b>#${(b.height || 0).toLocaleString('id-ID')}</b></div>
-         <div class="baris"><span>Waktu</span><b>${new Date(b.ts*1000).toLocaleString('id-ID', {timeZone:'Asia/Jakarta', day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'})} WIB</b></div>
-         <div class="baris"><span>Reward kita</span><b style="color:#2e7d1e">${fmtXmr(b.amt/1e12)}</b></div>`;
-    }
-    const bayar = (Array.isArray(payments) ? payments : (payments.payments || [])).slice(0, 5);
-    document.getElementById('bayarTerbaru').innerHTML = bayar.length ?
-      '<p class="kecil" style="margin-bottom:2px">Pembayaran terakhir</p>' + bayar.map(p => {
+    /* riwayat blok + pembayaran */
+    document.getElementById('blokList').innerHTML = rewards.length ?
+      rewards.slice(0, 5).map(r =>
+        `<div class="baris"><span>#${(r.height || 0).toLocaleString('id-ID')} • ${fmtWaktu(r.ts)}</span><b style="color:#2e7d1e">${fmtXmr(r.amt/1e12)}</b></div>`
+      ).join('') : '<p class="kecil">Belum ada data blok terbaca.</p>';
+    const bayar = (Array.isArray(payments) ? payments : (payments.payments || [])).slice(0, 3);
+    document.getElementById('bayarList').innerHTML = bayar.length ?
+      bayar.map(p => {
         const mentah = (p.amount ?? p.amt ?? 0);
         const xmr = mentah > 0.001 ? mentah/1e12 : mentah;
         const ts = p.ts ? (p.ts < 1e12 ? p.ts*1000 : p.ts) : (p.timestamp || 0);
@@ -533,6 +766,7 @@ function jam(){
     new Date().toLocaleString('id-ID', {timeZone:'Asia/Jakarta', weekday:'long', day:'numeric', month:'long', hour:'2-digit', minute:'2-digit', second:'2-digit'}) + ' WIB';
 }
 jam(); setInterval(jam, 1000);
+bangunRak();
 muatSemua();
 setInterval(muatSemua, 60000);
 </script>
