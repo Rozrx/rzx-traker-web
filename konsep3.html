@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RZX Mining — Traker Keluarga (Minimal Bersih)</title>
+<style>
+  :root{
+    --bg:#ffffff; --panel:#ffffff; --panel2:#faf8f4; --line:#ece7dd;
+    --teks:#23252b; --redup:#8a8f9c; --oranye:#ff6600; --emas:#c9a227; --emas-lembut:#f3e9cd;
+    --hijau:#1fae6b; --merah:#d6455b;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--bg);color:var(--teks);font-family:'Segoe UI',system-ui,-apple-system,sans-serif;padding:26px 16px 40px;max-width:1180px;margin:0 auto}
+  header{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px;padding-bottom:16px;border-bottom:1px solid var(--line);margin-bottom:22px}
+  h1{font-size:20px;font-weight:800;letter-spacing:.2px}
+  h1 .oranye{color:var(--oranye)}
+  .sub{color:var(--redup);font-size:12.5px}
+  .hero{margin-bottom:26px}
+  .hero .label{font-size:11px;text-transform:uppercase;letter-spacing:2.4px;color:var(--redup)}
+  .hero .besar{font-size:clamp(46px,9vw,80px);font-weight:800;line-height:1.08;letter-spacing:-1px}
+  .hero .besar small{font-size:.34em;font-weight:700;color:var(--oranye);letter-spacing:0}
+  .hero .bawah{color:var(--redup);font-size:14px}
+  .hero .bawah b{color:var(--hijau)}
+  .kartu-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-bottom:14px}
+  .kartu{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+  .kartu .label{font-size:11px;text-transform:uppercase;letter-spacing:1.2px;color:var(--redup)}
+  .kartu .nilai{font-size:24px;font-weight:800;margin-top:3px}
+  .kartu .kaki{font-size:12px;color:var(--redup);margin-top:2px}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:14px}
+  .panel h2{font-size:13px;text-transform:uppercase;letter-spacing:1.4px;color:var(--emas);margin-bottom:12px;font-weight:800}
+  .bar{height:12px;background:var(--panel2);border:1px solid var(--line);border-radius:7px;overflow:hidden}
+  .bar>i{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--oranye),var(--emas));transition:width .8s ease}
+  .persen{font-size:28px;font-weight:800}
+  .hitung{font-size:20px;font-weight:800;color:var(--oranye)}
+  .kecil{font-size:12.5px;color:var(--redup)}
+  .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-bottom:14px}
+  .baris{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;padding:6px 0;border-bottom:1px solid var(--line)}
+  .baris:last-child{border-bottom:0}
+  .grid-miner{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:14px}
+  .miner{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+  .miner.mati{opacity:.6}
+  .mhead{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+  .mhead svg{width:46px;height:46px;flex:none}
+  .mname{font-weight:800;font-size:15.5px;line-height:1.1}
+  .mrzx{font-size:11px;color:var(--redup);letter-spacing:.8px}
+  .led{margin-left:auto;width:10px;height:10px;border-radius:50%;background:#d8d3c6;flex:none}
+  .led.on{background:var(--hijau)}
+  .led.off{background:var(--merah)}
+  .mstat{display:flex;justify-content:space-between;font-size:12.5px;padding:3.5px 0;border-top:1px solid var(--line);color:var(--redup)}
+  .mstat b{color:var(--teks);font-size:13px}
+  button{background:var(--oranye);color:#fff;border:0;border-radius:10px;padding:9px 18px;font-weight:700;cursor:pointer;font-size:13.5px}
+  button:active{transform:translateY(1px)}
+  canvas{width:100%;display:block}
+  footer{text-align:center;color:var(--redup);font-size:12px;margin-top:22px}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>RZX <span class="oranye">Mining</span> Family</h1>
+    <p class="sub">Traker live 14 miner XMR • pool HashVault • konsep Minimal Bersih</p>
+  </div>
+  <p class="sub" id="jam">—</p>
+</header>
+
+<section class="hero">
+  <div class="label">Total Hashrate Keluarga</div>
+  <div class="besar"><span id="heroHash">…</span> <small>H/s</small></div>
+  <p class="bawah"><b id="heroOnline">…</b> • diperbarui otomatis tiap 60 detik</p>
+</section>
+
+<div class="kartu-row">
+  <div class="kartu"><div class="label">Saldo Payout</div><div class="nilai" id="kSaldo">…</div><div class="kaki" id="kSaldoRp">dari ambang 0,001 XMR</div></div>
+  <div class="kartu"><div class="label">Terkredit Hari Ini</div><div class="nilai" id="kHariIni">…</div><div class="kaki" id="kHariIniRp">sejak 00:00 WIB</div></div>
+  <div class="kartu"><div class="label">Kredit 24 Jam</div><div class="nilai" id="kEst24">…</div><div class="kaki">rata-rata berjalan (dailyCredited)</div></div>
+  <div class="kartu"><div class="label">Total Dibayar</div><div class="nilai" id="kTotalBayar">…</div><div class="kaki" id="kTotalBayarRp">sepanjang masa</div></div>
+</div>
+
+<div class="panel">
+  <h2>Progres Payout</h2>
+  <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap">
+    <span class="persen" id="persen">…</span>
+    <span class="kecil" id="saldoTeks">Memuat saldo…</span>
+  </div>
+  <div class="bar" style="margin:10px 0 12px"><i id="barPayout"></i></div>
+  <p class="kecil">Estimasi cair dalam</p>
+  <p class="hitung" id="hitungMundur">…</p>
+  <p class="kecil" id="estimasiTeks" style="margin-top:5px"></p>
+  <p style="margin-top:12px"><button onclick="muatSemua()">Segarkan</button> <span class="kecil" id="teksWaktu"></span></p>
+</div>
+
+<div class="panel">
+  <h2>Kredit Pool — 7 Hari Terakhir</h2>
+  <canvas id="grafik" width="1020" height="280"></canvas>
+  <p class="kecil" id="teksGrafik" style="margin-top:6px"></p>
+</div>
+
+<div class="grid2">
+  <div class="panel" style="margin-bottom:0">
+    <h2>Blok Terakhir</h2>
+    <div id="blokTerbaru"><p class="kecil">Memuat…</p></div>
+  </div>
+  <div class="panel" style="margin-bottom:0">
+    <h2>Pembayaran Terakhir</h2>
+    <div id="bayarTerbaru"><p class="kecil">Memuat…</p></div>
+  </div>
+</div>
+
+<h2 style="font-size:15px;letter-spacing:1.2px;color:var(--emas);margin:22px 0 12px">14 MINER KELUARGA</h2>
+<div class="grid-miner" id="gridMiner"></div>
+
+<footer>RZX Mining Family — data live HashVault • hanya statistik, tanpa kontrol miner</footer>
+
+<script>
+const ALAMAT = '47n4jgTwjopG2MUZM8shLUXXrANmKhyunFdBAnBKRqdgHoh6T4Uq41eT54x4biKPibBauS1wLzdndCcmWMXZV8aW7nc2iVZ';
+const HOSTS = ['https://api.hashvault.pro', 'https://api.hashvault.sh'];
+const AMBANG = 0.001;
+const KELUARGA = [
+  {worker:'ryu-vm', nama:'Ryu',     rzx:1,  bulu:'#33333d', jenis:'naga'},
+  {worker:'vm2',    nama:'Mat',     rzx:2,  bulu:'#e8862e'},
+  {worker:'adik2',  nama:'Maysara', rzx:3,  bulu:'#a9744f'},
+  {worker:'adik3',  nama:'Sam',     rzx:4,  bulu:'#e8e8ec', pola:'belang-hitam'},
+  {worker:'adik4',  nama:'Gig',     rzx:5,  bulu:'#8d8d99'},
+  {worker:'rzx6',   nama:'Man',     rzx:6,  bulu:'#f2f2f5'},
+  {worker:'rzx7',   nama:'kun',     rzx:7,  bulu:'#f2f2f5', pola:'lorek', aksesoris:'pita'},
+  {worker:'rzx8',   nama:'Milo',    rzx:8,  bulu:'#e8862e', pola:'lorek', aksesoris:'pita'},
+  {worker:'joko',   nama:'Joko',    rzx:9,  bulu:'#26262e', aksesoris:'kopiah'},
+  {worker:'mega',   nama:'Mega',    rzx:10, bulu:'#f5f2fa', aksesoris:'rambut'},
+  {worker:'AntoJr', nama:'Anto',    rzx:11, bulu:'#efdfc2'},
+  {worker:'Badrih', nama:'Badrih',  rzx:12, bulu:'#f5f2ee', pola:'bercak', aksesoris:'kerudung'},
+  {worker:'Baros',  nama:'Baros',   rzx:13, bulu:'#e8913a', pola:'lorek', aksesoris:'kacamata'},
+  {worker:'Wowo',   nama:'Wowo',    rzx:14, bulu:'#8a7a68', pola:'lorek', aksesoris:'kopiah', gemuk:true},
+];
+const DETAK_SAJA = {AntoJr:true, Badrih:true, Baros:true, Wowo:true};
+
+async function ambil(path){
+  for(const h of HOSTS){
+    try{
+      const c = new AbortController(); const t = setTimeout(() => c.abort(), 8000);
+      const r = await fetch(h + '/v3/monero/wallet/' + ALAMAT + path, {cache:'no-store', signal:c.signal});
+      clearTimeout(t);
+      if(r.ok) return await r.json();
+    }catch(e){}
+  }
+  throw new Error('API pool tidak terjangkau');
+}
+const rp = n => 'Rp' + Math.round(n).toLocaleString('id-ID');
+const fmtXmr = n => n.toFixed(6).replace('.', ',') + ' XMR';
+const angka = n => Math.round(n).toLocaleString('id-ID');
+let hargaXmr = 0;
+async function harga(){
+  try{
+    const c = new AbortController(); const t = setTimeout(() => c.abort(), 6000);
+    const r = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=monero&vs_currencies=idr', {signal:c.signal});
+    clearTimeout(t);
+    const j = await r.json(); hargaXmr = j.monero.idr || 0;
+  }catch(e){ hargaXmr = 0; }
+}
+
+/* ---------- Avatar SVG datar sederhana ---------- */
+function avatar(k, online){
+  const b = k.bulu, redup = online ? '' : ' opacity=".45"';
+  if(k.jenis === 'naga'){
+    return `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"${redup}>
+      <path d="M14 26 q-12 0 -13 -12 q8 3 11 1 q-2 -7 1 -12 q6 6 6 13z M50 26 q12 0 13 -12 q-8 3 -11 1 q2 -7 -1 -12 q-6 6 -6 13z" fill="#a01e27"/>
+      <path d="M20 14 l-4 -9 l9 5 M44 14 l4 -9 l-9 5" fill="#e8b64c"/>
+      <circle cx="32" cy="36" r="20" fill="${b}"/>
+      <path d="M14 30 q3 -14 18 -15 q15 1 18 15 l-5 -4 q-2 -7 -6 -8 l1 6 q-4 -5 -8 -5 q-4 0 -8 5 l1 -6 q-4 1 -6 8z" fill="#c1272d"/>
+      <ellipse cx="32" cy="45" rx="10" ry="7" fill="#d9d0bd"/>
+      <circle cx="24" cy="34" r="3.2" fill="#ff4747"/><circle cx="40" cy="34" r="3.2" fill="#ff4747"/>
+      <circle cx="28.5" cy="43" r="1.3" fill="#5a5344"/><circle cx="35.5" cy="43" r="1.3" fill="#5a5344"/>
+      <path d="M27 49 q5 3 10 0" stroke="#5a5344" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+    </svg>`;
+  }
+  let belakang = '', pola = '', atas = '';
+  if(k.aksesoris === 'kerudung'){
+    belakang = `<circle cx="32" cy="37" r="24.5" fill="#f78fb8"/><path d="M9 44 q23 9 46 0 l2 13 q-25 6 -50 0z" fill="#f78fb8"/>`;
+  }
+  if(k.aksesoris === 'rambut'){
+    belakang = `<path d="M11 24 q-4 22 2 33 l8 0 q-4 -20 -2 -29z M53 24 q4 22 -2 33 l-8 0 q4 -20 2 -29z" fill="#e9e2f5"/>`;
+  }
+  if(k.pola === 'lorek') pola = `<path d="M25 19 v7 M32 17.5 v8 M39 19 v7" stroke="#26262e" stroke-width="2.6" stroke-linecap="round"/>`;
+  if(k.pola === 'belang-hitam') pola = `<path d="M32 16 a20 20 0 0 1 0 40z" fill="#26262e" opacity=".92"/>`;
+  if(k.pola === 'bercak') pola = `<circle cx="43" cy="27" r="5.5" fill="#26262e"/><circle cx="20" cy="42" r="4.5" fill="#8a5a2b"/>`;
+  if(k.aksesoris === 'pita') atas = `<path d="M38 12 l10 -5 v10z M38 12 l-9 -6 v11z" fill="#ff7eb0"/><circle cx="38" cy="12" r="3" fill="#ff5c96"/>`;
+  if(k.aksesoris === 'kopiah') atas = `<path d="M14 24 h36 v-11 a18 10 0 0 0 -36 0z" fill="#101014"/><rect x="14" y="23" width="36" height="3.2" fill="#efe3c2"/>`;
+  if(k.aksesoris === 'kacamata') atas = `<g fill="rgba(255,255,255,.14)" stroke="#101014" stroke-width="2"><circle cx="23.5" cy="35" r="7.5"/><circle cx="40.5" cy="35" r="7.5"/><path d="M31 35 h2 M16 33 l-4 -2 M48 33 l4 -2" fill="none"/></g>`;
+  const kepala = k.gemuk
+    ? `<ellipse cx="32" cy="37" rx="22" ry="19" fill="${b}"/>`
+    : `<circle cx="32" cy="36" r="20" fill="${b}"/>`;
+  return `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"${redup}>
+    ${belakang}
+    <path d="M14 22 l-3 -12 l12 6z M50 22 l3 -12 l-12 6z" fill="${b}"/>
+    ${kepala}
+    ${pola}
+    <circle cx="24.5" cy="35" r="2.7" fill="#14141c"/><circle cx="39.5" cy="35" r="2.7" fill="#14141c"/>
+    <path d="M29 43 q3 2.4 6 0" stroke="#14141c" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+    <path d="M4 38 h9 M5 45 l8 -2 M60 38 h-9 M59 45 l-8 -2" stroke="#9aa3b2" stroke-width="1.3" stroke-linecap="round" opacity=".7"/>
+    ${atas}
+  </svg>`;
+}
+
+/* ---------- Data ---------- */
+async function ambilRewards(){
+  const batas = Date.now()/1000 - 7*86400;
+  const semua = [];
+  for(let awal = 0; awal < 40; awal += 10){
+    const batch = await Promise.all(
+      Array.from({length:10}, (_,i) => ambil('/rewards?page=' + (awal+i)).catch(() => null))
+    );
+    let berhenti = false;
+    for(const d of batch){
+      if(!d){ berhenti = true; continue; }
+      const it = Array.isArray(d) ? d : (d.rewards || []);
+      if(!it.length){ berhenti = true; continue; }
+      semua.push(...it);
+      if(it[it.length-1].ts < batas) berhenti = true;
+    }
+    if(berhenti) break;
+  }
+  return semua;
+}
+const kunciHariWib = ts => new Date((ts + 7*3600)*1000).toISOString().slice(0,10);
+const awalHariIniWib = () => (Math.floor((Date.now() + 7*3600*1000) / 86400000) * 86400) - 7*3600;
+
+let targetCair = 0;
+function formatSisa(ms){
+  if(ms <= 0) return 'Sebentar lagi';
+  let s = Math.floor(ms/1000);
+  const hari = Math.floor(s/86400); s %= 86400;
+  const jam = Math.floor(s/3600); s %= 3600;
+  const menit = Math.floor(s/60); const detik = s % 60;
+  return hari + ' hari ' + jam + ' jam ' + menit + ' menit ' + detik + ' detik';
+}
+setInterval(() => {
+  const el = document.getElementById('hitungMundur');
+  if(el && targetCair) el.textContent = formatSisa(targetCair - Date.now());
+}, 1000);
+
+function gambarGrafik(rewards){
+  const perHari = {};
+  rewards.forEach(r => { const k = kunciHariWib(r.ts); perHari[k] = (perHari[k]||0) + r.amt/1e12; });
+  const hari = [];
+  for(let i = 6; i >= 0; i--){
+    const kunci = new Date(Date.now() - i*86400000 + 7*3600*1000).toISOString().slice(0,10);
+    hari.push({kunci, nilai: perHari[kunci] || 0});
+  }
+  const cv = document.getElementById('grafik'), cx = cv.getContext('2d');
+  cx.clearRect(0, 0, cv.width, cv.height);
+  const maks = Math.max(...hari.map(h => h.nilai), 0.00005);
+  const W = cv.width, dasar = 238, atas = 26, kiri = 14, kanan = 14;
+  const px = i => kiri + i * (W - kiri - kanan) / (hari.length - 1);
+  const py = v => dasar - (v / maks) * (dasar - atas);
+  cx.strokeStyle = '#ece7dd'; cx.lineWidth = 1;
+  for(let g = 0; g <= 3; g++){
+    const y = atas + (dasar - atas) * g / 3;
+    cx.beginPath(); cx.moveTo(kiri, y); cx.lineTo(W - kanan, y); cx.stroke();
+  }
+  const grad = cx.createLinearGradient(0, atas, 0, dasar);
+  grad.addColorStop(0, 'rgba(255,102,0,.30)'); grad.addColorStop(1, 'rgba(255,102,0,.02)');
+  cx.beginPath();
+  hari.forEach((h, i) => { i === 0 ? cx.moveTo(px(0), py(h.nilai)) : cx.lineTo(px(i), py(h.nilai)); });
+  cx.strokeStyle = '#ff6600'; cx.lineWidth = 2.5; cx.stroke();
+  cx.lineTo(px(hari.length-1), dasar); cx.lineTo(px(0), dasar); cx.closePath();
+  cx.fillStyle = grad; cx.fill();
+  hari.forEach((h, i) => {
+    cx.beginPath(); cx.arc(px(i), py(h.nilai), 4, 0, Math.PI*2);
+    cx.fillStyle = '#fff'; cx.fill(); cx.strokeStyle = '#ff6600'; cx.lineWidth = 2; cx.stroke();
+    cx.fillStyle = '#23252b'; cx.font = 'bold 12.5px sans-serif'; cx.textAlign = 'center';
+    cx.fillText((h.nilai*1000).toFixed(2).replace('.', ','), px(i), py(h.nilai) - 12);
+    cx.fillStyle = '#8a8f9c'; cx.font = '12px sans-serif';
+    cx.fillText(new Date(h.kunci + 'T00:00:00').toLocaleDateString('id-ID', {day:'numeric', month:'short'}), px(i), 264);
+  });
+  const total7 = hari.reduce((s,h) => s + h.nilai, 0);
+  document.getElementById('teksGrafik').textContent =
+    'Total 7 hari: ' + fmtXmr(total7) + (hargaXmr ? ' ≈ ' + rp(total7*hargaXmr) : '') + ' • angka di atas titik = ×0,001 XMR';
+}
+
+async function muatSemua(){
+  try{
+    const [stats, workers, rewards, payments] = await Promise.all([
+      ambil('/stats'), ambil('/workers'), ambilRewards(),
+      ambil('/payments?page=0').catch(() => []),
+    ]);
+    await harga();
+    const peta = {};
+    (workers.collective || []).forEach(w => peta[w.name] = w);
+    const kini = Date.now();
+    let online = 0, totalHash = 0;
+    document.getElementById('gridMiner').innerHTML = KELUARGA.map(k => {
+      const w = peta[k.worker];
+      const hidup = !!w && (kini - w.lastHeartBeat <= 600000) && (DETAK_SAJA[k.worker] || w.avg1hashRate > 0);
+      if(hidup) online++;
+      if(w) totalHash += w.hashRate || 0;
+      return `<div class="miner${hidup ? '' : ' mati'}">
+        <div class="mhead">${avatar(k, hidup)}<div><div class="mname">${k.nama}</div><div class="mrzx">RZX ${k.rzx}</div></div><span class="led ${hidup ? 'on' : 'off'}"></span></div>
+        <div class="mstat"><span>Status</span><b>${hidup ? 'Online' : 'Offline'}</b></div>
+        <div class="mstat"><span>Hashrate sesaat</span><b>${w ? angka(w.hashRate || 0) : 0} H/s</b></div>
+        <div class="mstat"><span>Rata-rata 24 jam</span><b>${w ? angka(w.avg24hashRate || 0) : 0} H/s</b></div>
+        <div class="mstat"><span>Shares</span><b>${w ? (w.validShares || 0).toLocaleString('id-ID') : 0}</b></div>
+      </div>`;
+    }).join('');
+    document.getElementById('heroHash').textContent = angka(totalHash);
+    document.getElementById('heroOnline').textContent = online + ' / ' + KELUARGA.length + ' miner online';
+
+    const rev = (stats && stats.revenue) || {};
+    const saldo = (rev.confirmedBalance || 0) / 1e12;
+    const totalBayar = (rev.totalPaid || 0) / 1e12;
+    const harian = (rev.dailyCredited || 0) / 1e12;
+
+    document.getElementById('kSaldo').textContent = fmtXmr(saldo);
+    if(hargaXmr) document.getElementById('kSaldoRp').textContent = '≈ ' + rp(saldo*hargaXmr) + (hargaXmr ? ' • harga XMR ' + rp(hargaXmr) : '');
+    const persen = Math.min(100, saldo / AMBANG * 100);
+    document.getElementById('persen').textContent = persen.toFixed(1).replace('.', ',') + '%';
+    document.getElementById('barPayout').style.width = persen + '%';
+    document.getElementById('saldoTeks').textContent = 'Saldo ' + fmtXmr(saldo) + ' dari ambang 0,001 XMR';
+    const sisa = Math.max(0, AMBANG - saldo);
+    if(sisa <= 0){
+      targetCair = Date.now();
+      document.getElementById('estimasiTeks').textContent = 'Ambang payout tercapai — menunggu pembayaran pool berikutnya.';
+    } else if(harian > 0){
+      targetCair = Date.now() + (sisa / (harian/24)) * 3600000;
+      document.getElementById('hitungMundur').textContent = formatSisa(targetCair - Date.now());
+      document.getElementById('estimasiTeks').textContent =
+        'Sisa ' + fmtXmr(sisa) + ' • laju rata-rata 24 jam ' + fmtXmr(harian) + '/hari • perkiraan cair ' +
+        new Date(targetCair).toLocaleString('id-ID', {timeZone:'Asia/Jakarta', day:'numeric', month:'long', hour:'2-digit', minute:'2-digit'}) + ' WIB';
+    } else {
+      targetCair = 0;
+      document.getElementById('hitungMundur').textContent = '—';
+      document.getElementById('estimasiTeks').textContent = 'Laju kredit 24 jam belum terbaca.';
+    }
+
+    const kreditHariIni = rewards.filter(r => r.ts >= awalHariIniWib()).reduce((s,r) => s + r.amt/1e12, 0);
+    document.getElementById('kHariIni').textContent = fmtXmr(kreditHariIni);
+    if(hargaXmr) document.getElementById('kHariIniRp').textContent = '≈ ' + rp(kreditHariIni*hargaXmr) + ' • sejak 00:00 WIB';
+    document.getElementById('kEst24').textContent = fmtXmr(harian);
+    document.getElementById('kTotalBayar').textContent = fmtXmr(totalBayar);
+    if(hargaXmr) document.getElementById('kTotalBayarRp').textContent = '≈ ' + rp(totalBayar*hargaXmr) + ' • sepanjang masa';
+
+    if(rewards.length){
+      const b = rewards[0];
+      document.getElementById('blokTerbaru').innerHTML =
+        `<div class="baris"><span class="kecil">Tinggi blok</span><b>#${(b.height || 0).toLocaleString('id-ID')}</b></div>
+         <div class="baris"><span class="kecil">Waktu</span><b>${new Date(b.ts*1000).toLocaleString('id-ID', {timeZone:'Asia/Jakarta', day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'})} WIB</b></div>
+         <div class="baris"><span class="kecil">Reward kita</span><b style="color:var(--oranye)">${fmtXmr(b.amt/1e12)}</b></div>
+         ${hargaXmr ? `<div class="baris"><span class="kecil">Setara</span><b>${rp(b.amt/1e12*hargaXmr)}</b></div>` : ''}`;
+    }
+    const bayar = (Array.isArray(payments) ? payments : (payments.payments || [])).slice(0, 5);
+    document.getElementById('bayarTerbaru').innerHTML = bayar.length ? bayar.map(p => {
+      const mentah = (p.amount ?? p.amt ?? 0);
+      const xmr = mentah > 0.001 ? mentah/1e12 : mentah;
+      const ts = p.ts ? (p.ts < 1e12 ? p.ts*1000 : p.ts) : (p.timestamp || 0);
+      const tgl = ts ? new Date(ts).toLocaleString('id-ID', {timeZone:'Asia/Jakarta', day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'}) + ' WIB' : '—';
+      return `<div class="baris"><span>${tgl}</span><b>${fmtXmr(xmr)}</b></div>`;
+    }).join('') : '<p class="kecil">Belum ada data pembayaran terbaca.</p>';
+
+    gambarGrafik(rewards);
+    document.getElementById('teksWaktu').textContent = '• diperbarui ' + new Date().toLocaleTimeString('id-ID', {timeZone:'Asia/Jakarta'}) + ' WIB';
+  }catch(e){
+    document.getElementById('saldoTeks').textContent = 'Data pool belum bisa diambil — coba Segarkan lagi sebentar lagi.';
+  }
+}
+function jam(){
+  document.getElementById('jam').textContent =
+    new Date().toLocaleString('id-ID', {timeZone:'Asia/Jakarta', weekday:'long', day:'numeric', month:'long', hour:'2-digit', minute:'2-digit', second:'2-digit'}) + ' WIB';
+}
+jam(); setInterval(jam, 1000);
+muatSemua();
+setInterval(muatSemua, 60000);
+</script>
+</body>
+</html>
