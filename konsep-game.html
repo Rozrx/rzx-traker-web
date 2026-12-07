@@ -11,6 +11,7 @@
     --oranye:#ff9a3c; --pink:#ff7eb0; --merah:#ff5d73; --krim:#fff3d6; --ungu:#b388ff;
   }
   *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
   body{
     background:
       radial-gradient(1000px 480px at 50% -160px,#2c3c96 0%,transparent 60%),
@@ -18,53 +19,126 @@
       var(--langit);
     color:var(--teks);
     font-family:'Arial Rounded MT Bold','Segoe UI Rounded','Segoe UI',system-ui,-apple-system,sans-serif;
-    padding:14px 12px 30px; max-width:1360px; margin:0 auto;
+    padding:14px 12px 110px; max-width:1360px; margin:0 auto;
   }
-  /* ---------- HUD ala game ---------- */
-  .hud{display:flex;gap:10px;flex-wrap:wrap;align-items:stretch;margin-bottom:12px}
-  .logo{
-    background:linear-gradient(180deg,#37479f,#1a2456);border:3px solid var(--garis);border-radius:18px;
-    box-shadow:0 4px 0 var(--garis),0 0 22px rgba(63,210,255,.22);padding:8px 16px 10px;display:flex;flex-direction:column;justify-content:center;min-width:180px;
+  /* ---------- Bar atas ala game ---------- */
+  .topbar{display:flex;gap:10px;align-items:stretch;margin-bottom:12px}
+  .tombolIkon{
+    width:54px;flex:none;background:linear-gradient(180deg,var(--panel2),var(--panel));border:3px solid var(--garis);
+    border-radius:16px;box-shadow:0 4px 0 var(--garis);display:flex;align-items:center;justify-content:center;cursor:pointer;color:#fff;
   }
-  .logo .rzx{font-size:30px;font-weight:900;letter-spacing:1px;color:#fff;line-height:1;text-shadow:0 3px 0 #0b1030}
-  .logo .rzx span{color:var(--cyan)}
-  .logo .tag{margin-top:5px;background:var(--hijau);color:#0b2e16;font-size:10px;font-weight:900;letter-spacing:1.2px;
-    border-radius:999px;padding:2.5px 9px;align-self:flex-start;border:2px solid var(--garis)}
-  .logo .lvl{margin-top:6px;font-size:12px;font-weight:900;color:var(--kuning);letter-spacing:.5px;text-shadow:0 2px 0 rgba(11,16,48,.7)}
-  .logo .lvl .bintang{color:#525c94;letter-spacing:2px}
-  .logo .lvl .bintang .isi{color:var(--kuning);text-shadow:0 0 8px rgba(255,210,60,.8)}
-  .pil{
-    flex:1 1 150px;background:linear-gradient(180deg,var(--panel2),var(--panel));border:3px solid var(--garis);border-radius:18px;
-    box-shadow:0 4px 0 var(--garis);padding:9px 14px;display:flex;align-items:center;gap:11px;min-width:150px;
+  .tombolIkon:active{transform:translateY(3px);box-shadow:0 1px 0 var(--garis)}
+  .tombolIkon svg{width:27px;height:27px}
+  .pilSaldo{
+    flex:1;min-width:0;background:linear-gradient(180deg,var(--panel2),var(--panel));border:3px solid var(--garis);border-radius:16px;
+    box-shadow:0 4px 0 var(--garis);padding:7px 16px;display:flex;align-items:center;gap:12px;
   }
-  .pil .ikon{width:42px;height:42px;flex:none;border-radius:50%;border:3px solid var(--garis);display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:900}
-  .ikon.koin{background:radial-gradient(circle at 35% 30%,#fff3a0,var(--kuning) 65%,#e8a812);color:#7a5200;animation:putarKoin 4.5s ease-in-out infinite}
+  .koinR{
+    width:34px;height:34px;flex:none;border-radius:50%;border:3px solid #0e7f96;
+    background:radial-gradient(circle at 35% 30%,#bdf3ff,#3fd2ff 60%,#1d9db8);
+    color:#06303c;font-weight:900;font-size:18px;display:flex;align-items:center;justify-content:center;
+    animation:putarKoin 4.5s ease-in-out infinite;
+  }
   @keyframes putarKoin{0%,100%{transform:rotateY(0deg)}50%{transform:rotateY(180deg) scale(1.08)}}
-  .ikon.miner{background:radial-gradient(circle at 35% 30%,#c4ffd9,var(--hijau) 65%,#22a354);color:#0b2e16}
-  .ikon.jam{background:radial-gradient(circle at 35% 30%,#e3d5ff,#9a7bff 65%,#6a48d8);color:#fff;font-size:16px}
-  .pil .label{font-size:10px;text-transform:uppercase;letter-spacing:1.4px;color:var(--redup);font-weight:900}
-  .pil .nilai{font-size:19px;font-weight:900;line-height:1.15;text-shadow:0 2px 0 rgba(11,16,48,.7)}
-  .pil .kaki{font-size:11px;color:var(--hijau);font-weight:700}
-  /* ---------- Panel POWER ---------- */
+  .pilSaldo .nilai{font-size:21px;font-weight:900;line-height:1.1;text-shadow:0 2px 0 rgba(11,16,48,.7);white-space:nowrap}
+  .pilSaldo .rp{font-size:12px;color:var(--hijau);font-weight:900}
+  .pilSaldo .laju{font-size:10.5px;color:var(--redup);font-weight:700}
+  .avatarRyu{
+    width:54px;height:54px;flex:none;border-radius:16px;border:3px solid var(--garis);overflow:hidden;cursor:pointer;
+    background:linear-gradient(180deg,#4a3a8f,#241a52);box-shadow:0 4px 0 var(--garis);
+  }
+  .avatarRyu svg{width:100%;height:100%;display:block}
+  /* ---------- Panel info keluarga (menu ☰) ---------- */
+  .panelInfo{
+    display:none;background:linear-gradient(180deg,var(--panel2),var(--panel));border:3px solid var(--garis);border-radius:18px;
+    box-shadow:0 5px 0 var(--garis);padding:13px 15px;margin-bottom:12px;
+  }
+  .panelInfo .judul{font-size:13px;font-weight:900;letter-spacing:1.6px;color:var(--ungu);margin-bottom:9px}
+  .infoGrid{display:flex;gap:10px;flex-wrap:wrap}
+  .infoGrid .sel{background:rgba(9,13,38,.55);border:2.5px solid var(--garis);border-radius:14px;padding:8px 13px;min-width:138px;flex:1}
+  .infoGrid .sel span{display:block;font-size:9.5px;font-weight:900;text-transform:uppercase;letter-spacing:1.1px;color:var(--redup)}
+  .infoGrid .sel b{font-size:16px;font-weight:900;color:#fff}
+  .lvlKeluarga{margin-top:10px;font-size:13px;font-weight:900;color:var(--kuning);letter-spacing:.5px}
+  .lvlKeluarga .bintang{color:#525c94;letter-spacing:2px}
+  .lvlKeluarga .bintang .isi{color:var(--kuning);text-shadow:0 0 8px rgba(255,210,60,.8)}
+  .jamInfo{margin-top:6px;font-size:12px;color:var(--redup);font-weight:700}
+  /* ---------- Panel POWER KELUARGA ---------- */
   .powerPanel{
     display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin-bottom:12px;
     background:linear-gradient(180deg,#2b3f8f,#1b2450);border:3px solid #0e5f6e;border-radius:20px;
     box-shadow:0 5px 0 var(--garis),0 0 26px rgba(63,210,255,.18);padding:14px 18px;
   }
-  .powerPanel .ppLabel{font-size:13px;font-weight:900;letter-spacing:2px;color:var(--ungu);text-shadow:0 2px 0 rgba(11,16,48,.7)}
-  .powerPanel .ppTotal{font-size:37px;font-weight:900;line-height:1.05;color:#fff;text-shadow:0 3px 0 rgba(11,16,48,.75)}
-  .powerPanel .ppTotal span{color:var(--kuning)}
-  .powerPanel .ppSub{font-size:11.5px;color:var(--redup);font-weight:700}
-  .ppGrid{display:flex;gap:10px;flex-wrap:wrap;margin-left:auto}
-  .ppGrid .sel{background:rgba(9,13,38,.55);border:2.5px solid var(--garis);border-radius:14px;padding:8px 13px;min-width:128px}
+  .perisai{flex:none;width:86px;height:96px;filter:drop-shadow(0 4px 0 rgba(6,9,39,.6))}
+  .perisai svg{width:100%;height:100%;display:block}
+  .ppTengah{flex:1;min-width:210px}
+  .powerPanel .ppLabel{font-size:15px;font-weight:900;letter-spacing:2.2px;color:#fff;text-shadow:0 2px 0 rgba(11,16,48,.7)}
+  .powerPanel .ppTotal{font-size:37px;font-weight:900;line-height:1.08;color:#fff;text-shadow:0 3px 0 rgba(11,16,48,.75)}
+  .powerPanel .ppTotal span{color:var(--kuning);font-size:22px}
+  .powerPanel .ppBaris{font-size:14.5px;font-weight:800;color:var(--redup);margin-top:2px}
+  .powerPanel .ppBaris b{color:#fff}
+  .powerPanel .ppBaris .onlineB{color:var(--hijau)}
+  .ppGrid{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:11px}
+  .ppGrid .sel{background:rgba(9,13,38,.55);border:2.5px solid var(--garis);border-radius:14px;padding:8px 13px;min-width:128px;flex:1}
   .ppGrid .sel span{display:block;font-size:9.5px;font-weight:900;text-transform:uppercase;letter-spacing:1.1px;color:var(--redup)}
   .ppGrid .sel b{font-size:16.5px;font-weight:900;color:#fff}
   /* ---------- Bar baterai payout ---------- */
-  .bateraiBungkus{display:flex;align-items:center;gap:0;margin-bottom:14px}
+  .bateraiBungkus{display:flex;align-items:center;gap:0;flex-basis:100%}
   .baterai{position:relative;flex:1;height:46px;border:3px solid var(--garis);border-radius:13px;background:#101736;overflow:hidden;box-shadow:0 4px 0 var(--garis)}
   .bateraiIsi{height:100%;width:0%;background:repeating-linear-gradient(115deg,#51e884 0 18px,#35cf68 18px 36px);transition:width .8s ease;box-shadow:inset 0 0 18px rgba(255,255,255,.25)}
   .bateraiTeks{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:16.5px;letter-spacing:.6px;color:#fff;text-shadow:0 2px 0 rgba(11,16,48,.85);padding:0 8px;text-align:center}
   .bateraiKepala{flex:none;width:11px;height:24px;background:#101736;border:3px solid var(--garis);border-left:0;border-radius:0 7px 7px 0}
+  .panahBtn{
+    flex:none;margin-left:10px;width:46px;height:46px;border-radius:13px;border:3px solid var(--garis);cursor:pointer;
+    background:linear-gradient(180deg,#2ee6c8,#12a58c);color:#fff;font-size:21px;font-weight:900;box-shadow:0 4px 0 var(--garis);
+    display:flex;align-items:center;justify-content:center;font-family:inherit;
+  }
+  .panahBtn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--garis)}
+  .detailPayout{display:none;flex-basis:100%;margin-top:13px}
+  /* ---------- Dua banner ---------- */
+  .bannerRow{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+  .banner{
+    border:3px solid var(--garis);border-radius:16px;box-shadow:0 4px 0 var(--garis);padding:12px 15px;cursor:pointer;
+    display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:1.2px;font-size:16px;color:#fff;user-select:none;
+  }
+  .banner:active{transform:translateY(3px);box-shadow:0 1px 0 var(--garis)}
+  .banner .bIkon{font-size:23px;flex:none}
+  .bannerOranye{background:linear-gradient(90deg,#ff7a1c,#ffb03a 55%,#ffc93c);color:#5b2d00;text-shadow:0 1px 0 rgba(255,255,255,.35)}
+  .bannerUngu{background:linear-gradient(90deg,#3b2a7a,#6a48d8 60%,#8a5cf6)}
+  .lencanaJumlah{
+    margin-left:auto;flex:none;background:#ff3b30;color:#fff;font-size:13px;font-weight:900;min-width:26px;height:26px;
+    border-radius:9px;border:2.5px solid var(--garis);display:flex;align-items:center;justify-content:center;padding:0 6px;
+  }
+  @media (max-width:560px){ .banner{font-size:12.5px;letter-spacing:.6px;padding:10px 11px} .banner .bIkon{font-size:19px} }
+  /* ---------- Grid kartu miner ala koleksi game ---------- */
+  .judulSeksi{font-size:17px;font-weight:900;letter-spacing:.6px;margin:0 2px 11px;color:#fff;text-shadow:0 2px 0 rgba(11,16,48,.8)}
+  .judulSeksi .kuning{color:var(--kuning)}
+  .gridKartu{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+  @media (max-width:900px){ .gridKartu{grid-template-columns:repeat(2,1fr)} }
+  .gkartu{
+    background:linear-gradient(180deg,#2b3163,#1d2347);border:3px solid var(--garis);border-radius:16px;
+    padding:8px;box-shadow:0 4px 0 var(--garis);position:relative;overflow:hidden;
+  }
+  .gkartu.r-MYTHIC{border-color:#e33229;box-shadow:0 4px 0 var(--garis),0 0 16px rgba(227,50,41,.5)}
+  .gkartu.r-LEGENDARY{border-color:#e8a812;box-shadow:0 4px 0 var(--garis),0 0 14px rgba(255,201,60,.45)}
+  .gkartu.r-EPIC{border-color:#a335ee;box-shadow:0 4px 0 var(--garis),0 0 13px rgba(163,53,238,.45)}
+  .gkartu.r-RARE{border-color:#2f7bff;box-shadow:0 4px 0 var(--garis),0 0 11px rgba(47,123,255,.4)}
+  .gkartu.r-COMMON{border-color:#2fbf4f}
+  .gkartu.mati{filter:grayscale(.7) brightness(.58)}
+  .gkAtas{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+  .kelangkaan{font-size:10px;font-weight:900;letter-spacing:1.1px;padding:3.5px 10px;border-radius:7px;color:#fff;border:2px solid var(--garis);text-shadow:0 1px 0 rgba(0,0,0,.35)}
+  .k-COMMON{background:#2fbf4f}
+  .k-RARE{background:#2f7bff}
+  .k-EPIC{background:#a335ee}
+  .k-LEGENDARY{background:linear-gradient(180deg,#ffd94d,#e8a812);color:#5b3a00;text-shadow:none}
+  .k-MYTHIC{background:#e33229}
+  .gkLvl{background:#37d637;color:#0b2e16;font-weight:900;border-radius:7px;padding:3px 9px;border:2px solid var(--garis);font-size:12.5px;min-width:27px;text-align:center}
+  .gkAdegan svg{width:100%;height:auto;display:block}
+  .gkNama{font-weight:900;font-size:15.5px;margin-top:7px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  .gkHash{font-size:19px;font-weight:900;color:var(--kuning);text-shadow:0 2px 0 rgba(11,16,48,.6);margin-top:1px}
+  .gkSub{font-size:11px;color:var(--redup);font-weight:700;margin-top:1px}
+  .lencana{font-size:9px;font-weight:900;letter-spacing:.8px;padding:2px 7px;border-radius:999px;border:2px solid var(--garis)}
+  .lencana.on{background:var(--hijau);color:#0b2e16}
+  .lencana.off{background:var(--merah);color:#fff}
   /* ---------- Ruangan rak ala game ---------- */
   .ruangRak{
     position:relative;border:3px solid var(--garis);border-radius:20px;overflow:hidden;box-shadow:0 5px 0 var(--garis);
@@ -94,44 +168,20 @@
   @keyframes kedip{0%,100%{opacity:1}50%{opacity:.2}}
   .mata{transform-box:fill-box;transform-origin:center;animation:kedipMata 4.8s infinite}
   @keyframes kedipMata{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
-  .denyut{animation:denyut 1.6s ease-in-out infinite}
-  @keyframes denyut{0%,100%{opacity:1}50%{opacity:.35}}
   .zzzT{animation:naik 2.2s ease-in-out infinite}
   @keyframes naik{0%{transform:translateY(3px);opacity:.35}50%{transform:translateY(-5px);opacity:1}100%{transform:translateY(3px);opacity:.35}}
-  /* ---------- Tata letak bawah ---------- */
-  .utama2{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
-  @media (max-width:900px){ .utama2{grid-template-columns:1fr} }
-  .kotak{background:linear-gradient(180deg,var(--panel2),var(--panel));border:3px solid var(--garis);border-radius:20px;box-shadow:0 5px 0 var(--garis);padding:14px}
+  /* ---------- Kotak umum + riwayat ---------- */
+  .kotak{background:linear-gradient(180deg,var(--panel2),var(--panel));border:3px solid var(--garis);border-radius:20px;box-shadow:0 5px 0 var(--garis);padding:14px;margin-bottom:14px}
   .kotak h2{font-size:16px;font-weight:900;letter-spacing:.6px;margin-bottom:11px;color:#fff;text-shadow:0 2px 0 rgba(11,16,48,.7)}
   .kotak h2 .kuning{color:var(--kuning)}
-  /* ---------- Daftar miner ala kartu karakter ---------- */
-  .daftar{display:flex;flex-direction:column;gap:9px;max-height:760px;overflow-y:auto;padding-right:2px}
-  .daftar::-webkit-scrollbar{width:8px}.daftar::-webkit-scrollbar-thumb{background:#46539c;border-radius:6px}
-  .kartu{display:flex;gap:10px;align-items:center;background:linear-gradient(180deg,#35429a,#252d63);border:3px solid var(--garis);border-radius:16px;padding:8px 10px;box-shadow:0 3px 0 var(--garis)}
-  .kartu.mati{filter:grayscale(.65) brightness(.62)}
-  .kartu svg{width:48px;height:48px;flex:none}
-  .kartu .isi{flex:1;min-width:0}
-  .kartu .nama{font-weight:900;font-size:14.5px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
-  .lencana{font-size:9px;font-weight:900;letter-spacing:.8px;padding:2px 7px;border-radius:999px;border:2px solid var(--garis)}
-  .lencana.on{background:var(--hijau);color:#0b2e16}
-  .lencana.off{background:var(--merah);color:#fff}
-  .lencana.lvl{background:var(--ungu);color:#1d0b38}
-  .kartu .rzx{font-size:10.5px;color:var(--kuning);font-weight:900;letter-spacing:.6px;margin-top:1px}
-  .energi{height:11px;background:#12183d;border:2px solid var(--garis);border-radius:999px;overflow:hidden;margin-top:5px}
-  .energi>i{display:block;height:100%;background:linear-gradient(90deg,#2fbf5a,var(--hijau));border-radius:999px;transition:width .8s ease;position:relative;overflow:hidden}
-  .energi>i::after,.barmisi>i::after{content:'';position:absolute;top:0;bottom:0;width:38%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);animation:geser 2.2s linear infinite}
-  @keyframes geser{from{transform:translateX(-110%)}to{transform:translateX(280%)}}
-  .kartu .bawah{display:flex;justify-content:space-between;gap:6px;font-size:11px;color:var(--redup);font-weight:700;margin-top:4px;flex-wrap:wrap}
-  .kartu .bawah b{color:#fff}
-  .kartu .bawah .hash{color:var(--kuning)}
-  .kartu .detak{font-size:10px;color:var(--redup);font-weight:700;margin-top:2px}
   /* ---------- Panel misi payout ---------- */
   .misi{background:linear-gradient(180deg,#ffb03a,var(--oranye));border:3px solid var(--garis);border-radius:20px;box-shadow:0 5px 0 var(--garis),0 0 24px rgba(255,154,60,.3);padding:14px;color:#3a2403}
-  .misi h2{font-size:17px;font-weight:900;letter-spacing:.5px;color:#5b2d00;text-shadow:0 1px 0 rgba(255,255,255,.35);margin-bottom:11px}
   .submisi{background:var(--krim);border:3px solid var(--garis);border-radius:16px;padding:11px 13px;margin-bottom:11px;box-shadow:0 3px 0 var(--garis)}
   .submisi .label{font-size:10.5px;font-weight:900;text-transform:uppercase;letter-spacing:1.2px;color:#9a6a1c}
   .barmisi{height:20px;background:#fff;border:3px solid var(--garis);border-radius:999px;overflow:hidden;margin:7px 0 5px}
   .barmisi>i{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--kuning),#7ed957);transition:width .8s ease;position:relative;overflow:hidden}
+  .barmisi>i::after{content:'';position:absolute;top:0;bottom:0;width:38%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);animation:geser 2.2s linear infinite}
+  @keyframes geser{from{transform:translateX(-110%)}to{transform:translateX(280%)}}
   .persen{font-size:30px;font-weight:900;color:#2e7d1e;line-height:1}
   .hitung{font-size:21px;font-weight:900;color:#7a2dff;letter-spacing:.3px}
   .kecil{font-size:12.5px;color:#6b4d16;font-weight:700}
@@ -149,61 +199,137 @@
   .stat .label{font-size:10.5px;text-transform:uppercase;letter-spacing:1.2px;color:var(--redup);font-weight:900}
   .stat .nilai{font-size:20px;font-weight:900;margin-top:2px}
   .stat .kaki{font-size:11.5px;color:var(--redup);font-weight:700}
-  .grafik-kotak{margin-top:14px}
   canvas{width:100%;display:block}
   footer{text-align:center;color:var(--redup);font-size:12px;margin-top:18px;font-weight:700}
+  /* ---------- Nav bawah ala game ---------- */
+  .navBawah{
+    position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(1360px,100%);z-index:60;
+    display:flex;gap:8px;padding:8px 10px calc(9px + env(safe-area-inset-bottom));
+    background:rgba(10,13,38,.94);border-top:3px solid var(--garis);backdrop-filter:blur(6px);
+  }
+  .navBtn{
+    flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none;cursor:pointer;
+    background:linear-gradient(180deg,var(--panel2),var(--panel));border:3px solid var(--garis);border-radius:15px;
+    padding:7px 2px 5px;color:var(--redup);font-size:9.5px;font-weight:900;letter-spacing:.7px;font-family:inherit;
+  }
+  .navBtn svg{width:25px;height:25px}
+  .navBtn.aktif{background:linear-gradient(180deg,#1ec8da,#0e7f96);color:#fff;box-shadow:0 0 16px rgba(63,210,255,.4)}
+  .navBtn:active{transform:translateY(2px)}
 </style>
 </head>
-<body>
+<body id="atas">
 
-<!-- ===== HUD ala game ===== -->
-<div class="hud">
-  <div class="logo">
-    <div class="rzx">⛏ ROZ<span>RX</span></div>
-    <div class="tag">RZX MINING • GAME SIMULATOR</div>
-    <div class="lvl">⭐ <span id="lvlKeluarga">Lv. —</span> <span class="bintang" id="bintangKeluarga"></span></div>
+<!-- definisi gradasi bersama untuk semua SVG -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <linearGradient id="gradRGB" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#ff5d73"/><stop offset=".35" stop-color="#ffc93c"/>
+    <stop offset=".65" stop-color="#4be07a"/><stop offset="1" stop-color="#35c4ff"/>
+  </linearGradient>
+  <linearGradient id="gradPerisai" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#3f8cff"/><stop offset="1" stop-color="#1d4fd0"/>
+  </linearGradient>
+</defs></svg>
+
+<!-- ===== Bar atas ===== -->
+<div class="topbar">
+  <button class="tombolIkon" onclick="bukaPayout()" title="Dompet — payout" aria-label="Dompet">
+    <svg viewBox="0 0 24 24" fill="none"><rect x="2.5" y="5" width="19" height="15" rx="3.5" fill="#e8ecff" stroke="#060927" stroke-width="1.6"/><path d="M2.5 9.5h19" stroke="#060927" stroke-width="1.6"/><rect x="15.5" y="12.5" width="4.6" height="4" rx="1.4" fill="#ffd23c" stroke="#060927" stroke-width="1.3"/></svg>
+  </button>
+  <div class="pilSaldo">
+    <div class="koinR">X</div>
+    <div style="min-width:0">
+      <div class="nilai" id="hudSaldo">…</div>
+      <div class="rp" id="hudRp">memuat…</div>
+      <div class="laju" id="hudLaju">laju 24 jam…</div>
+    </div>
   </div>
-  <div class="pil">
-    <div class="ikon koin">X</div>
-    <div><div class="label">Saldo XMR</div><div class="nilai" id="hudSaldo">…</div><div class="kaki" id="hudLaju">memuat…</div></div>
-  </div>
-  <div class="pil">
-    <div class="ikon miner">✓</div>
-    <div><div class="label">Miner Online</div><div class="nilai" id="hudOnline">…</div><div class="kaki" style="color:var(--redup)">dari 14 miner keluarga</div></div>
-  </div>
-  <div class="pil">
-    <div class="ikon jam">◷</div>
-    <div><div class="label">Jam Server</div><div class="nilai" id="jam" style="font-size:15.5px">—</div><div class="kaki" style="color:var(--redup)">Waktu Indonesia Barat</div></div>
-  </div>
+  <div class="avatarRyu" id="avatarRyu" title="Ryu — RZX 1" onclick="lompat('seksiMiner')"></div>
+  <button class="tombolIkon" onclick="alih('panelInfo')" title="Menu info keluarga" aria-label="Menu">
+    <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="4.5" width="18" height="3.6" rx="1.8" fill="#fff"/><rect x="3" y="10.2" width="18" height="3.6" rx="1.8" fill="#fff"/><rect x="3" y="15.9" width="18" height="3.6" rx="1.8" fill="#fff"/></svg>
+  </button>
 </div>
 
-<!-- ===== Panel POWER keluarga ===== -->
-<div class="powerPanel">
-  <div>
-    <div class="ppLabel">⚡ MY POWER — KELUARGA RZX</div>
+<!-- ===== Panel info keluarga (dari tombol ☰) ===== -->
+<div class="panelInfo" id="panelInfo">
+  <div class="judul">ℹ️ INFO KELUARGA RZX</div>
+  <div class="infoGrid">
+    <div class="sel"><span>Total Shares</span><b id="infoShares">…</b></div>
+    <div class="sel"><span>Rata-rata 24 Jam</span><b id="infoAvg24">…</b></div>
+    <div class="sel"><span>Miner Online</span><b id="infoOnline">…</b></div>
+    <div class="sel"><span>Miner Tercepat</span><b id="infoTercepat">…</b></div>
+  </div>
+  <div class="lvlKeluarga">⭐ <span id="lvlKeluarga">Lv. —</span> <span class="bintang" id="bintangKeluarga"></span></div>
+  <div class="jamInfo" id="jam">—</div>
+</div>
+
+<!-- ===== Panel POWER KELUARGA ===== -->
+<div class="powerPanel" id="panelPower">
+  <div class="perisai">
+    <svg viewBox="0 0 100 112">
+      <path d="M8 62 q-6 16 2 30 M92 62 q6 16 -2 30" stroke="#e8b64c" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <path d="M14 74 l-8 4 M86 74 l8 4 M13 86 l-7 5 M87 86 l7 5" stroke="#e8b64c" stroke-width="4" stroke-linecap="round"/>
+      <path d="M50 6 L90 20 V52 C90 80 74 97 50 106 C26 97 10 80 10 52 V20 Z" fill="url(#gradPerisai)" stroke="#ffd23c" stroke-width="4"/>
+      <path d="M50 15 L82 26 V52 C82 74 69 88 50 96 C31 88 18 74 18 52 V26 Z" fill="none" stroke="#bcd8ff" stroke-width="2" opacity=".7"/>
+      <text x="50" y="72" text-anchor="middle" font-size="42" font-weight="900" fill="#fff" font-family="Arial, sans-serif">R</text>
+      <path d="M24 12 l2.2 4.6 5 .7 -3.6 3.5 .9 5 -4.5 -2.4 -4.5 2.4 .9 -5 -3.6 -3.5 5 -.7z" fill="#ffd23c"/>
+      <path d="M76 12 l2.2 4.6 5 .7 -3.6 3.5 .9 5 -4.5 -2.4 -4.5 2.4 .9 -5 -3.6 -3.5 5 -.7z" fill="#ffd23c"/>
+    </svg>
+  </div>
+  <div class="ppTengah">
+    <div class="ppLabel">⚡ POWER KELUARGA</div>
     <div class="ppTotal" id="powerTotal">…</div>
-    <div class="ppSub">total hashrate keluarga sesaat</div>
+    <div class="ppBaris">Total hashrate keluarga sesaat • <span class="onlineB">Online: <b id="hudOnline">…</b></span></div>
   </div>
-  <div class="ppGrid">
-    <div class="sel"><span>Rata-rata 1 jam</span><b id="powerAvg1">…</b></div>
-    <div class="sel"><span>Rata-rata 24 jam</span><b id="powerAvg24">…</b></div>
-    <div class="sel"><span>Miner online</span><b id="powerOnline">…</b></div>
-    <div class="sel"><span>Total shares</span><b id="powerShares">…</b></div>
+  <div class="bateraiBungkus">
+    <div class="baterai">
+      <div class="bateraiIsi" id="bateraiIsi"></div>
+      <div class="bateraiTeks" id="bateraiTeks">🔋 PAYOUT …</div>
+    </div>
+    <div class="bateraiKepala"></div>
+    <button class="panahBtn" onclick="alih('detailPayout')" title="Rincian payout" aria-label="Rincian payout">▾</button>
+  </div>
+  <div class="detailPayout" id="detailPayout">
+    <div class="ppGrid">
+      <div class="sel"><span>Rata-rata 1 jam</span><b id="powerAvg1">…</b></div>
+      <div class="sel"><span>Rata-rata 24 jam</span><b id="powerAvg24">…</b></div>
+      <div class="sel"><span>Miner online</span><b id="powerOnline">…</b></div>
+      <div class="sel"><span>Total shares</span><b id="powerShares">…</b></div>
+    </div>
+    <div class="misi">
+      <div class="submisi" style="margin-bottom:0">
+        <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:8px">
+          <span class="label">🏆 Misi Payout Pool</span>
+          <span class="persen" id="persen">…</span>
+        </div>
+        <div class="barmisi"><i id="barPayout"></i></div>
+        <p class="kecil" id="saldoTeks">Memuat saldo…</p>
+        <div class="baris"><span>Saldo ≈</span><b id="saldoRp">…</b></div>
+        <div class="baris"><span>Sisa ke ambang</span><b id="sisaTeks">…</b></div>
+        <div class="baris"><span>Laju kredit</span><b id="lajuTeks">…</b></div>
+        <div class="baris"><span>Blok hari ini</span><b id="blokHariIni">…</b></div>
+        <p class="kecil" style="margin-top:9px">⏳ Estimasi cair dalam</p>
+        <p class="hitung" id="hitungMundur">…</p>
+        <p class="kecil" id="estimasiTeks" style="margin-top:5px"></p>
+      </div>
+      <button class="tombol" style="margin-top:11px" onclick="muatSemua()">↻ SEGARKAN</button>
+      <p class="kecil" id="teksWaktu" style="text-align:center;margin-top:8px"></p>
+    </div>
   </div>
 </div>
 
-<!-- ===== Bar baterai payout ===== -->
-<div class="bateraiBungkus">
-  <div class="baterai">
-    <div class="bateraiIsi" id="bateraiIsi"></div>
-    <div class="bateraiTeks" id="bateraiTeks">🔋 PAYOUT …</div>
-  </div>
-  <div class="bateraiKepala"></div>
+<!-- ===== Dua banner ===== -->
+<div class="bannerRow">
+  <div class="banner bannerOranye" onclick="bukaPayout()"><span class="bIkon">🏆</span> PAYOUT MISSION</div>
+  <div class="banner bannerUngu" onclick="lompat('seksiRiwayat')"><span class="bIkon">🧾</span> RIWAYAT <span class="lencanaJumlah" id="lencanaRiwayat">–</span></div>
 </div>
+
+<!-- ===== Grid kartu miner ===== -->
+<h2 class="judulSeksi" id="seksiMiner">🎮 KOLEKSI <span class="kuning">MINER KELUARGA</span></h2>
+<div class="gridKartu" id="gridKartuMiner"><p style="color:var(--redup);font-size:13px;font-weight:700">Memuat miner…</p></div>
 
 <!-- ===== Ruangan rak miner ===== -->
 <div class="ruangRak" id="ruangRak">
-  <h2>🏭 RUANG MINING — <span class="kuning">RAK KELUARGA RZX</span></h2>
+  <h2>🏭 RUANG RAK — <span class="kuning">RAK KELUARGA RZX</span></h2>
   <div class="gridRak" id="gridRak"></div>
   <div class="koinTerbang" style="left:10%;animation-duration:8s;animation-delay:.6s">X</div>
   <div class="koinTerbang" style="left:31%;animation-duration:10s;animation-delay:3s;width:20px;height:20px;font-size:11px">X</div>
@@ -213,45 +339,21 @@
   <div class="koinTerbang" style="left:42%;animation-duration:12s;animation-delay:7s;width:17px;height:17px;font-size:9px">X</div>
 </div>
 
-<div class="utama2">
-  <!-- ===== Daftar miner ala kartu karakter ===== -->
-  <div class="kotak">
-    <h2>🐾 DAFTAR <span class="kuning">MINER</span></h2>
-    <div class="daftar" id="daftarMiner"><p style="color:var(--redup);font-size:13px;font-weight:700">Memuat miner…</p></div>
+<!-- ===== Riwayat blok + pembayaran ===== -->
+<div class="kotak" id="seksiRiwayat">
+  <h2>🧾 RIWAYAT — <span class="kuning">BLOK &amp; PEMBAYARAN</span></h2>
+  <div class="submisi">
+    <div class="label" style="margin-bottom:3px">🧱 5 Blok Terakhir</div>
+    <div id="blokList"><p class="kecil">Memuat…</p></div>
   </div>
-
-  <!-- ===== Panel misi payout ===== -->
-  <div class="misi">
-    <h2>🏆 PAYOUT MISSION</h2>
-    <div class="submisi">
-      <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:8px">
-        <span class="label">Misi Payout Pool</span>
-        <span class="persen" id="persen">…</span>
-      </div>
-      <div class="barmisi"><i id="barPayout"></i></div>
-      <p class="kecil" id="saldoTeks">Memuat saldo…</p>
-      <div class="baris"><span>Saldo ≈</span><b id="saldoRp">…</b></div>
-      <div class="baris"><span>Sisa ke ambang</span><b id="sisaTeks">…</b></div>
-      <div class="baris"><span>Laju kredit</span><b id="lajuTeks">…</b></div>
-      <div class="baris"><span>Blok hari ini</span><b id="blokHariIni">…</b></div>
-      <p class="kecil" style="margin-top:9px">⏳ Estimasi cair dalam</p>
-      <p class="hitung" id="hitungMundur">…</p>
-      <p class="kecil" id="estimasiTeks" style="margin-top:5px"></p>
-    </div>
-    <div class="submisi">
-      <div class="label" style="margin-bottom:3px">🧱 5 Blok Terakhir</div>
-      <div id="blokList"><p class="kecil">Memuat…</p></div>
-    </div>
-    <div class="submisi">
-      <div class="label" style="margin-bottom:3px">💸 3 Pembayaran Terakhir</div>
-      <div id="bayarList"><p class="kecil">Memuat…</p></div>
-    </div>
-    <button class="tombol" onclick="muatSemua()">↻ SEGARKAN</button>
-    <p class="kecil" id="teksWaktu" style="text-align:center;margin-top:8px"></p>
+  <div class="submisi" style="margin-bottom:0">
+    <div class="label" style="margin-bottom:3px">💸 3 Pembayaran Terakhir</div>
+    <div id="bayarList"><p class="kecil">Memuat…</p></div>
   </div>
 </div>
 
-<!-- ===== Statistik bawah ===== -->
+<!-- ===== Statistik keluarga ===== -->
+<div id="seksiStatistik">
 <div class="stat-row">
   <div class="stat"><div class="label">Terkredit Hari Ini</div><div class="nilai" style="color:var(--hijau)" id="kHariIni">…</div><div class="kaki" id="kHariIniRp">sejak 00:00 WIB</div></div>
   <div class="stat"><div class="label">Estimasi 24 Jam</div><div class="nilai" id="kEst24">…</div><div class="kaki">rata-rata berjalan (dailyCredited)</div></div>
@@ -264,14 +366,34 @@
   <div class="stat"><div class="label">Miner Online</div><div class="nilai" style="color:var(--hijau)" id="kOnlineFam">…</div><div class="kaki">dari 14 miner keluarga</div></div>
   <div class="stat"><div class="label">Miner Tercepat Saat Ini</div><div class="nilai" style="color:var(--pink)" id="kTercepat">…</div><div class="kaki" id="kTercepatHash">hashrate sesaat tertinggi</div></div>
 </div>
+</div>
 
-<div class="kotak grafik-kotak">
+<div class="kotak" id="seksiGrafik" style="margin-top:14px">
   <h2>📊 KREDIT POOL — <span class="kuning">7 HARI TERAKHIR</span></h2>
   <canvas id="grafik" width="900" height="230"></canvas>
   <p style="color:var(--redup);font-size:12.5px;font-weight:700;margin-top:6px" id="teksGrafik"></p>
 </div>
 
 <footer>RZX Mining Family — data live HashVault • hanya statistik, tanpa kontrol miner</footer>
+
+<!-- ===== Nav bawah ala game ===== -->
+<nav class="navBawah">
+  <a class="navBtn aktif" onclick="lompat('atas')">
+    <svg viewBox="0 0 24 24" fill="none"><path d="M3 11.5 L12 3.5 L21 11.5 V20 a1.5 1.5 0 0 1 -1.5 1.5 h-15 A1.5 1.5 0 0 1 3 20 Z" fill="currentColor"/><rect x="9.5" y="14" width="5" height="7" rx="1" fill="#0b0f2a"/></svg>
+    BERANDA</a>
+  <a class="navBtn" onclick="lompat('seksiMiner')">
+    <svg viewBox="0 0 24 24" fill="none"><path d="M7 8.5 a3 3 0 1 1 3 -3 M17 8.5 a3 3 0 1 0 -3 -3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="4" y="10" width="16" height="9" rx="2.5" fill="currentColor"/><circle cx="9" cy="14.5" r="1.6" fill="#0b0f2a"/><circle cx="15" cy="14.5" r="1.6" fill="#0b0f2a"/></svg>
+    MINER</a>
+  <a class="navBtn" onclick="bukaPayout()">
+    <svg viewBox="0 0 24 24" fill="none"><path d="M4 18 L3 7.5 L8 11 L12 4.5 L16 11 L21 7.5 L20 18 Z" fill="currentColor"/><rect x="4" y="19" width="16" height="2.4" rx="1.2" fill="currentColor"/></svg>
+    PAYOUT</a>
+  <a class="navBtn" onclick="lompat('seksiGrafik')">
+    <svg viewBox="0 0 24 24" fill="none"><rect x="4" y="12" width="4" height="8" rx="1.2" fill="currentColor"/><rect x="10" y="7" width="4" height="13" rx="1.2" fill="currentColor"/><rect x="16" y="3.5" width="4" height="16.5" rx="1.2" fill="currentColor"/></svg>
+    GRAFIK</a>
+  <a class="navBtn" onclick="lompat('seksiRiwayat')">
+    <svg viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="3.4" rx="1.7" fill="currentColor"/><rect x="4" y="10.3" width="16" height="3.4" rx="1.7" fill="currentColor"/><rect x="4" y="16.6" width="16" height="3.4" rx="1.7" fill="currentColor"/></svg>
+    MENU</a>
+</nav>
 
 <script>
 const ALAMAT = '47n4jgTwjopG2MUZM8shLUXXrANmKhyunFdBAnBKRqdgHoh6T4Uq41eT54x4biKPibBauS1wLzdndCcmWMXZV8aW7nc2iVZ';
@@ -300,6 +422,21 @@ const SUSUNAN_RAK = [
   ['joko','mega','AntoJr'],
   ['Badrih','Baros','Wowo'],
 ];
+
+/* ---------- Navigasi antar seksi ---------- */
+function lompat(id){
+  const e = document.getElementById(id);
+  if(e) e.scrollIntoView({behavior:'smooth', block:'start'});
+}
+function alih(id){
+  const e = document.getElementById(id);
+  if(e) e.style.display = (e.style.display === 'block') ? 'none' : 'block';
+}
+function bukaPayout(){
+  const d = document.getElementById('detailPayout');
+  if(d) d.style.display = 'block';
+  lompat('panelPower');
+}
 
 async function ambil(path){
   for(const h of HOSTS){
@@ -399,7 +536,7 @@ function avatar(k, online){
   return `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">${wajahIsi(k, online)}</svg>`;
 }
 
-/* ---------- Unit miner bertema per anggota (desain orisinal RZX) ---------- */
+/* ---------- Adegan kartu koleksi: karakter di belakang rig 3 kipas ---------- */
 function bilahKipas(r, warna){
   let s = '';
   for(let i = 0; i < 5; i++){
@@ -407,6 +544,38 @@ function bilahKipas(r, warna){
   }
   return s;
 }
+function kartuSVG(k, hidup){
+  const b = k.bulu;
+  const lum = (parseInt(b.slice(1,3),16)*299 + parseInt(b.slice(3,5),16)*587 + parseInt(b.slice(5,7),16)*114) / 1000;
+  const warnaBilah = lum < 70 ? '#9fd8ff' : shade(b, 1.35);
+  const kipas = cx => `<g transform="translate(${cx},100)">
+      <circle r="24" fill="#10182e" stroke="#060927" stroke-width="3"/>
+      <circle class="ringRGB" r="20.5" fill="none" stroke="url(#gradRGB)" stroke-width="3"/>
+      <circle r="14" fill="none" stroke="#2c3a5f" stroke-width="1.6"/>
+      <circle r="8" fill="none" stroke="#2c3a5f" stroke-width="1.4"/>
+      <path d="M-20.5 0 H20.5 M0 -20.5 V20.5 M-14.5 -14.5 L14.5 14.5 M14.5 -14.5 L-14.5 14.5" stroke="#2c3a5f" stroke-width="1.4"/>
+      <g${hidup ? ' class="kipas"' : ''}>${bilahKipas(18, warnaBilah)}</g>
+      <circle r="4.8" fill="#060927" stroke="#46539c" stroke-width="1.6"/>
+    </g>`;
+  return `<svg viewBox="0 0 220 156" xmlns="http://www.w3.org/2000/svg">
+    <rect x="2" y="2" width="216" height="152" rx="12" fill="#141a3d"/>
+    <circle cx="26" cy="24" r="1.6" fill="#ffffff" opacity=".35"/><circle cx="196" cy="18" r="1.4" fill="#ffffff" opacity=".3"/>
+    <circle cx="52" cy="12" r="1.2" fill="#ffffff" opacity=".25"/><circle cx="168" cy="34" r="1.3" fill="#ffffff" opacity=".28"/>
+    <path d="M84 80 q26 -15 52 0 l2 8 l-56 0z" fill="${shade(b,.8)}"/>
+    <g transform="translate(78,6)">${wajahIsi(k, hidup)}</g>
+    <rect x="14" y="76" width="192" height="70" rx="9" fill="${shade(b,.85)}" stroke="#060927" stroke-width="3"/>
+    <rect x="20" y="81" width="180" height="8" rx="4" fill="#ffffff" opacity=".15"/>
+    ${kipas(52)}${kipas(110)}${kipas(168)}
+    <circle class="ledkedip" cx="27" cy="136" r="3.4" fill="${hidup ? '#51e884' : '#ff5d73'}"/>
+    <g transform="translate(110,136)">
+      <circle r="9.5" fill="#f26822" stroke="#060927" stroke-width="2.4"/>
+      <text y="4.6" text-anchor="middle" font-size="12.5" font-weight="900" fill="#ffffff" font-family="Arial, sans-serif">X</text>
+    </g>
+    ${hidup ? '' : '<text class="zzzT" x="192" y="30" font-size="16" font-weight="900" fill="#bcd2ff" font-family="Arial, sans-serif">Z z z</text>'}
+  </svg>`;
+}
+
+/* ---------- Unit miner bertema per anggota (desain orisinal RZX) ---------- */
 function unitSVG(k){
   const b = k.bulu;
   const lum = (parseInt(b.slice(1,3),16)*299 + parseInt(b.slice(3,5),16)*587 + parseInt(b.slice(5,7),16)*114) / 1000;
@@ -473,11 +642,7 @@ function unitSVG(k){
 
 /* ---------- Rak besi bertingkat 4 ---------- */
 function rakSVG(idx, anggota){
-  let isi = `<defs><linearGradient id="gradRGB" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#ff5d73"/><stop offset=".35" stop-color="#ffc93c"/>
-      <stop offset=".65" stop-color="#4be07a"/><stop offset="1" stop-color="#35c4ff"/>
-    </linearGradient></defs>`;
-  isi += `<rect x="102" y="0" width="96" height="21" rx="6" fill="#ffd23c" stroke="#060927" stroke-width="2.5"/>
+  let isi = `<rect x="102" y="0" width="96" height="21" rx="6" fill="#ffd23c" stroke="#060927" stroke-width="2.5"/>
     <text x="150" y="15" text-anchor="middle" font-size="13" font-weight="900" fill="#5b3a00" font-family="Arial, sans-serif">RAK ${idx+1}</text>
     <rect x="2" y="25" width="296" height="11" rx="4" fill="#39406b" stroke="#060927" stroke-width="2.5"/>
     <rect x="5" y="25" width="8" height="435" fill="#2c3357" stroke="#060927" stroke-width="2"/>
@@ -623,6 +788,13 @@ async function muatSemua(){
       totalShares += w.validShares || 0;
       if((w.hashRate || 0) > maksHash){ maksHash = w.hashRate; tercepat = k; }
     });
+    /* kelangkaan dari peringkat shares: 2 MYTHIC, 3 LEGENDARY, 3 EPIC, 3 RARE, sisa COMMON */
+    const peringkat = KELUARGA.map(k => ({worker:k.worker, s:(peta[k.worker] || {}).validShares || 0}))
+      .sort((a, b) => b.s - a.s);
+    const petaLangka = {};
+    peringkat.forEach((p, i) => {
+      petaLangka[p.worker] = i < 2 ? 'MYTHIC' : i < 5 ? 'LEGENDARY' : i < 8 ? 'EPIC' : i < 11 ? 'RARE' : 'COMMON';
+    });
     const kartuHtml = [];
     KELUARGA.forEach(k => {
       const w = peta[k.worker];
@@ -632,18 +804,13 @@ async function muatSemua(){
       totalHash += hash;
       const shares = w ? (w.validShares || 0) : 0;
       const lvl = levelDariShares(shares);
-      const energi = maksHash > 0 ? Math.round(hash / maksHash * 100) : 0;
-      const mentahShare = w ? (w.lastShareTime ?? w.lastShare ?? w.last_share_time ?? null) : null;
-      const tsShare = mentahShare ? (mentahShare < 1e12 ? mentahShare * 1000 : mentahShare) : 0;
-      kartuHtml.push(`<div class="kartu${hidup ? '' : ' mati'}">
-        ${avatar(k, hidup)}
-        <div class="isi">
-          <div class="nama">${k.nama} <span class="lencana ${hidup ? 'on' : 'off'}">${hidup ? 'ONLINE' : 'OFFLINE'}</span> <span class="lencana lvl">Lv.${lvl} • ${roman(lvl)}</span></div>
-          <div class="rzx">RZX ${k.rzx} • SHARES ${shares.toLocaleString('id-ID')}</div>
-          <div class="energi"><i style="width:${hidup ? energi : 0}%"></i></div>
-          <div class="bawah"><span>⚡ <b class="hash">${angka(hash)} H/s</b></span><span>1j <b>${w ? angka(w.avg1hashRate || 0) : 0}</b></span><span>24j <b>${w ? angka(w.avg24hashRate || 0) : 0}</b></span><span><b>${hidup ? energi : 0}%</b></span></div>
-          <div class="detak">${w ? 'detak ' + relatif(w.lastHeartBeat) : 'tidak ada di pool'}${tsShare ? ' • share terakhir ' + relatif(tsShare) : ''}</div>
-        </div>
+      const langka = petaLangka[k.worker];
+      kartuHtml.push(`<div class="gkartu r-${langka}${hidup ? '' : ' mati'}">
+        <div class="gkAtas"><span class="kelangkaan k-${langka}">${langka}</span><span class="gkLvl">${lvl}</span></div>
+        <div class="gkAdegan">${kartuSVG(k, hidup)}</div>
+        <div class="gkNama">${k.nama} <span class="lencana ${hidup ? 'on' : 'off'}">${hidup ? 'ONLINE' : 'OFFLINE'}</span></div>
+        <div class="gkHash">⚡ ${angka(hash)} H/s</div>
+        <div class="gkSub">RZX ${k.rzx} • 24j ${angka(w ? (w.avg24hashRate || 0) : 0)} H/s • ⛏ ${angka(shares)} shares • Lv.${lvl} ${roman(lvl)}</div>
       </div>`);
       /* perbarui unit di rak */
       const ug = document.getElementById('ug-' + k.worker);
@@ -662,9 +829,9 @@ async function muatSemua(){
         if(uz) uz.style.display = hidup ? 'none' : 'block';
       }
     });
-    document.getElementById('daftarMiner').innerHTML = kartuHtml.join('');
+    document.getElementById('gridKartuMiner').innerHTML = kartuHtml.join('');
 
-    /* HUD + panel POWER */
+    /* Panel POWER + info keluarga */
     const elPower = document.getElementById('powerTotal');
     elPower.innerHTML = angka(totalHash) + ' <span>H/s</span>';
     denyutAngka(elPower);
@@ -675,6 +842,10 @@ async function muatSemua(){
     const elHudOnline = document.getElementById('hudOnline');
     elHudOnline.textContent = online + ' / ' + KELUARGA.length;
     denyutAngka(elHudOnline);
+    setTeks('infoShares', angka(totalShares));
+    setTeks('infoAvg24', angka(totalAvg24) + ' H/s');
+    setTeks('infoOnline', online + ' / ' + KELUARGA.length);
+    if(tercepat) setTeks('infoTercepat', tercepat.nama + ' — ' + angka(maksHash) + ' H/s');
     const lvlFam = Math.max(1, Math.floor(Math.log2(totalShares / 1000 + 1)));
     setTeks('lvlKeluarga', 'Lv. ' + lvlFam + ' Keluarga');
     const bintangIsi = Math.round(online / KELUARGA.length * 5);
@@ -699,6 +870,7 @@ async function muatSemua(){
     const elSaldo = document.getElementById('hudSaldo');
     elSaldo.textContent = fmtXmr(saldo);
     denyutAngka(elSaldo);
+    setTeks('hudRp', hargaXmr ? '≈ ' + rp(saldo * hargaXmr) : 'harga belum terbaca');
     document.getElementById('hudLaju').textContent = harian > 0
       ? '+' + fmtXmr(harian/24) + ' /jam • laju 24 jam'
       : 'laju 24 jam belum terbaca';
@@ -754,6 +926,7 @@ async function muatSemua(){
         const tgl = ts ? new Date(ts).toLocaleString('id-ID', {timeZone:'Asia/Jakarta', day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'}) + ' WIB' : '—';
         return `<div class="baris"><span>${tgl}</span><b style="color:#2e7d1e">${fmtXmr(xmr)}</b></div>`;
       }).join('') : '<p class="kecil">Belum ada data pembayaran terbaca.</p>';
+    setTeks('lencanaRiwayat', String(Math.min(rewards.length, 5) + bayar.length));
 
     gambarGrafik(rewards);
     document.getElementById('teksWaktu').textContent = 'diperbarui ' + new Date().toLocaleTimeString('id-ID', {timeZone:'Asia/Jakarta'}) + ' WIB • otomatis tiap 60 detik';
@@ -766,6 +939,7 @@ function jam(){
     new Date().toLocaleString('id-ID', {timeZone:'Asia/Jakarta', weekday:'long', day:'numeric', month:'long', hour:'2-digit', minute:'2-digit', second:'2-digit'}) + ' WIB';
 }
 jam(); setInterval(jam, 1000);
+document.getElementById('avatarRyu').innerHTML = avatar(KELUARGA[0], true);
 bangunRak();
 muatSemua();
 setInterval(muatSemua, 60000);
