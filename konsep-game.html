@@ -18,10 +18,11 @@
       var(--langit);
     color:var(--teks);
     font-family:'Arial Rounded MT Bold','Segoe UI Rounded','Segoe UI',system-ui,-apple-system,sans-serif;
+    font-variant-numeric:tabular-nums; line-height:1.45;
     padding:14px 12px 30px; max-width:1360px; margin:0 auto;
   }
   /* ---------- HUD ala game ---------- */
-  .hud{display:flex;gap:10px;flex-wrap:wrap;align-items:stretch;margin-bottom:12px}
+  .hud{display:flex;gap:12px;flex-wrap:wrap;align-items:stretch;margin-bottom:14px}
   .logo{
     background:linear-gradient(180deg,#37479f,#1a2456);border:3px solid var(--garis);border-radius:18px;
     box-shadow:0 4px 0 var(--garis),0 0 22px rgba(63,210,255,.22);padding:8px 16px 10px;display:flex;flex-direction:column;justify-content:center;min-width:180px;
@@ -35,7 +36,7 @@
   .logo .lvl .bintang .isi{color:var(--kuning);text-shadow:0 0 8px rgba(255,210,60,.8)}
   .pil{
     flex:1 1 150px;background:linear-gradient(180deg,var(--panel2),var(--panel));border:3px solid var(--garis);border-radius:18px;
-    box-shadow:0 4px 0 var(--garis);padding:9px 14px;display:flex;align-items:center;gap:11px;min-width:150px;
+    box-shadow:0 4px 0 var(--garis),inset 0 1px 0 rgba(255,255,255,.14);padding:9px 14px;display:flex;align-items:center;gap:11px;min-width:150px;
   }
   .pil .ikon{width:42px;height:42px;flex:none;border-radius:50%;border:3px solid var(--garis);display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:900}
   .ikon.koin{background:radial-gradient(circle at 35% 30%,#fff3a0,var(--kuning) 65%,#e8a812);color:#7a5200;animation:putarKoin 4.5s ease-in-out infinite}
@@ -51,9 +52,9 @@
   .pil .kaki{font-size:11px;color:var(--hijau);font-weight:700}
   /* ---------- Panel POWER ---------- */
   .powerPanel{
-    display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin-bottom:12px;
+    display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin-bottom:14px;
     background:linear-gradient(180deg,#2b3f8f,#1b2450);border:3px solid #0e5f6e;border-radius:20px;
-    box-shadow:0 5px 0 var(--garis),0 0 26px rgba(63,210,255,.18);padding:14px 18px;
+    box-shadow:0 5px 0 var(--garis),0 0 26px rgba(63,210,255,.18),inset 0 1px 0 rgba(255,255,255,.16);padding:14px 18px;
   }
   .powerPanel .ppLabel{font-size:13px;font-weight:900;letter-spacing:2px;color:var(--ungu);text-shadow:0 2px 0 rgba(11,16,48,.7)}
   .powerPanel .ppTotal{font-size:37px;font-weight:900;line-height:1.05;color:#fff;text-shadow:0 3px 0 rgba(11,16,48,.75)}
@@ -61,7 +62,7 @@
   .powerPanel .ppSub{font-size:11.5px;color:var(--redup);font-weight:700}
   .ppGrid{display:flex;gap:10px;flex-wrap:wrap;margin-left:auto}
   .ppGrid .sel{background:rgba(9,13,38,.55);border:2.5px solid var(--garis);border-radius:14px;padding:8px 13px;min-width:128px}
-  .ppGrid .sel span{display:block;font-size:9.5px;font-weight:900;text-transform:uppercase;letter-spacing:1.1px;color:var(--redup)}
+  .ppGrid .sel span{display:block;font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:1.3px;color:var(--redup)}
   .ppGrid .sel b{font-size:16.5px;font-weight:900;color:#fff}
   /* ---------- Bar baterai payout ---------- */
   .bateraiBungkus{display:flex;align-items:center;gap:0;margin-bottom:14px}
@@ -73,7 +74,7 @@
   @keyframes kilauUjung{0%,100%{opacity:.15;transform:translateX(0)}50%{opacity:1;transform:translateX(-8px)}}
   .bateraiIsi::before{content:'';position:absolute;top:0;bottom:0;left:0;width:44px;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.45),rgba(255,255,255,0));animation:sapuKilau 2.2s linear infinite}
   @keyframes sapuKilau{from{transform:translateX(-60px)}to{transform:translateX(120vw)}}
-  .bateraiTeks{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:16.5px;letter-spacing:.6px;color:#fff;text-shadow:0 2px 0 rgba(11,16,48,.85);padding:0 8px;text-align:center}
+  .bateraiTeks{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:16.5px;letter-spacing:.6px;color:#fff;text-shadow:0 2px 0 rgba(11,16,48,.85);padding:0 8px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .bateraiKepala{flex:none;width:11px;height:24px;background:#101736;border:3px solid var(--garis);border-left:0;border-radius:0 7px 7px 0}
   /* ---------- Ruangan rak ala game ---------- */
   .ruangRak{
@@ -84,7 +85,7 @@
   }
   .ruangRak::before{content:'';position:absolute;left:0;right:0;top:0;height:76%;
     background:radial-gradient(rgba(255,255,255,.09) 1.5px, transparent 1.6px) 0 0/26px 26px;pointer-events:none}
-  .ruangRak h2{position:relative;font-size:17px;font-weight:900;letter-spacing:.6px;margin:0 2px 12px;color:#fff;text-shadow:0 2px 0 rgba(11,16,48,.8)}
+  .ruangRak h2{position:relative;font-size:17px;font-weight:900;letter-spacing:.8px;margin:0 2px 12px;color:#fff;text-shadow:0 2px 0 rgba(11,16,48,.8)}
   .ruangRak h2 .kuning{color:var(--kuning)}
   .gridRak{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
   @media (max-width:900px){ .gridRak{grid-template-columns:repeat(2,1fr)} }
@@ -102,6 +103,12 @@
   @keyframes denyutRing{0%,100%{opacity:1}50%{opacity:.55}}
   .ledkedip{animation:kedip 1.5s ease-in-out infinite}
   @keyframes kedip{0%,100%{opacity:1}50%{opacity:.2}}
+  .ledMini{animation:kedip 1.25s ease-in-out infinite}
+  .stripRGB{filter:drop-shadow(0 0 5px rgba(0,176,255,.65));animation:denyutStrip 2.4s ease-in-out infinite}
+  @keyframes denyutStrip{0%,100%{opacity:1}50%{opacity:.72}}
+  .pulsKabel{stroke-dasharray:.1 15;stroke-linecap:round;opacity:0}
+  .kabelJalan .pulsKabel{opacity:.55;animation:alirPuls 1s linear infinite}
+  @keyframes alirPuls{to{stroke-dashoffset:-151}}
   .mata{transform-box:fill-box;transform-origin:center;animation:kedipMata 4.8s infinite}
   @keyframes kedipMata{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
   .denyut{animation:denyut 1.6s ease-in-out infinite}
@@ -111,8 +118,8 @@
   /* ---------- Tata letak bawah ---------- */
   .utama2{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
   @media (max-width:900px){ .utama2{grid-template-columns:1fr} }
-  .kotak{background:linear-gradient(180deg,var(--panel2),var(--panel));border:3px solid var(--garis);border-radius:20px;box-shadow:0 5px 0 var(--garis);padding:14px}
-  .kotak h2{font-size:16px;font-weight:900;letter-spacing:.6px;margin-bottom:11px;color:#fff;text-shadow:0 2px 0 rgba(11,16,48,.7)}
+  .kotak{background:linear-gradient(180deg,var(--panel2),var(--panel));border:3px solid var(--garis);border-radius:20px;box-shadow:0 5px 0 var(--garis),inset 0 1px 0 rgba(255,255,255,.14);padding:14px}
+  .kotak h2{font-size:17px;font-weight:900;letter-spacing:.8px;margin-bottom:11px;color:#fff;text-shadow:0 2px 0 rgba(11,16,48,.7)}
   .kotak h2 .kuning{color:var(--kuning)}
   /* ---------- Daftar miner ala kartu karakter ---------- */
   .daftar{display:flex;flex-direction:column;gap:9px;max-height:760px;overflow-y:auto;padding-right:2px}
@@ -136,10 +143,10 @@
   .kartu .bawah .hash{color:var(--kuning)}
   .kartu .detak{font-size:10px;color:var(--redup);font-weight:700;margin-top:2px}
   /* ---------- Panel misi payout ---------- */
-  .misi{background:linear-gradient(180deg,#ffb03a,var(--oranye));border:3px solid var(--garis);border-radius:20px;box-shadow:0 5px 0 var(--garis),0 0 24px rgba(255,154,60,.3);padding:14px;color:#3a2403}
-  .misi h2{font-size:17px;font-weight:900;letter-spacing:.5px;color:#5b2d00;text-shadow:0 1px 0 rgba(255,255,255,.35);margin-bottom:11px}
+  .misi{background:linear-gradient(180deg,#ffb03a,var(--oranye));border:3px solid var(--garis);border-radius:20px;box-shadow:0 5px 0 var(--garis),0 0 24px rgba(255,154,60,.3),inset 0 1px 0 rgba(255,255,255,.35);padding:14px;color:#3a2403}
+  .misi h2{font-size:17px;font-weight:900;letter-spacing:.8px;color:#5b2d00;text-shadow:0 1px 0 rgba(255,255,255,.35);margin-bottom:11px}
   .submisi{background:var(--krim);border:3px solid var(--garis);border-radius:16px;padding:11px 13px;margin-bottom:11px;box-shadow:0 3px 0 var(--garis)}
-  .submisi .label{font-size:10.5px;font-weight:900;text-transform:uppercase;letter-spacing:1.2px;color:#9a6a1c}
+  .submisi .label{font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:1.4px;color:#9a6a1c}
   .barmisi{height:20px;background:#fff;border:3px solid var(--garis);border-radius:999px;overflow:hidden;margin:7px 0 5px}
   .barmisi>i{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--kuning),#7ed957);transition:width .8s ease;position:relative;overflow:hidden}
   .persen{font-size:30px;font-weight:900;color:#2e7d1e;line-height:1}
@@ -155,13 +162,41 @@
   button.tombol:active{transform:translateY(3px);box-shadow:0 1px 0 var(--garis)}
   /* ---------- Statistik bawah + grafik ---------- */
   .stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:14px}
-  .stat{background:linear-gradient(180deg,var(--panel2),var(--panel));border:3px solid var(--garis);border-radius:16px;box-shadow:0 4px 0 var(--garis);padding:12px 15px}
-  .stat .label{font-size:10.5px;text-transform:uppercase;letter-spacing:1.2px;color:var(--redup);font-weight:900}
+  .stat{background:linear-gradient(180deg,var(--panel2),var(--panel));border:3px solid var(--garis);border-radius:16px;box-shadow:0 4px 0 var(--garis),inset 0 1px 0 rgba(255,255,255,.14);padding:12px 15px}
+  .stat .label{font-size:10px;text-transform:uppercase;letter-spacing:1.4px;color:var(--redup);font-weight:900}
   .stat .nilai{font-size:20px;font-weight:900;margin-top:2px}
   .stat .kaki{font-size:11.5px;color:var(--redup);font-weight:700}
   .grafik-kotak{margin-top:14px}
   canvas{width:100%;display:block}
   footer{text-align:center;color:var(--redup);font-size:12px;margin-top:18px;font-weight:700}
+  /* ---------- Layar kecil (HP): ringkas, tanpa sesak/overflow ---------- */
+  @media (max-width:560px){
+    body{padding:10px 8px 24px}
+    .logo{min-width:0;flex:1 1 100%;padding:8px 12px 9px}
+    .logo .rzx{font-size:25px}
+    .pil{flex:1 1 44%;min-width:0;padding:8px 10px;gap:8px}
+    .pil .ikon{width:36px;height:36px;font-size:16px}
+    .pil .nilai{font-size:16px}
+    .powerPanel{padding:12px;gap:10px}
+    .powerPanel .ppTotal{font-size:27px}
+    .ppGrid{margin-left:0;width:100%}
+    .ppGrid .sel{flex:1 1 44%;min-width:0;padding:7px 10px}
+    .ppGrid .sel b{font-size:15px}
+    .baterai{height:40px}
+    .bateraiTeks{font-size:13.5px}
+    .ruangRak{padding:12px 8px 16px}
+    .gridRak{gap:8px}
+    .rakKartu{padding:0}
+    .kotak,.misi{padding:11px}
+    .daftar{max-height:560px}
+    .kartu{padding:7px 8px;gap:8px}
+    .kartu svg{width:42px;height:42px}
+    .kartu .nama{font-size:13.5px}
+    .persen{font-size:25px}
+    .hitung{font-size:18px}
+    .stat{padding:10px 12px}
+    .stat .nilai{font-size:18px}
+  }
 </style>
 </head>
 <body>
@@ -454,7 +489,20 @@ function unitSVG(k){
     tengah += `<g fill="rgba(255,255,255,.15)" stroke="#101014" stroke-width="2.6"><circle cx="108" cy="42" r="12.5"/><circle cx="142" cy="42" r="12.5"/><path d="M120.5 42 h7 M95.5 40 l-8 -3 M154.5 40 l8 -3" fill="none"/></g>`;
   }
   return `<g id="ug-${k.worker}">
-    <path d="M118 78 q8 12 -4 16 M196 78 q-6 10 2 15" stroke="#060927" stroke-width="3" fill="none" opacity=".55"/>
+    <g id="ukabel-${k.worker}" class="kabelJalan" filter="url(#glowKabel)" fill="none" stroke-linecap="round">
+      <path d="M54 72 C50 84 43 87 45 99" stroke="url(#gradKabelRGB)" stroke-width="4"/>
+      <path d="M128 72 C134 85 124 89 129 100" stroke="url(#gradKabelRGB)" stroke-width="4.6"/>
+      <path d="M196 72 C192 83 186 87 188 97" stroke="url(#gradKabelRGB)" stroke-width="3.6"/>
+      <path d="M18 72 C14 84 17 92 15 103" stroke="url(#gradKabelRGB)" stroke-width="3.6"/>
+      <path class="pulsKabel" d="M54 72 C50 84 43 87 45 99" stroke="#ffffff" stroke-width="1.5"/>
+      <path class="pulsKabel" d="M128 72 C134 85 124 89 129 100" stroke="#ffffff" stroke-width="1.6"/>
+      <path class="pulsKabel" d="M196 72 C192 83 186 87 188 97" stroke="#ffffff" stroke-width="1.3"/>
+      <path class="pulsKabel" d="M18 72 C14 84 17 92 15 103" stroke="#ffffff" stroke-width="1.3"/>
+      <circle cx="45" cy="99" r="2.7" fill="#060927" stroke="url(#gradKabelRGB)" stroke-width="1.6"/>
+      <circle cx="129" cy="100" r="2.7" fill="#060927" stroke="url(#gradKabelRGB)" stroke-width="1.6"/>
+      <circle cx="188" cy="97" r="2.4" fill="#060927" stroke="url(#gradKabelRGB)" stroke-width="1.5"/>
+      <circle cx="15" cy="103" r="2.4" fill="#060927" stroke="url(#gradKabelRGB)" stroke-width="1.5"/>
+    </g>
     <rect x="4" y="14" width="256" height="64" rx="11" fill="${shade(b,.94)}" stroke="#060927" stroke-width="3"/>
     <rect x="10" y="19" width="244" height="9" rx="4.5" fill="#ffffff" opacity=".16"/>
     ${lapis}
@@ -468,12 +516,22 @@ function unitSVG(k){
       <g id="ufan-${k.worker}" class="kipas">${bilahKipas(21, warnaBilah)}</g>
       <circle r="5.5" fill="#060927" stroke="#46539c" stroke-width="1.8"/>
     </g>
-    <circle id="uled-${k.worker}" class="ledkedip" cx="88" cy="24" r="3.6" fill="#51e884"/>
+    <g id="uled-${k.worker}" class="ledkedip" fill="#51e884">
+      <circle cx="88" cy="24" r="8.5" opacity=".25"/>
+      <circle cx="88" cy="24" r="4.6"/>
+      <circle cx="86.4" cy="22.4" r="1.5" fill="#ffffff" opacity=".9"/>
+    </g>
+    <g id="umini-${k.worker}">
+      <circle class="ledMini" cx="200" cy="23.5" r="2.4" fill="#3fd2ff"/>
+      <circle class="ledMini" cx="211" cy="23.5" r="2.4" fill="#ffd23c" style="animation-delay:.45s"/>
+      <circle class="ledMini" cx="222" cy="23.5" r="2.4" fill="#ff7eb0" style="animation-delay:.9s"/>
+    </g>
     <text x="97" y="26" font-size="13" font-weight="900" fill="#ffffff" font-family="Arial, sans-serif">${k.nama}</text>
     ${tengah}
     <text id="uhs-${k.worker}" x="163" y="42" font-size="15" font-weight="900" fill="#ffd23c" font-family="Arial, sans-serif">… H/s</text>
     <text id="uavg-${k.worker}" x="224" y="58" text-anchor="end" font-size="10.5" font-weight="700" fill="#c9efff" font-family="Arial, sans-serif">24j …</text>
     <text id="ush-${k.worker}" x="224" y="72" text-anchor="end" font-size="10.5" font-weight="700" fill="#aeb9e8" font-family="Arial, sans-serif">⛏ …</text>
+    <rect class="stripRGB" x="14" y="75.5" width="208" height="5" rx="2.5" fill="url(#gradKabelRGB)"/>
     <svg x="227" y="40" width="37" height="37" viewBox="0 0 64 64">${wajahIsi(k, true)}</svg>
     <text id="uzzz-${k.worker}" class="zzzT" x="240" y="22" font-size="15" font-weight="900" fill="#bcd2ff" font-family="Arial, sans-serif" style="display:none">Z z z</text>
     <g>
@@ -489,6 +547,20 @@ function rakSVG(idx, anggota){
       <stop offset="0" stop-color="#ff5d73"/><stop offset=".35" stop-color="#ffc93c"/>
       <stop offset=".65" stop-color="#4be07a"/><stop offset="1" stop-color="#35c4ff"/>
     </linearGradient>
+    <linearGradient id="gradKabelRGB" x1="-1" y1="-1" x2="0" y2="0" spreadMethod="repeat">
+      <stop offset="0" stop-color="#ff004c"/><stop offset=".18" stop-color="#ff8a00"/>
+      <stop offset=".36" stop-color="#ffee00"/><stop offset=".54" stop-color="#00e676"/>
+      <stop offset=".72" stop-color="#00b0ff"/><stop offset=".9" stop-color="#7c4dff"/>
+      <stop offset="1" stop-color="#ff004c"/>
+      <animate attributeName="x1" values="-1;0" dur="2.6s" repeatCount="indefinite"/>
+      <animate attributeName="x2" values="0;1" dur="2.6s" repeatCount="indefinite"/>
+      <animate attributeName="y1" values="-1;0" dur="2.6s" repeatCount="indefinite"/>
+      <animate attributeName="y2" values="0;1" dur="2.6s" repeatCount="indefinite"/>
+    </linearGradient>
+    <filter id="glowKabel" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2.4" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
     <linearGradient id="gradPerakB" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#f5f7fa"/><stop offset=".45" stop-color="#c7ccd4"/>
       <stop offset=".55" stop-color="#9aa1ad"/><stop offset="1" stop-color="#dde1e7"/>
@@ -497,8 +569,7 @@ function rakSVG(idx, anggota){
       <stop offset="0" stop-color="#eef1f5"/><stop offset=".5" stop-color="#aab1bc"/>
       <stop offset="1" stop-color="#d3d8df"/>
     </linearGradient></defs>`;
-  isi += `<rect x="2" y="25" width="296" height="11" rx="4" fill="url(#gradPerakB)" stroke="#060927" stroke-width="2.5"/>
-    <rect x="5" y="25" width="8" height="435" fill="url(#gradPerakT)" stroke="#060927" stroke-width="2"/>
+  isi += `<rect x="5" y="25" width="8" height="435" fill="url(#gradPerakT)" stroke="#060927" stroke-width="2"/>
     <rect x="287" y="25" width="8" height="435" fill="url(#gradPerakT)" stroke="#060927" stroke-width="2"/>`;
   for(let i = 0; i < 4; i++){
     const top = 46 + i * 106, shelfY = top + 80;
@@ -514,8 +585,7 @@ function rakSVG(idx, anggota){
     }
     isi += `<rect x="11" y="${shelfY}" width="278" height="9" rx="3" fill="url(#gradPerakB)" stroke="#060927" stroke-width="2"/>`;
   }
-  isi += `<rect x="2" y="449" width="296" height="11" rx="4" fill="url(#gradPerakB)" stroke="#060927" stroke-width="2.5"/>
-    <rect x="16" y="460" width="26" height="7" rx="2" fill="#060927"/><rect x="258" y="460" width="26" height="7" rx="2" fill="#060927"/>`;
+  isi += `<rect x="16" y="460" width="26" height="7" rx="2" fill="#060927"/><rect x="258" y="460" width="26" height="7" rx="2" fill="#060927"/>`;
   return `<svg viewBox="0 24 300 444" xmlns="http://www.w3.org/2000/svg">${isi}</svg>`;
 }
 function bangunRak(){
@@ -676,6 +746,10 @@ async function muatSemua(){
         if(uf) uf.setAttribute('class', hidup ? 'kipas' : '');
         const ul = document.getElementById('uled-' + k.worker);
         if(ul){ ul.setAttribute('fill', hidup ? '#51e884' : '#ff5d73'); ul.setAttribute('class', hidup ? 'ledkedip' : ''); }
+        const ukb = document.getElementById('ukabel-' + k.worker);
+        if(ukb){ ukb.setAttribute('class', hidup ? 'kabelJalan' : ''); ukb.style.opacity = hidup ? '' : '.35'; }
+        const umn = document.getElementById('umini-' + k.worker);
+        if(umn) umn.style.display = hidup ? '' : 'none';
         const uz = document.getElementById('uzzz-' + k.worker);
         if(uz) uz.style.display = hidup ? 'none' : 'block';
       }
