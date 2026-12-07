@@ -169,6 +169,73 @@
   .grafik-kotak{margin-top:14px}
   canvas{width:100%;display:block}
   footer{text-align:center;color:var(--redup);font-size:12px;margin-top:18px;font-weight:700}
+  /* ---------- Karakter hidup ---------- */
+  .bob{animation:bobGerak 3.4s ease-in-out infinite}
+  @keyframes bobGerak{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.7px)}}
+  .ekor{transform-box:fill-box;transform-origin:0% 90%;animation:goyangEkor 2.8s ease-in-out infinite}
+  @keyframes goyangEkor{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(8deg)}}
+  .telinga{transform-box:fill-box;transform-origin:50% 100%;animation:kedutTelinga 5.6s ease-in-out infinite}
+  @keyframes kedutTelinga{0%,86%,100%{transform:rotate(0deg)}89%{transform:rotate(-8deg)}92%{transform:rotate(5deg)}95%{transform:rotate(0deg)}}
+  .kartu.mati .bob,.kartu.mati .ekor,.kartu.mati .telinga,
+  .unitMati .bob,.unitMati .ekor,.unitMati .telinga{animation:none}
+  .unitKlik{cursor:pointer}
+  .kartuKlik{cursor:pointer;transition:transform .15s ease}
+  .kartuKlik:active{transform:scale(.98)}
+  /* ---------- Mahkota tercepat ---------- */
+  .mahkotaGerak{animation:mahkotaNaik 1.8s ease-in-out infinite}
+  @keyframes mahkotaNaik{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.2px)}}
+  .lencana.tercepat{background:var(--kuning);color:#5b3a00}
+  /* ---------- Sparkline sesi ---------- */
+  .spark{width:100%;height:24px;display:block;margin-top:5px;background:rgba(9,13,38,.45);border:2px solid var(--garis);border-radius:8px}
+  .sparkKosong{font-size:10px;color:var(--redup);font-weight:700;margin-top:5px}
+  /* ---------- Pita dekor dinding (jendela + neon + jam) ---------- */
+  .pitaDekor{position:relative;z-index:2;display:flex;align-items:center;gap:10px;margin-bottom:12px}
+  .jendela{width:118px;height:auto;flex:none}
+  .bintangKelip{animation:kelipBintang 2.8s ease-in-out infinite}
+  @keyframes kelipBintang{0%,100%{opacity:.25}50%{opacity:1}}
+  .neonSign{flex:1;text-align:center;font-weight:900;letter-spacing:2.5px;font-size:19px;color:#8df6ff;
+    text-shadow:0 0 6px rgba(34,211,238,.9),0 0 18px rgba(34,211,238,.75),0 0 34px rgba(34,211,238,.5);
+    animation:neonKedip 6.5s linear infinite}
+  @keyframes neonKedip{0%,100%{opacity:1}3%{opacity:.5}5%{opacity:1}54%{opacity:1}56%{opacity:.35}58%{opacity:1}59.5%{opacity:.65}61%{opacity:1}}
+  .jamDinding{width:62px;height:62px;flex:none;filter:drop-shadow(0 3px 6px rgba(0,0,0,.45))}
+  .ruangRak::after{content:'';position:absolute;left:0;right:0;bottom:0;height:26%;z-index:0;pointer-events:none;
+    background:radial-gradient(280px 48px at 22% 110%,rgba(63,210,255,.20),transparent 70%),
+               radial-gradient(280px 48px at 55% 110%,rgba(255,210,60,.15),transparent 70%),
+               radial-gradient(280px 48px at 84% 110%,rgba(255,126,176,.15),transparent 70%)}
+  .gridRak{z-index:1}
+  /* ---------- Panel rincian miner ---------- */
+  #rincianLatar{position:fixed;inset:0;background:rgba(4,6,20,.74);display:none;align-items:center;justify-content:center;z-index:60;padding:16px}
+  #rincianLatar.tampil{display:flex}
+  .rincianPanel{position:relative;width:100%;max-width:350px;background:linear-gradient(180deg,var(--panel2),var(--panel));
+    border:3px solid var(--garis);border-radius:20px;box-shadow:0 6px 0 var(--garis),0 18px 44px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.16);
+    padding:16px;animation:popRincian .22s ease-out}
+  @keyframes popRincian{from{transform:scale(.9) translateY(10px);opacity:0}to{transform:scale(1) translateY(0);opacity:1}}
+  .rincianTutup{position:absolute;top:9px;right:9px;width:32px;height:32px;border-radius:10px;border:2.5px solid var(--garis);
+    background:linear-gradient(180deg,#ff8b9d,var(--merah));color:#fff;font-weight:900;font-size:15px;cursor:pointer;box-shadow:0 3px 0 var(--garis);font-family:inherit;line-height:1}
+  .rincianTutup:active{transform:translateY(2px);box-shadow:0 1px 0 var(--garis)}
+  .rincianKepala{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+  .rincianKepala svg{width:64px;height:64px;flex:none}
+  .rincianNama{font-size:19px;font-weight:900;line-height:1.15}
+  .rBaris{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;font-weight:700;color:var(--redup);
+    padding:6px 0;border-bottom:2px dashed rgba(174,185,232,.28)}
+  .rBaris:last-child{border-bottom:0}
+  .rBaris b{color:#fff}
+  .rBaris b.kuning{color:var(--kuning)}
+  /* ---------- Kerangka muat (skeleton) ---------- */
+  .kerangka{background:linear-gradient(100deg,#2a3468 40%,#43539f 50%,#2a3468 60%);background-size:200% 100%;
+    animation:kerangkaGeser 1.3s linear infinite;border-radius:8px}
+  @keyframes kerangkaGeser{from{background-position:180% 0}to{background-position:-20% 0}}
+  .kerangka.bar{height:12px;margin:7px 0}
+  .kerangka.lingkaran{width:48px;height:48px;border-radius:50%;flex:none}
+  .memuatAwal .powerPanel,.memuatAwal .misi,.memuatAwal .kotak{position:relative;overflow:hidden}
+  .memuatAwal .powerPanel::after,.memuatAwal .misi::after,.memuatAwal .kotak::after{content:'';position:absolute;inset:0;z-index:5;pointer-events:none;border-radius:17px;
+    background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.10) 50%,transparent 70%);background-size:200% 100%;animation:kerangkaGeser 1.4s linear infinite}
+  @media (max-width:560px){
+    .jendela{width:82px}
+    .jamDinding{width:46px;height:46px}
+    .neonSign{font-size:12.5px;letter-spacing:1.4px}
+    .rincianKepala svg{width:54px;height:54px}
+  }
   /* ---------- Layar kecil (HP): ringkas, tanpa sesak/overflow ---------- */
   @media (max-width:560px){
     body{padding:10px 8px 24px}
@@ -199,7 +266,7 @@
   }
 </style>
 </head>
-<body>
+<body class="memuatAwal">
 <!-- Logo Monero (XMR) resmi — path dari simple-icons (icons/monero.svg), viewBox 24x24, oranye #FF6600 -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="logoXMR" viewBox="0 0 24 24"><path fill="#FF6600" d="M12 0C5.365 0 0 5.373 0 12.015c0 1.335.228 2.607.618 3.81h3.577V5.729L12 13.545l7.805-7.815v10.095h3.577c.389-1.203.618-2.475.618-3.81C24 5.375 18.635 0 12 0zm-1.788 15.307l-3.417-3.421v6.351H1.758C3.87 21.689 7.678 24 12 24s8.162-2.311 10.245-5.764h-5.04v-6.351l-3.386 3.421-1.788 1.79-1.814-1.79h-.005z"/></symbol></defs></svg>
 
@@ -228,7 +295,7 @@
 <div class="powerPanel">
   <div>
     <div class="ppLabel">⚡ MY POWER — KELUARGA RZX</div>
-    <div class="ppTotal" id="powerTotal">…</div>
+    <div class="ppTotal" id="powerTotal"><span id="powerTotalAngka">…</span> <span>H/s</span></div>
     <div class="ppSub">total hashrate keluarga sesaat</div>
   </div>
   <div class="ppGrid">
@@ -251,6 +318,30 @@
 <!-- ===== Ruangan rak miner ===== -->
 <div class="ruangRak" id="ruangRak">
   <h2>🏭 RUANG MINING — <span class="kuning">RAK KELUARGA RZX</span></h2>
+  <div class="pitaDekor">
+    <svg class="jendela" viewBox="0 0 120 92" aria-hidden="true">
+      <rect x="3" y="3" width="114" height="86" rx="9" fill="#0a1030" stroke="#46539c" stroke-width="5"/>
+      <circle class="bintangKelip" cx="22" cy="20" r="1.9" fill="#ffffff"/>
+      <circle class="bintangKelip" style="animation-delay:-.9s" cx="44" cy="12" r="1.4" fill="#cfe8ff"/>
+      <circle class="bintangKelip" style="animation-delay:-1.7s" cx="66" cy="24" r="1.6" fill="#ffffff"/>
+      <circle class="bintangKelip" style="animation-delay:-.4s" cx="30" cy="38" r="1.3" fill="#ffe9a8"/>
+      <circle class="bintangKelip" style="animation-delay:-2.2s" cx="52" cy="58" r="1.7" fill="#ffffff"/>
+      <circle class="bintangKelip" style="animation-delay:-1.2s" cx="18" cy="66" r="1.4" fill="#cfe8ff"/>
+      <circle class="bintangKelip" style="animation-delay:-2.6s" cx="76" cy="66" r="1.3" fill="#ffffff"/>
+      <circle cx="95" cy="21" r="9.5" fill="#ffe9a8"/>
+      <circle cx="100" cy="18" r="8" fill="#0a1030"/>
+      <path d="M60 5 v82 M5 46 h110" stroke="#46539c" stroke-width="5"/>
+    </svg>
+    <div class="neonSign">⚡ RZX MINING ZONE ⚡</div>
+    <svg class="jamDinding" viewBox="0 0 60 60" aria-hidden="true">
+      <circle cx="30" cy="30" r="27.5" fill="#f5f2e8" stroke="#060927" stroke-width="3.5"/>
+      <circle cx="30" cy="30" r="23.5" fill="none" stroke="#232b5e" stroke-width="3" stroke-dasharray="1.8 10.5"/>
+      <line id="jarumJam" x1="30" y1="30" x2="30" y2="17.5" stroke="#232b5e" stroke-width="4.2" stroke-linecap="round" transform="rotate(0 30 30)"/>
+      <line id="jarumMenit" x1="30" y1="30" x2="30" y2="11.5" stroke="#232b5e" stroke-width="3" stroke-linecap="round" transform="rotate(0 30 30)"/>
+      <line id="jarumDetik" x1="30" y1="35" x2="30" y2="9" stroke="#ff5d73" stroke-width="1.6" stroke-linecap="round" transform="rotate(0 30 30)"/>
+      <circle cx="30" cy="30" r="3" fill="#ff5d73" stroke="#060927" stroke-width="1.4"/>
+    </svg>
+  </div>
   <div class="gridRak" id="gridRak"></div>
   <div class="koinTerbang" style="left:10%;animation-duration:8s;animation-delay:.6s"><svg class="icXMR" viewBox="0 0 24 24" role="img" aria-label="Monero"><use href="#logoXMR"/></svg></div>
   <div class="koinTerbang" style="left:31%;animation-duration:10s;animation-delay:3s;width:20px;height:20px;font-size:11px"><svg class="icXMR" viewBox="0 0 24 24" role="img" aria-label="Monero"><use href="#logoXMR"/></svg></div>
@@ -264,7 +355,12 @@
   <!-- ===== Daftar miner ala kartu karakter ===== -->
   <div class="kotak">
     <h2>🐾 DAFTAR <span class="kuning">MINER</span></h2>
-    <div class="daftar" id="daftarMiner"><p style="color:var(--redup);font-size:13px;font-weight:700">Memuat miner…</p></div>
+    <div class="daftar" id="daftarMiner">
+      <div class="kartu kerangkaKartu"><div class="kerangka lingkaran"></div><div class="isi"><div class="kerangka bar" style="width:52%"></div><div class="kerangka bar" style="width:84%"></div><div class="kerangka bar" style="width:66%"></div></div></div>
+      <div class="kartu kerangkaKartu"><div class="kerangka lingkaran"></div><div class="isi"><div class="kerangka bar" style="width:47%"></div><div class="kerangka bar" style="width:78%"></div><div class="kerangka bar" style="width:60%"></div></div></div>
+      <div class="kartu kerangkaKartu"><div class="kerangka lingkaran"></div><div class="isi"><div class="kerangka bar" style="width:56%"></div><div class="kerangka bar" style="width:81%"></div><div class="kerangka bar" style="width:63%"></div></div></div>
+      <div class="kartu kerangkaKartu"><div class="kerangka lingkaran"></div><div class="isi"><div class="kerangka bar" style="width:50%"></div><div class="kerangka bar" style="width:76%"></div><div class="kerangka bar" style="width:69%"></div></div></div>
+    </div>
   </div>
 
   <!-- ===== Panel misi payout ===== -->
@@ -319,6 +415,14 @@
 </div>
 
 <footer>RZX Mining Family — data live HashVault • hanya statistik, tanpa kontrol miner</footer>
+
+<!-- ===== Panel rincian miner (ketuk unit / kartu) ===== -->
+<div id="rincianLatar" onclick="if(event.target===this)tutupRincian()">
+  <div class="rincianPanel">
+    <button class="rincianTutup" onclick="tutupRincian()" aria-label="Tutup rincian">✕</button>
+    <div id="rincianIsi"></div>
+  </div>
+</div>
 
 <script>
 const ALAMAT = '47n4jgTwjopG2MUZM8shLUXXrANmKhyunFdBAnBKRqdgHoh6T4Uq41eT54x4biKPibBauS1wLzdndCcmWMXZV8aW7nc2iVZ';
@@ -397,7 +501,8 @@ function shade(hex, f){
 function wajahIsi(k, online){
   const b = k.bulu, redup = online ? '' : ' opacity=".45"';
   if(k.jenis === 'naga'){
-    return `<g${redup}>
+    return `<g class="bob" style="animation-duration:${3 + (k.rzx % 4) * .5}s;animation-delay:${(-k.rzx * .6).toFixed(1)}s"><g${redup}>
+      <path class="ekor" style="animation-duration:${(2.4 + (k.rzx % 3) * .5).toFixed(1)}s" d="M24 53 q-13 4 -10 14 q1.5 5 7 6" stroke="#a01e27" stroke-width="5" fill="none" stroke-linecap="round"/>
       <path d="M14 26 q-12 0 -13 -12 q8 3 11 1 q-2 -7 1 -12 q6 6 6 13z M50 26 q12 0 13 -12 q-8 3 -11 1 q2 -7 -1 -12 q-6 6 -6 13z" fill="#a01e27"/>
       <path d="M20 14 l-4 -9 l9 5 M44 14 l4 -9 l-9 5" fill="#e8b64c"/>
       <circle cx="32" cy="36" r="20" fill="${b}"/>
@@ -407,7 +512,7 @@ function wajahIsi(k, online){
       <circle class="mata" cx="24" cy="34" r="3.2" fill="#ff4747"/><circle class="mata" cx="40" cy="34" r="3.2" fill="#ff4747"/>
       <circle cx="28.5" cy="43" r="1.3" fill="#5a5344"/><circle cx="35.5" cy="43" r="1.3" fill="#5a5344"/>
       <path d="M26 49 q6 4 12 0 l-2 3.4 h-2.4 l-1.6 -2.6 l-1.6 2.6 h-2.4z" fill="#5a5344"/>
-    </g>`;
+    </g></g>`;
   }
   let belakang = '', pola = '', atas = '';
   if(k.aksesoris === 'kerudung'){
@@ -425,9 +530,11 @@ function wajahIsi(k, online){
   const kepala = k.gemuk
     ? `<ellipse cx="32" cy="37" rx="22" ry="19" fill="${b}"/>`
     : `<circle cx="32" cy="36" r="20" fill="${b}"/>`;
-  return `<g${redup}>
+  return `<g class="bob" style="animation-duration:${3 + (k.rzx % 4) * .5}s;animation-delay:${(-k.rzx * .6).toFixed(1)}s"><g${redup}>
     ${belakang}
-    <path d="M15 23 l-5 -13 l13 7z M49 23 l5 -13 l-13 7z" fill="${b}"/>
+    <path class="ekor" style="animation-duration:${(2.4 + (k.rzx % 3) * .5).toFixed(1)}s" d="M51 49 q15 1 13 -15" stroke="${b}" stroke-width="5.5" fill="none" stroke-linecap="round"/>
+    <path class="telinga" d="M15 23 l-5 -13 l13 7z" fill="${b}"/>
+    <path class="telinga" style="animation-delay:-2.8s" d="M49 23 l5 -13 l-13 7z" fill="${b}"/>
     <path d="M17.5 19.5 l-2.5 -6.5 l7 4z M46.5 19.5 l2.5 -6.5 l-7 4z" fill="#f7c8d8" opacity=".8"/>
     ${kepala}
     ${pola}
@@ -440,7 +547,7 @@ function wajahIsi(k, online){
     <path d="M27 46 q5 3.6 10 0" stroke="#14141c" stroke-width="1.8" fill="none" stroke-linecap="round"/>
     <path d="M4 38 h9 M5 45 l8 -2 M60 38 h-9 M59 45 l-8 -2" stroke="#9aa3b2" stroke-width="1.3" stroke-linecap="round" opacity=".7"/>
     ${atas}
-  </g>`;
+  </g></g>`;
 }
 function avatar(k, online){
   return `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">${wajahIsi(k, online)}</svg>`;
@@ -488,7 +595,7 @@ function unitSVG(k){
   if(k.aksesoris === 'kacamata'){
     tengah += `<g fill="rgba(255,255,255,.15)" stroke="#101014" stroke-width="2.6"><circle cx="108" cy="42" r="12.5"/><circle cx="142" cy="42" r="12.5"/><path d="M120.5 42 h7 M95.5 40 l-8 -3 M154.5 40 l8 -3" fill="none"/></g>`;
   }
-  return `<g id="ug-${k.worker}">
+  return `<g id="ug-${k.worker}" class="unitKlik" onclick="bukaRincian('${k.worker}')">
     <g id="ukabel-${k.worker}" class="kabelJalan" filter="url(#glowKabel)" fill="none" stroke-linecap="round">
       <path d="M54 72 C50 84 43 87 45 99" stroke="url(#gradKabelRGB)" stroke-width="4"/>
       <path d="M128 72 C134 85 124 89 129 100" stroke="url(#gradKabelRGB)" stroke-width="4.6"/>
@@ -534,6 +641,13 @@ function unitSVG(k){
     <rect class="stripRGB" x="14" y="75.5" width="208" height="5" rx="2.5" fill="url(#gradKabelRGB)"/>
     <svg x="227" y="40" width="37" height="37" viewBox="0 0 64 64">${wajahIsi(k, true)}</svg>
     <text id="uzzz-${k.worker}" class="zzzT" x="240" y="22" font-size="15" font-weight="900" fill="#bcd2ff" font-family="Arial, sans-serif" style="display:none">Z z z</text>
+    <g id="umahkota-${k.worker}" style="display:none">
+      <g transform="translate(230,20)"><g class="mahkotaGerak">
+        <path d="M1 13 L4 3 L10 9 L14 1 L18 9 L24 3 L27 13 L26 17.5 L2 17.5 Z" fill="#ffd23c" stroke="#060927" stroke-width="1.8"/>
+        <circle cx="14" cy="12.5" r="1.9" fill="#ff5d73"/><circle cx="5" cy="14.5" r="1.3" fill="#3fd2ff"/><circle cx="23" cy="14.5" r="1.3" fill="#3fd2ff"/>
+      </g></g>
+      <text x="244" y="88" text-anchor="middle" font-size="9" font-weight="900" fill="#ffd23c" font-family="Arial, sans-serif">TERCEPAT</text>
+    </g>
     <g>
       <rect x="2" y="2" width="37" height="21" rx="5" fill="#ffd23c" stroke="#060927" stroke-width="2.5"/>
       <text id="ulvl-${k.worker}" x="20.5" y="16.5" text-anchor="middle" font-size="12.5" font-weight="900" fill="#5b3a00" font-family="Arial, sans-serif">I</text>
@@ -595,6 +709,70 @@ function bangunRak(){
   }).join('');
 }
 const setTeks = (id, txt) => { const e = document.getElementById(id); if(e) e.textContent = txt; };
+
+/* ---------- Angka bergerak (count-up) + riwayat sesi + rincian ---------- */
+const DATA_MINER = {};
+const RIWAYAT = {};
+const ANGKA_ANIM = {};
+function animasiAngka(el, kunci, nilai, format){
+  if(!el) return;
+  const sebelum = ANGKA_ANIM[kunci];
+  if(sebelum && sebelum.raf) cancelAnimationFrame(sebelum.raf);
+  const dari = sebelum ? sebelum.nilai : 0;
+  const rec = {nilai: nilai, raf: 0};
+  ANGKA_ANIM[kunci] = rec;
+  if(dari === nilai){ el.textContent = format(nilai); return; }
+  const mulai = performance.now(), durasi = 600;
+  const langkah = t => {
+    const p = Math.min(1, (t - mulai) / durasi);
+    const e = 1 - Math.pow(1 - p, 3);
+    el.textContent = format(dari + (nilai - dari) * e);
+    if(p < 1) rec.raf = requestAnimationFrame(langkah);
+  };
+  rec.raf = requestAnimationFrame(langkah);
+}
+function titikSpark(arr){
+  if(!arr || arr.length < 2) return '';
+  const mx = Math.max(...arr, 1);
+  return arr.map((v, i) =>
+    (i / (arr.length - 1) * 100).toFixed(1) + ',' + (23 - (v / mx) * 19).toFixed(1)
+  ).join(' ');
+}
+function bukaRincian(worker){
+  const k = KELUARGA.find(x => x.worker === worker);
+  if(!k) return;
+  const isi = document.getElementById('rincianIsi');
+  const d = DATA_MINER[worker];
+  if(!d){
+    isi.innerHTML = `<div class="rincianNama">${k.nama}</div>
+      <p style="color:var(--redup);font-weight:700;margin-top:8px">Data miner ini belum dimuat — tunggu refresh pertama selesai, lalu ketuk lagi.</p>`;
+  } else {
+    const w = d.w;
+    isi.innerHTML = `
+      <div class="rincianKepala">${avatar(k, d.hidup)}
+        <div>
+          <div class="rincianNama">${k.nama}${d.tercepat ? ' 👑' : ''}</div>
+          <div style="margin-top:4px;display:flex;gap:6px;flex-wrap:wrap">
+            <span class="lencana ${d.hidup ? 'on' : 'off'}">${d.hidup ? 'ONLINE' : 'OFFLINE'}</span>
+            <span class="lencana lvl">Lv.${d.lvl} • ${roman(d.lvl)}</span>
+            ${d.tercepat ? '<span class="lencana tercepat">👑 TERCEPAT</span>' : ''}
+          </div>
+          <div style="font-size:11px;color:var(--kuning);font-weight:900;letter-spacing:.6px;margin-top:4px">RZX ${k.rzx} • worker ${k.worker}</div>
+        </div>
+      </div>
+      <div class="rBaris"><span>⚡ Hashrate sesaat</span><b class="kuning">${angka(d.hash)} H/s</b></div>
+      <div class="rBaris"><span>Rata-rata 1 jam</span><b>${w ? angka(w.avg1hashRate || 0) : 0} H/s</b></div>
+      <div class="rBaris"><span>Rata-rata 24 jam</span><b>${w ? angka(w.avg24hashRate || 0) : 0} H/s</b></div>
+      <div class="rBaris"><span>⛏ Shares</span><b>${angka(d.shares)}</b></div>
+      <div class="rBaris"><span>Level</span><b>Lv.${d.lvl} (${roman(d.lvl)})</b></div>
+      <div class="rBaris"><span>Detak terakhir</span><b>${w ? relatif(w.lastHeartBeat) : 'tidak ada di pool'}</b></div>
+      ${d.tsShare ? `<div class="rBaris"><span>Share terakhir</span><b>${relatif(d.tsShare)}</b></div>` : ''}`;
+  }
+  document.getElementById('rincianLatar').classList.add('tampil');
+}
+function tutupRincian(){
+  document.getElementById('rincianLatar').classList.remove('tampil');
+}
 
 /* ---------- Data riwayat ---------- */
 async function ambilRewards(){
@@ -711,7 +889,8 @@ async function muatSemua(){
       totalShares += w.validShares || 0;
       if((w.hashRate || 0) > maksHash){ maksHash = w.hashRate; tercepat = k; }
     });
-    const kartuHtml = [];
+    const dataMinerArr = [];
+    let tercepatWorker = null, hashTercepat = -1;
     KELUARGA.forEach(k => {
       const w = peta[k.worker];
       const hidup = !!w && (kini - w.lastHeartBeat <= 600000) && (DETAK_SAJA[k.worker] || w.avg1hashRate > 0);
@@ -723,22 +902,18 @@ async function muatSemua(){
       const energi = maksHash > 0 ? Math.round(hash / maksHash * 100) : 0;
       const mentahShare = w ? (w.lastShareTime ?? w.lastShare ?? w.last_share_time ?? null) : null;
       const tsShare = mentahShare ? (mentahShare < 1e12 ? mentahShare * 1000 : mentahShare) : 0;
-      kartuHtml.push(`<div class="kartu${hidup ? '' : ' mati'}">
-        ${avatar(k, hidup)}
-        <div class="isi">
-          <div class="nama">${k.nama} <span class="lencana ${hidup ? 'on' : 'off'}">${hidup ? 'ONLINE' : 'OFFLINE'}</span> <span class="lencana lvl">Lv.${lvl} • ${roman(lvl)}</span></div>
-          <div class="rzx">RZX ${k.rzx} • SHARES ${shares.toLocaleString('id-ID')}</div>
-          <div class="energi"><i style="width:${hidup ? energi : 0}%"></i></div>
-          <div class="bawah"><span>⚡ <b class="hash">${angka(hash)} H/s</b></span><span>1j <b>${w ? angka(w.avg1hashRate || 0) : 0}</b></span><span>24j <b>${w ? angka(w.avg24hashRate || 0) : 0}</b></span><span><b>${hidup ? energi : 0}%</b></span></div>
-          <div class="detak">${w ? 'detak ' + relatif(w.lastHeartBeat) : 'tidak ada di pool'}${tsShare ? ' • share terakhir ' + relatif(tsShare) : ''}</div>
-        </div>
-      </div>`);
+      (RIWAYAT[k.worker] = RIWAYAT[k.worker] || []).push(hash);
+      if(RIWAYAT[k.worker].length > 30) RIWAYAT[k.worker].shift();
+      if(hidup && hash > hashTercepat){ hashTercepat = hash; tercepatWorker = k.worker; }
+      DATA_MINER[k.worker] = {k, w, hidup, hash, shares, lvl, tsShare, tercepat:false};
+      dataMinerArr.push({k, w, hidup, hash, shares, lvl, energi, tsShare});
       /* perbarui unit di rak */
       const ug = document.getElementById('ug-' + k.worker);
       if(ug){
         ug.style.opacity = hidup ? '1' : '.48';
         ug.style.filter = hidup ? '' : 'grayscale(.8) brightness(.55)';
-        setTeks('uhs-' + k.worker, angka(hash) + ' H/s');
+        ug.classList.toggle('unitMati', !hidup);
+        animasiAngka(document.getElementById('uhs-' + k.worker), 'uhs-' + k.worker, hash, v => angka(v) + ' H/s');
         setTeks('uavg-' + k.worker, '24j ' + angka(w ? (w.avg24hashRate || 0) : 0) + ' H/s');
         setTeks('ush-' + k.worker, '⛏ ' + angka(shares));
         setTeks('ulvl-' + k.worker, roman(lvl));
@@ -754,11 +929,35 @@ async function muatSemua(){
         if(uz) uz.style.display = hidup ? 'none' : 'block';
       }
     });
+    /* mahkota miner tercepat (berpindah mengikuti data) */
+    if(tercepatWorker && DATA_MINER[tercepatWorker]) DATA_MINER[tercepatWorker].tercepat = true;
+    KELUARGA.forEach(k => {
+      const um = document.getElementById('umahkota-' + k.worker);
+      if(um) um.style.display = (k.worker === tercepatWorker) ? '' : 'none';
+    });
+    /* bangun kartu miner (bisa diketuk → rincian, ada sparkline sesi) */
+    const kartuHtml = dataMinerArr.map(({k, w, hidup, hash, shares, lvl, energi, tsShare}) => {
+      const titik = titikSpark(RIWAYAT[k.worker]);
+      return `<div class="kartu kartuKlik${hidup ? '' : ' mati'}" onclick="bukaRincian('${k.worker}')">
+        ${avatar(k, hidup)}
+        <div class="isi">
+          <div class="nama">${k.nama} <span class="lencana ${hidup ? 'on' : 'off'}">${hidup ? 'ONLINE' : 'OFFLINE'}</span> <span class="lencana lvl">Lv.${lvl} • ${roman(lvl)}</span>${k.worker === tercepatWorker ? ' <span class="lencana tercepat">👑 TERCEPAT</span>' : ''}</div>
+          <div class="rzx">RZX ${k.rzx} • SHARES ${shares.toLocaleString('id-ID')}</div>
+          <div class="energi"><i style="width:${hidup ? energi : 0}%"></i></div>
+          ${titik ? `<svg class="spark" viewBox="0 0 100 26" preserveAspectRatio="none"><polyline points="${titik}" fill="none" stroke="${hidup ? '#51e884' : '#8a8fa8'}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>` : '<div class="sparkKosong">tren sesi: menunggu data…</div>'}
+          <div class="bawah"><span>⚡ <b class="hash" id="khash-${k.worker}">${angka(hash)} H/s</b></span><span>1j <b>${w ? angka(w.avg1hashRate || 0) : 0}</b></span><span>24j <b>${w ? angka(w.avg24hashRate || 0) : 0}</b></span><span><b>${hidup ? energi : 0}%</b></span></div>
+          <div class="detak">${w ? 'detak ' + relatif(w.lastHeartBeat) : 'tidak ada di pool'}${tsShare ? ' • share terakhir ' + relatif(tsShare) : ''} • ketuk untuk rincian</div>
+        </div>
+      </div>`;
+    });
     document.getElementById('daftarMiner').innerHTML = kartuHtml.join('');
+    dataMinerArr.forEach(({k, hash}) => {
+      animasiAngka(document.getElementById('khash-' + k.worker), 'khash-' + k.worker, hash, v => angka(v) + ' H/s');
+    });
 
     /* HUD + panel POWER */
     const elPower = document.getElementById('powerTotal');
-    elPower.innerHTML = angka(totalHash) + ' <span>H/s</span>';
+    animasiAngka(document.getElementById('powerTotalAngka'), 'powerTotal', totalHash, v => angka(v));
     denyutAngka(elPower);
     setTeks('powerAvg1', angka(totalAvg1) + ' H/s');
     setTeks('powerAvg24', angka(totalAvg24) + ' H/s');
@@ -777,9 +976,10 @@ async function muatSemua(){
     setTeks('kTotalShares', angka(totalShares));
     setTeks('kAvg24Keluarga', angka(totalAvg24) + ' H/s');
     setTeks('kOnlineFam', online + ' / ' + KELUARGA.length);
-    if(tercepat){
-      setTeks('kTercepat', tercepat.nama);
-      setTeks('kTercepatHash', angka(maksHash) + ' H/s sesaat • RZX ' + tercepat.rzx);
+    const kTer = tercepatWorker ? KELUARGA.find(x => x.worker === tercepatWorker) : tercepat;
+    if(kTer){
+      setTeks('kTercepat', (tercepatWorker ? '👑 ' : '') + kTer.nama);
+      setTeks('kTercepatHash', angka(tercepatWorker ? hashTercepat : maksHash) + ' H/s sesaat • RZX ' + kTer.rzx);
     }
 
     /* payout */
@@ -789,7 +989,7 @@ async function muatSemua(){
     const harian = (rev.dailyCredited || 0) / 1e12;
 
     const elSaldo = document.getElementById('hudSaldo');
-    elSaldo.textContent = fmtXmr(saldo);
+    animasiAngka(elSaldo, 'saldo', saldo, v => fmtXmr(v));
     denyutAngka(elSaldo);
     document.getElementById('hudLaju').textContent = harian > 0
       ? '+' + fmtXmr(harian/24) + ' /jam • laju 24 jam'
@@ -848,14 +1048,33 @@ async function muatSemua(){
       }).join('') : '<p class="kecil">Belum ada data pembayaran terbaca.</p>';
 
     gambarGrafik(rewards);
+    document.body.classList.remove('memuatAwal');
     document.getElementById('teksWaktu').textContent = 'diperbarui ' + new Date().toLocaleTimeString('id-ID', {timeZone:'Asia/Jakarta'}) + ' WIB • otomatis tiap 60 detik';
   }catch(e){
+    document.body.classList.remove('memuatAwal');
     document.getElementById('saldoTeks').textContent = 'Data pool belum bisa diambil — coba Segarkan lagi sebentar lagi.';
+    const dm = document.getElementById('daftarMiner');
+    if(dm && dm.querySelector('.kerangkaKartu')){
+      dm.innerHTML = '<p style="color:var(--redup);font-size:13px;font-weight:700">Data miner belum bisa diambil — periksa koneksi, lalu tekan Segarkan.</p>';
+    }
+    document.getElementById('teksWaktu').textContent = 'pengambilan data gagal — tekan Segarkan untuk mencoba lagi';
   }
 }
+function putarJarum(id, derajat){
+  const e = document.getElementById(id);
+  if(e) e.setAttribute('transform', 'rotate(' + derajat.toFixed(2) + ' 30 30)');
+}
 function jam(){
+  const kini = new Date();
   document.getElementById('jam').textContent =
-    new Date().toLocaleString('id-ID', {timeZone:'Asia/Jakarta', weekday:'long', day:'numeric', month:'long', hour:'2-digit', minute:'2-digit', second:'2-digit'}) + ' WIB';
+    kini.toLocaleString('id-ID', {timeZone:'Asia/Jakarta', weekday:'long', day:'numeric', month:'long', hour:'2-digit', minute:'2-digit', second:'2-digit'}) + ' WIB';
+  const wib = new Date(kini.toLocaleString('en-US', {timeZone:'Asia/Jakarta'}));
+  const dtk = wib.getSeconds() + wib.getMilliseconds() / 1000;
+  const mnt = wib.getMinutes() + dtk / 60;
+  const jm = (wib.getHours() % 12) + mnt / 60;
+  putarJarum('jarumDetik', dtk * 6);
+  putarJarum('jarumMenit', mnt * 6);
+  putarJarum('jarumJam', jm * 30);
 }
 jam(); setInterval(jam, 1000);
 bangunRak();
