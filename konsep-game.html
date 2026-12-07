@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RZX Mining — Game Simulator</title>
+<style>
+  :root{
+    --langit:#101736; --panel:#232c5e; --panel2:#2b3570; --garis:#0b1030;
+    --teks:#ffffff; --redup:#aeb9e8; --cyan:#35c4ff; --kuning:#ffc93c; --hijau:#4be07a;
+    --oranye:#ff9a3c; --pink:#ff7eb0; --merah:#ff5d73; --krim:#fff3d6;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    background:
+      radial-gradient(900px 420px at 50% -140px,#2a3a8f 0%,transparent 60%),
+      radial-gradient(rgba(255,255,255,.05) 1.5px, transparent 1.6px) 0 0/22px 22px,
+      var(--langit);
+    color:var(--teks);
+    font-family:'Arial Rounded MT Bold','Segoe UI Rounded','Segoe UI',system-ui,-apple-system,sans-serif;
+    padding:14px 12px 30px; max-width:1360px; margin:0 auto;
+  }
+  /* ---------- HUD ala game ---------- */
+  .hud{display:flex;gap:10px;flex-wrap:wrap;align-items:stretch;margin-bottom:14px}
+  .logo{
+    background:linear-gradient(180deg,#2e3d94,#1c2658);border:3px solid var(--garis);border-radius:18px;
+    box-shadow:0 4px 0 var(--garis);padding:8px 16px 10px;display:flex;flex-direction:column;justify-content:center;min-width:170px;
+  }
+  .logo .rzx{font-size:30px;font-weight:900;letter-spacing:1px;color:#fff;line-height:1;text-shadow:0 3px 0 #0b1030}
+  .logo .rzx span{color:var(--cyan)}
+  .logo .tag{margin-top:5px;background:var(--hijau);color:#0b2e16;font-size:10px;font-weight:900;letter-spacing:1.2px;
+    border-radius:999px;padding:2.5px 9px;align-self:flex-start;border:2px solid var(--garis)}
+  .pil{
+    flex:1 1 150px;background:linear-gradient(180deg,var(--panel2),var(--panel));border:3px solid var(--garis);border-radius:18px;
+    box-shadow:0 4px 0 var(--garis);padding:9px 14px;display:flex;align-items:center;gap:11px;min-width:150px;
+  }
+  .pil .ikon{width:42px;height:42px;flex:none;border-radius:50%;border:3px solid var(--garis);display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:900}
+  .ikon.koin{background:radial-gradient(circle at 35% 30%,#ffe98a,var(--kuning) 65%,#e8a812);color:#7a5200}
+  .ikon.power{background:radial-gradient(circle at 35% 30%,#a8ecff,var(--cyan) 65%,#1d8fd0);color:#063a55}
+  .ikon.miner{background:radial-gradient(circle at 35% 30%,#c4ffd9,var(--hijau) 65%,#22a354);color:#0b2e16}
+  .ikon.jam{background:radial-gradient(circle at 35% 30%,#e3d5ff,#9a7bff 65%,#6a48d8);color:#fff;font-size:16px}
+  .pil .label{font-size:10px;text-transform:uppercase;letter-spacing:1.4px;color:var(--redup);font-weight:900}
+  .pil .nilai{font-size:19px;font-weight:900;line-height:1.15;text-shadow:0 2px 0 rgba(11,16,48,.7)}
+  .pil .kaki{font-size:11px;color:var(--hijau);font-weight:700}
+  /* ---------- Tata letak utama ---------- */
+  .utama{display:grid;grid-template-columns:302px minmax(0,1fr) 322px;gap:14px;align-items:start}
+  @media (max-width:1120px){ .utama{grid-template-columns:1fr} }
+  .kotak{background:linear-gradient(180deg,var(--panel2),var(--panel));border:3px solid var(--garis);border-radius:20px;box-shadow:0 5px 0 var(--garis);padding:14px}
+  .kotak h2{font-size:16px;font-weight:900;letter-spacing:.6px;margin-bottom:11px;color:#fff;text-shadow:0 2px 0 rgba(11,16,48,.7)}
+  .kotak h2 .kuning{color:var(--kuning)}
+  /* ---------- Daftar miner ala kartu karakter ---------- */
+  .daftar{display:flex;flex-direction:column;gap:9px;max-height:640px;overflow-y:auto;padding-right:2px}
+  .daftar::-webkit-scrollbar{width:8px}.daftar::-webkit-scrollbar-thumb{background:#46539c;border-radius:6px}
+  .kartu{display:flex;gap:10px;align-items:center;background:linear-gradient(180deg,#313d85,#252d63);border:3px solid var(--garis);border-radius:16px;padding:8px 10px;box-shadow:0 3px 0 var(--garis)}
+  .kartu.mati{filter:grayscale(.65) brightness(.62)}
+  .kartu svg{width:46px;height:46px;flex:none}
+  .kartu .isi{flex:1;min-width:0}
+  .kartu .nama{font-weight:900;font-size:14.5px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  .lencana{font-size:9px;font-weight:900;letter-spacing:.8px;padding:2px 7px;border-radius:999px;border:2px solid var(--garis)}
+  .lencana.on{background:var(--hijau);color:#0b2e16}
+  .lencana.off{background:var(--merah);color:#fff}
+  .kartu .rzx{font-size:10.5px;color:var(--kuning);font-weight:900;letter-spacing:.8px}
+  .energi{height:11px;background:#12183d;border:2px solid var(--garis);border-radius:999px;overflow:hidden;margin-top:5px}
+  .energi>i{display:block;height:100%;background:linear-gradient(90deg,#2fbf5a,var(--hijau));border-radius:999px;transition:width .8s ease}
+  .kartu .bawah{display:flex;justify-content:space-between;font-size:11px;color:var(--redup);font-weight:700;margin-top:4px}
+  .kartu .bawah b{color:#fff}
+  .kartu .bawah .hash{color:var(--kuning)}
+  /* ---------- Adegan ruangan ---------- */
+  .adegan{position:relative;border:3px solid var(--garis);border-radius:20px;overflow:hidden;box-shadow:0 5px 0 var(--garis);background:#17384a}
+  .adegan svg.latar{width:100%;display:block}
+  .kipas{transform-box:fill-box;transform-origin:center;animation:putar 2.6s linear infinite}
+  .kipas.lambat{animation-duration:4.2s}
+  @keyframes putar{to{transform:rotate(360deg)}}
+  .ledkedip{animation:kedip 1.5s ease-in-out infinite}
+  @keyframes kedip{0%,100%{opacity:1}50%{opacity:.25}}
+  .kar-grid{position:absolute;left:1.5%;right:1.5%;bottom:2.5%;display:grid;grid-template-columns:repeat(7,1fr);gap:6px 2px}
+  .kar{text-align:center;animation:bob 2.4s ease-in-out infinite alternate}
+  .kar:nth-child(3n){animation-delay:.5s}.kar:nth-child(4n){animation-delay:1.1s}.kar:nth-child(5n){animation-delay:.8s}
+  @keyframes bob{from{transform:translateY(0)}to{transform:translateY(-3.5px)}}
+  .kar .wajah{width:72%;max-width:76px;margin:0 auto;filter:drop-shadow(0 5px 4px rgba(0,0,0,.45))}
+  .kar .wajah svg{width:100%;height:auto;display:block}
+  .kar .chip{display:inline-block;margin-top:2px;background:rgba(9,13,38,.88);border:2px solid var(--cyan);border-radius:999px;padding:2px 8px 3px;line-height:1.25}
+  .kar .chip .nm{font-size:11px;font-weight:900;color:#fff;display:block;white-space:nowrap}
+  .kar .chip .hs{font-size:10px;font-weight:900;color:var(--kuning);display:block;white-space:nowrap}
+  .kar.tidur{animation:none;filter:grayscale(.7) brightness(.55)}
+  .kar .zzz{display:none;font-weight:900;color:#bcd2ff;font-size:14px;animation:naik 2s ease-in-out infinite}
+  .kar.tidur .zzz{display:block}
+  @keyframes naik{0%{transform:translateY(2px);opacity:.4}50%{transform:translateY(-4px);opacity:1}100%{transform:translateY(2px);opacity:.4}}
+  @media (max-width:640px){ .kar .chip .nm{font-size:8.5px} .kar .chip .hs{font-size:8px} .kar .chip{padding:1px 5px 2px} }
+  /* ---------- Panel misi payout ---------- */
+  .misi{background:linear-gradient(180deg,#ffb03a,var(--oranye));border:3px solid var(--garis);border-radius:20px;box-shadow:0 5px 0 var(--garis);padding:14px;color:#3a2403}
+  .misi h2{font-size:17px;font-weight:900;letter-spacing:.5px;color:#5b2d00;text-shadow:0 1px 0 rgba(255,255,255,.35);margin-bottom:11px}
+  .submisi{background:var(--krim);border:3px solid var(--garis);border-radius:16px;padding:11px 13px;margin-bottom:11px;box-shadow:0 3px 0 var(--garis)}
+  .submisi .label{font-size:10.5px;font-weight:900;text-transform:uppercase;letter-spacing:1.2px;color:#9a6a1c}
+  .barmisi{height:20px;background:#fff;border:3px solid var(--garis);border-radius:999px;overflow:hidden;margin:7px 0 5px}
+  .barmisi>i{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--kuning),#7ed957);transition:width .8s ease}
+  .persen{font-size:30px;font-weight:900;color:#2e7d1e;line-height:1}
+  .hitung{font-size:21px;font-weight:900;color:#7a2dff;letter-spacing:.3px}
+  .kecil{font-size:12.5px;color:#6b4d16;font-weight:700}
+  .baris{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:5px 0;border-bottom:2px dashed #e8cf9a;font-weight:700}
+  .baris:last-child{border-bottom:0}
+  .baris b{color:#3a2403}
+  button.tombol{
+    width:100%;background:linear-gradient(180deg,#ffe066,var(--kuning));color:#5b3a00;border:3px solid var(--garis);border-radius:14px;
+    padding:11px 18px;font-weight:900;cursor:pointer;font-size:15px;box-shadow:0 4px 0 var(--garis);letter-spacing:.5px;font-family:inherit;
+  }
+  button.tombol:active{transform:translateY(3px);box-shadow:0 1px 0 var(--garis)}
+  /* ---------- Statistik bawah + grafik ---------- */
+  .stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:14px}
+  .stat{background:linear-gradient(180deg,var(--panel2),var(--panel));border:3px solid var(--garis);border-radius:16px;box-shadow:0 4px 0 var(--garis);padding:12px 15px}
+  .stat .label{font-size:10.5px;text-transform:uppercase;letter-spacing:1.2px;color:var(--redup);font-weight:900}
+  .stat .nilai{font-size:20px;font-weight:900;margin-top:2px}
+  .stat .kaki{font-size:11.5px;color:var(--redup);font-weight:700}
+  .grafik-kotak{margin-top:14px}
+  canvas{width:100%;display:block}
+  footer{text-align:center;color:var(--redup);font-size:12px;margin-top:18px;font-weight:700}
+</style>
+</head>
+<body>
+
+<!-- ===== HUD ala game ===== -->
+<div class="hud">
+  <div class="logo">
+    <div class="rzx">⛏ ROZ<span>RX</span></div>
+    <div class="tag">RZX MINING • GAME SIMULATOR</div>
+  </div>
+  <div class="pil">
+    <div class="ikon koin">X</div>
+    <div><div class="label">Saldo XMR</div><div class="nilai" id="hudSaldo">…</div><div class="kaki" id="hudLaju">memuat…</div></div>
+  </div>
+  <div class="pil">
+    <div class="ikon power">⚡</div>
+    <div><div class="label">Total Power / Hashrate</div><div class="nilai" id="hudPower">…</div><div class="kaki" style="color:var(--cyan)">hashrate keluarga sesaat</div></div>
+  </div>
+  <div class="pil">
+    <div class="ikon miner">✓</div>
+    <div><div class="label">Miner Online</div><div class="nilai" id="hudOnline">…</div><div class="kaki" style="color:var(--redup)">dari 14 miner keluarga</div></div>
+  </div>
+  <div class="pil">
+    <div class="ikon jam">◷</div>
+    <div><div class="label">Jam Server</div><div class="nilai" id="jam" style="font-size:15.5px">—</div><div class="kaki" style="color:var(--redup)">Waktu Indonesia Barat</div></div>
+  </div>
+</div>
+
+<div class="utama">
+  <!-- ===== Daftar miner ala kartu karakter ===== -->
+  <div class="kotak">
+    <h2>🐾 DAFTAR <span class="kuning">MINER</span></h2>
+    <div class="daftar" id="daftarMiner"><p style="color:var(--redup);font-size:13px;font-weight:700">Memuat miner…</p></div>
+  </div>
+
+  <!-- ===== Adegan ruangan mining ===== -->
+  <div class="adegan">
+    <svg class="latar" viewBox="0 0 800 520" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="dinding" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#1d4b63"/><stop offset="1" stop-color="#14303f"/>
+        </linearGradient>
+        <linearGradient id="lantai" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#2b6f7e"/><stop offset="1" stop-color="#1a4453"/>
+        </linearGradient>
+        <pattern id="ubin" width="64" height="36" patternUnits="userSpaceOnUse">
+          <path d="M32 2 L62 18 L32 34 L2 18 Z" fill="none" stroke="#3d8b9c" stroke-width="1.4"/>
+        </pattern>
+      </defs>
+      <rect x="0" y="0" width="800" height="240" fill="url(#dinding)"/>
+      <polygon points="0,240 800,240 800,520 0,520" fill="url(#lantai)"/>
+      <polygon points="0,240 800,240 800,520 0,520" fill="url(#ubin)" opacity=".55"/>
+      <!-- pipa dinding -->
+      <path d="M0 52 H800 M0 78 H800" stroke="#0f2733" stroke-width="10" opacity=".55"/>
+      <path d="M0 52 H800" stroke="#3d8b9c" stroke-width="3" opacity=".6"/>
+      <!-- neon sign -->
+      <g font-family="Arial Rounded MT Bold, Arial, sans-serif" font-weight="900">
+        <rect x="286" y="26" width="228" height="46" rx="12" fill="rgba(10,16,40,.55)" stroke="#ff7eb0" stroke-width="3"/>
+        <text x="400" y="58" text-anchor="middle" font-size="25" fill="#ffd7ec">MINING BAY</text>
+        <rect x="596" y="92" width="150" height="36" rx="10" fill="rgba(10,16,40,.55)" stroke="#35c4ff" stroke-width="3"/>
+        <text x="671" y="117" text-anchor="middle" font-size="19" fill="#c9efff">RZX ZONE</text>
+      </g>
+      <!-- rak rig kiri -->
+      <g>
+        <rect x="36" y="104" width="196" height="118" rx="12" fill="#10182e" stroke="#0b1030" stroke-width="3"/>
+        <rect x="50" y="116" width="80" height="80" rx="10" fill="#1a2447"/>
+        <rect x="140" y="116" width="80" height="80" rx="10" fill="#1a2447"/>
+        <g class="kipas"><circle cx="90" cy="156" r="30" fill="#28355f"/><path d="M90 156 L90 130 A26 26 0 0 1 112 169 Z M90 156 L112 169 A26 26 0 0 1 68 169 Z M90 156 L68 169 A26 26 0 0 1 90 130 Z" fill="#b388ff"/><circle cx="90" cy="156" r="7" fill="#0b1030"/></g>
+        <g class="kipas lambat"><circle cx="180" cy="156" r="30" fill="#28355f"/><path d="M180 156 L180 130 A26 26 0 0 1 202 169 Z M180 156 L202 169 A26 26 0 0 1 158 169 Z M180 156 L158 169 A26 26 0 0 1 180 130 Z" fill="#35c4ff"/><circle cx="180" cy="156" r="7" fill="#0b1030"/></g>
+        <circle class="ledkedip" cx="56" cy="208" r="4" fill="#4be07a"/><circle class="ledkedip" cx="72" cy="208" r="4" fill="#ff7eb0" style="animation-delay:.4s"/><circle class="ledkedip" cx="88" cy="208" r="4" fill="#ffc93c" style="animation-delay:.8s"/>
+        <rect x="120" y="86" width="86" height="24" rx="6" fill="#0b1030"/><text x="163" y="103" text-anchor="middle" font-size="13" font-weight="900" fill="#fff" font-family="Arial, sans-serif">RIG-01</text>
+      </g>
+      <!-- rak rig kanan -->
+      <g>
+        <rect x="568" y="104" width="196" height="118" rx="12" fill="#10182e" stroke="#0b1030" stroke-width="3"/>
+        <rect x="582" y="116" width="80" height="80" rx="10" fill="#1a2447"/>
+        <rect x="672" y="116" width="80" height="80" rx="10" fill="#1a2447"/>
+        <g class="kipas lambat"><circle cx="622" cy="156" r="30" fill="#28355f"/><path d="M622 156 L622 130 A26 26 0 0 1 644 169 Z M622 156 L644 169 A26 26 0 0 1 600 169 Z M622 156 L600 169 A26 26 0 0 1 622 130 Z" fill="#ff9a3c"/><circle cx="622" cy="156" r="7" fill="#0b1030"/></g>
+        <g class="kipas"><circle cx="712" cy="156" r="30" fill="#28355f"/><path d="M712 156 L712 130 A26 26 0 0 1 734 169 Z M712 156 L734 169 A26 26 0 0 1 690 169 Z M712 156 L690 169 A26 26 0 0 1 712 130 Z" fill="#4be07a"/><circle cx="712" cy="156" r="7" fill="#0b1030"/></g>
+        <circle class="ledkedip" cx="588" cy="208" r="4" fill="#35c4ff" style="animation-delay:.2s"/><circle class="ledkedip" cx="604" cy="208" r="4" fill="#4be07a" style="animation-delay:.6s"/><circle class="ledkedip" cx="620" cy="208" r="4" fill="#ff5d73" style="animation-delay:1s"/>
+        <rect x="652" y="86" width="86" height="24" rx="6" fill="#0b1030"/><text x="695" y="103" text-anchor="middle" font-size="13" font-weight="900" fill="#fff" font-family="Arial, sans-serif">RIG-02</text>
+      </g>
+      <!-- rak rig tengah -->
+      <g>
+        <rect x="302" y="118" width="196" height="104" rx="12" fill="#10182e" stroke="#0b1030" stroke-width="3"/>
+        <rect x="316" y="130" width="76" height="72" rx="10" fill="#1a2447"/>
+        <rect x="402" y="130" width="76" height="72" rx="10" fill="#1a2447"/>
+        <g class="kipas"><circle cx="354" cy="166" r="27" fill="#28355f"/><path d="M354 166 L354 143 A23 23 0 0 1 374 178 Z M354 166 L374 178 A23 23 0 0 1 334 178 Z M354 166 L334 178 A23 23 0 0 1 354 143 Z" fill="#ff7eb0"/><circle cx="354" cy="166" r="6" fill="#0b1030"/></g>
+        <g class="kipas"><circle cx="440" cy="166" r="27" fill="#28355f"/><path d="M440 166 L440 143 A23 23 0 0 1 460 178 Z M440 166 L460 178 A23 23 0 0 1 420 178 Z M440 166 L420 178 A23 23 0 0 1 440 143 Z" fill="#ffc93c"/><circle cx="440" cy="166" r="6" fill="#0b1030"/></g>
+        <circle class="ledkedip" cx="322" cy="212" r="3.6" fill="#4be07a" style="animation-delay:.3s"/><circle class="ledkedip" cx="337" cy="212" r="3.6" fill="#35c4ff" style="animation-delay:.9s"/>
+        <rect x="358" y="98" width="86" height="24" rx="6" fill="#0b1030"/><text x="401" y="115" text-anchor="middle" font-size="13" font-weight="900" fill="#fff" font-family="Arial, sans-serif">RIG-03</text>
+      </g>
+      <!-- boks + tanaman -->
+      <g>
+        <rect x="52" y="428" width="62" height="48" rx="6" fill="#8a5a2b" stroke="#0b1030" stroke-width="3"/>
+        <path d="M52 446 h62 M83 428 v48" stroke="#0b1030" stroke-width="2.5" opacity=".5"/>
+        <path d="M690 452 q6 -22 22 -26 q-2 16 -12 24 q14 -4 24 4 q-16 8 -30 2z" fill="#3fae5f"/>
+        <rect x="694" y="452" width="42" height="28" rx="5" fill="#c9542e" stroke="#0b1030" stroke-width="3"/>
+      </g>
+    </svg>
+    <div class="kar-grid" id="adeganKarakter"></div>
+  </div>
+
+  <!-- ===== Panel misi payout ===== -->
+  <div class="misi">
+    <h2>🏆 PAYOUT MISSION</h2>
+    <div class="submisi">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:8px">
+        <span class="label">Misi Payout Pool</span>
+        <span class="persen" id="persen">…</span>
+      </div>
+      <div class="barmisi"><i id="barPayout"></i></div>
+      <p class="kecil" id="saldoTeks">Memuat saldo…</p>
+      <p class="kecil" style="margin-top:9px">⏳ Estimasi cair dalam</p>
+      <p class="hitung" id="hitungMundur">…</p>
+      <p class="kecil" id="estimasiTeks" style="margin-top:5px"></p>
+    </div>
+    <div class="submisi">
+      <div class="label" style="margin-bottom:3px">🧱 Blok &amp; Pembayaran Terakhir</div>
+      <div id="blokTerbaru"><p class="kecil">Memuat…</p></div>
+      <div id="bayarTerbaru" style="margin-top:6px"></div>
+    </div>
+    <button class="tombol" onclick="muatSemua()">↻ SEGARKAN</button>
+    <p class="kecil" id="teksWaktu" style="text-align:center;margin-top:8px"></p>
+  </div>
+</div>
+
+<!-- ===== Statistik bawah ===== -->
+<div class="stat-row">
+  <div class="stat"><div class="label">Terkredit Hari Ini</div><div class="nilai" style="color:var(--hijau)" id="kHariIni">…</div><div class="kaki" id="kHariIniRp">sejak 00:00 WIB</div></div>
+  <div class="stat"><div class="label">Estimasi 24 Jam</div><div class="nilai" id="kEst24">…</div><div class="kaki">rata-rata berjalan (dailyCredited)</div></div>
+  <div class="stat"><div class="label">Total Dibayar Pool</div><div class="nilai" style="color:var(--kuning)" id="kTotalBayar">…</div><div class="kaki" id="kTotalBayarRp">sepanjang masa</div></div>
+  <div class="stat"><div class="label">Harga XMR</div><div class="nilai" id="kHarga">…</div><div class="kaki">CoinGecko</div></div>
+</div>
+
+<div class="kotak grafik-kotak">
+  <h2>📊 KREDIT POOL — <span class="kuning">7 HARI TERAKHIR</span></h2>
+  <canvas id="grafik" width="900" height="230"></canvas>
+  <p style="color:var(--redup);font-size:12.5px;font-weight:700;margin-top:6px" id="teksGrafik"></p>
+</div>
+
+<footer>RZX Mining Family — data live HashVault • hanya statistik, tanpa kontrol miner</footer>
+
+<script>
+const ALAMAT = '47n4jgTwjopG2MUZM8shLUXXrANmKhyunFdBAnBKRqdgHoh6T4Uq41eT54x4biKPibBauS1wLzdndCcmWMXZV8aW7nc2iVZ';
+const HOSTS = ['https://api.hashvault.pro', 'https://api.hashvault.sh'];
+const AMBANG = 0.001;
+const KELUARGA = [
+  {worker:'ryu-vm', nama:'Ryu',     rzx:1,  bulu:'#33333d', jenis:'naga'},
+  {worker:'vm2',    nama:'Mat',     rzx:2,  bulu:'#e8862e'},
+  {worker:'adik2',  nama:'Maysara', rzx:3,  bulu:'#a9744f'},
+  {worker:'adik3',  nama:'Sam',     rzx:4,  bulu:'#e8e8ec', pola:'belang-hitam'},
+  {worker:'adik4',  nama:'Gig',     rzx:5,  bulu:'#8d8d99'},
+  {worker:'rzx6',   nama:'Man',     rzx:6,  bulu:'#f2f2f5'},
+  {worker:'rzx7',   nama:'kun',     rzx:7,  bulu:'#f2f2f5', pola:'lorek', aksesoris:'pita'},
+  {worker:'rzx8',   nama:'Milo',    rzx:8,  bulu:'#e8862e', pola:'lorek', aksesoris:'pita'},
+  {worker:'joko',   nama:'Joko',    rzx:9,  bulu:'#26262e', aksesoris:'kopiah'},
+  {worker:'mega',   nama:'Mega',    rzx:10, bulu:'#f5f2fa', aksesoris:'rambut'},
+  {worker:'AntoJr', nama:'Anto',    rzx:11, bulu:'#efdfc2'},
+  {worker:'Badrih', nama:'Badrih',  rzx:12, bulu:'#f5f2ee', pola:'bercak', aksesoris:'kerudung'},
+  {worker:'Baros',  nama:'Baros',   rzx:13, bulu:'#e8913a', pola:'lorek', aksesoris:'kacamata'},
+  {worker:'Wowo',   nama:'Wowo',    rzx:14, bulu:'#8a7a68', pola:'lorek', aksesoris:'kopiah', gemuk:true},
+];
+const DETAK_SAJA = {AntoJr:true, Badrih:true, Baros:true, Wowo:true};
+
+async function ambil(path){
+  for(const h of HOSTS){
+    try{
+      const c = new AbortController(); const t = setTimeout(() => c.abort(), 8000);
+      const r = await fetch(h + '/v3/monero/wallet/' + ALAMAT + path, {cache:'no-store', signal:c.signal});
+      clearTimeout(t);
+      if(r.ok) return await r.json();
+    }catch(e){}
+  }
+  throw new Error('API pool tidak terjangkau');
+}
+const rp = n => 'Rp' + Math.round(n).toLocaleString('id-ID');
+const fmtXmr = n => n.toFixed(6).replace('.', ',') + ' XMR';
+const angka = n => Math.round(n).toLocaleString('id-ID');
+let hargaXmr = 0;
+async function harga(){
+  try{
+    const c = new AbortController(); const t = setTimeout(() => c.abort(), 6000);
+    const r = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=monero&vs_currencies=idr', {signal:c.signal});
+    clearTimeout(t);
+    const j = await r.json(); hargaXmr = j.monero.idr || 0;
+  }catch(e){ hargaXmr = 0; }
+}
+
+/* ---------- Avatar SVG datar sederhana ---------- */
+function avatar(k, online){
+  const b = k.bulu, redup = online ? '' : ' opacity=".45"';
+  if(k.jenis === 'naga'){
+    return `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"${redup}>
+      <path d="M14 26 q-12 0 -13 -12 q8 3 11 1 q-2 -7 1 -12 q6 6 6 13z M50 26 q12 0 13 -12 q-8 3 -11 1 q2 -7 -1 -12 q-6 6 -6 13z" fill="#a01e27"/>
+      <path d="M20 14 l-4 -9 l9 5 M44 14 l4 -9 l-9 5" fill="#e8b64c"/>
+      <circle cx="32" cy="36" r="20" fill="${b}"/>
+      <path d="M14 30 q3 -14 18 -15 q15 1 18 15 l-5 -4 q-2 -7 -6 -8 l1 6 q-4 -5 -8 -5 q-4 0 -8 5 l1 -6 q-4 1 -6 8z" fill="#c1272d"/>
+      <ellipse cx="32" cy="45" rx="10" ry="7" fill="#d9d0bd"/>
+      <circle cx="24" cy="34" r="3.2" fill="#ff4747"/><circle cx="40" cy="34" r="3.2" fill="#ff4747"/>
+      <circle cx="28.5" cy="43" r="1.3" fill="#5a5344"/><circle cx="35.5" cy="43" r="1.3" fill="#5a5344"/>
+      <path d="M27 49 q5 3 10 0" stroke="#5a5344" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+    </svg>`;
+  }
+  let belakang = '', pola = '', atas = '';
+  if(k.aksesoris === 'kerudung'){
+    belakang = `<circle cx="32" cy="37" r="24.5" fill="#f78fb8"/><path d="M9 44 q23 9 46 0 l2 13 q-25 6 -50 0z" fill="#f78fb8"/>`;
+  }
+  if(k.aksesoris === 'rambut'){
+    belakang = `<path d="M11 24 q-4 22 2 33 l8 0 q-4 -20 -2 -29z M53 24 q4 22 -2 33 l-8 0 q4 -20 2 -29z" fill="#e9e2f5"/>`;
+  }
+  if(k.pola === 'lorek') pola = `<path d="M25 19 v7 M32 17.5 v8 M39 19 v7" stroke="#26262e" stroke-width="2.6" stroke-linecap="round"/>`;
+  if(k.pola === 'belang-hitam') pola = `<path d="M32 16 a20 20 0 0 1 0 40z" fill="#26262e" opacity=".92"/>`;
+  if(k.pola === 'bercak') pola = `<circle cx="43" cy="27" r="5.5" fill="#26262e"/><circle cx="20" cy="42" r="4.5" fill="#8a5a2b"/>`;
+  if(k.aksesoris === 'pita') atas = `<path d="M38 12 l10 -5 v10z M38 12 l-9 -6 v11z" fill="#ff7eb0"/><circle cx="38" cy="12" r="3" fill="#ff5c96"/>`;
+  if(k.aksesoris === 'kopiah') atas = `<path d="M14 24 h36 v-11 a18 10 0 0 0 -36 0z" fill="#101014"/><rect x="14" y="23" width="36" height="3.2" fill="#efe3c2"/>`;
+  if(k.aksesoris === 'kacamata') atas = `<g fill="rgba(255,255,255,.14)" stroke="#101014" stroke-width="2"><circle cx="23.5" cy="35" r="7.5"/><circle cx="40.5" cy="35" r="7.5"/><path d="M31 35 h2 M16 33 l-4 -2 M48 33 l4 -2" fill="none"/></g>`;
+  const kepala = k.gemuk
+    ? `<ellipse cx="32" cy="37" rx="22" ry="19" fill="${b}"/>`
+    : `<circle cx="32" cy="36" r="20" fill="${b}"/>`;
+  return `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"${redup}>
+    ${belakang}
+    <path d="M14 22 l-3 -12 l12 6z M50 22 l3 -12 l-12 6z" fill="${b}"/>
+    ${kepala}
+    ${pola}
+    <circle cx="24.5" cy="35" r="2.7" fill="#14141c"/><circle cx="39.5" cy="35" r="2.7" fill="#14141c"/>
+    <path d="M29 43 q3 2.4 6 0" stroke="#14141c" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+    <path d="M4 38 h9 M5 45 l8 -2 M60 38 h-9 M59 45 l-8 -2" stroke="#9aa3b2" stroke-width="1.3" stroke-linecap="round" opacity=".7"/>
+    ${atas}
+  </svg>`;
+}
+
+/* ---------- Data ---------- */
+async function ambilRewards(){
+  const batas = Date.now()/1000 - 7*86400;
+  const semua = [];
+  for(let awal = 0; awal < 40; awal += 10){
+    const batch = await Promise.all(
+      Array.from({length:10}, (_,i) => ambil('/rewards?page=' + (awal+i)).catch(() => null))
+    );
+    let berhenti = false;
+    for(const d of batch){
+      if(!d){ berhenti = true; continue; }
+      const it = Array.isArray(d) ? d : (d.rewards || []);
+      if(!it.length){ berhenti = true; continue; }
+      semua.push(...it);
+      if(it[it.length-1].ts < batas) berhenti = true;
+    }
+    if(berhenti) break;
+  }
+  return semua;
+}
+const kunciHariWib = ts => new Date((ts + 7*3600)*1000).toISOString().slice(0,10);
+const awalHariIniWib = () => (Math.floor((Date.now() + 7*3600*1000) / 86400000) * 86400) - 7*3600;
+
+let targetCair = 0;
+function formatSisa(ms){
+  if(ms <= 0) return 'Sebentar lagi';
+  let s = Math.floor(ms/1000);
+  const hari = Math.floor(s/86400); s %= 86400;
+  const jam = Math.floor(s/3600); s %= 3600;
+  const menit = Math.floor(s/60); const detik = s % 60;
+  return hari + ' hari ' + jam + ' jam ' + menit + ' menit ' + detik + ' detik';
+}
+setInterval(() => {
+  const el = document.getElementById('hitungMundur');
+  if(el && targetCair) el.textContent = formatSisa(targetCair - Date.now());
+}, 1000);
+
+function gambarGrafik(rewards){
+  const perHari = {};
+  rewards.forEach(r => { const k = kunciHariWib(r.ts); perHari[k] = (perHari[k]||0) + r.amt/1e12; });
+  const hari = [];
+  for(let i = 6; i >= 0; i--){
+    const kunci = new Date(Date.now() - i*86400000 + 7*3600*1000).toISOString().slice(0,10);
+    hari.push({kunci, nilai: perHari[kunci] || 0});
+  }
+  const cv = document.getElementById('grafik'), cx = cv.getContext('2d');
+  cx.clearRect(0, 0, cv.width, cv.height);
+  const maks = Math.max(...hari.map(h => h.nilai), 0.00005);
+  const lebar = cv.width / hari.length, dasar = 192;
+  const palet = ['#35c4ff','#4be07a','#ffc93c','#ff7eb0','#b388ff','#ff9a3c','#2ee6a8'];
+  hari.forEach((h, i) => {
+    const t = h.nilai / maks * 140;
+    const warna = palet[i % palet.length];
+    const grad = cx.createLinearGradient(0, dasar - t, 0, dasar);
+    grad.addColorStop(0, warna); grad.addColorStop(1, '#232c5e');
+    cx.fillStyle = grad;
+    cx.shadowColor = warna; cx.shadowBlur = i === hari.length-1 ? 14 : 0;
+    const x = i*lebar + lebar*0.24, w = lebar*0.52, y = dasar - t, hh = Math.max(t, 2), r = Math.min(7, hh/2);
+    cx.beginPath();
+    cx.moveTo(x, dasar);
+    cx.lineTo(x, y + r); cx.quadraticCurveTo(x, y, x + r, y);
+    cx.lineTo(x + w - r, y); cx.quadraticCurveTo(x + w, y, x + w, y + r);
+    cx.lineTo(x + w, dasar);
+    cx.closePath(); cx.fill();
+    cx.shadowBlur = 0;
+    cx.fillStyle = '#ffffff'; cx.font = 'bold 12px sans-serif'; cx.textAlign = 'center';
+    cx.fillText((h.nilai*1000).toFixed(2).replace('.', ','), i*lebar + lebar/2, dasar - t - 8);
+    cx.fillStyle = '#aeb9e8'; cx.font = '12px sans-serif';
+    cx.fillText(new Date(h.kunci + 'T00:00:00').toLocaleDateString('id-ID', {day:'numeric', month:'short'}), i*lebar + lebar/2, 216);
+  });
+  const total7 = hari.reduce((s,h) => s + h.nilai, 0);
+  document.getElementById('teksGrafik').textContent =
+    'Total 7 hari: ' + fmtXmr(total7) + (hargaXmr ? ' ≈ ' + rp(total7*hargaXmr) : '') + ' • angka di atas batang = ×0,001 XMR';
+}
+
+async function muatSemua(){
+  try{
+    const [stats, workers, rewards, payments] = await Promise.all([
+      ambil('/stats'), ambil('/workers'), ambilRewards(),
+      ambil('/payments?page=0').catch(() => []),
+    ]);
+    await harga();
+    const peta = {};
+    (workers.collective || []).forEach(w => peta[w.name] = w);
+    const kini = Date.now();
+    let online = 0, totalHash = 0, maksHash = 0;
+    KELUARGA.forEach(k => {
+      const w = peta[k.worker];
+      if(w) maksHash = Math.max(maksHash, w.hashRate || 0);
+    });
+    const kartuHtml = [], adeganHtml = [];
+    KELUARGA.forEach(k => {
+      const w = peta[k.worker];
+      const hidup = !!w && (kini - w.lastHeartBeat <= 600000) && (DETAK_SAJA[k.worker] || w.avg1hashRate > 0);
+      if(hidup) online++;
+      const hash = w ? (w.hashRate || 0) : 0;
+      if(w) totalHash += hash;
+      const energi = maksHash > 0 ? Math.round(hash / maksHash * 100) : 0;
+      kartuHtml.push(`<div class="kartu${hidup ? '' : ' mati'}">
+        ${avatar(k, hidup)}
+        <div class="isi">
+          <div class="nama">${k.nama} <span class="lencana ${hidup ? 'on' : 'off'}">${hidup ? 'ONLINE' : 'OFFLINE'}</span></div>
+          <div class="rzx">RZX ${k.rzx} • SHARES ${w ? (w.validShares || 0).toLocaleString('id-ID') : 0}</div>
+          <div class="energi"><i style="width:${hidup ? energi : 0}%"></i></div>
+          <div class="bawah"><span>⚡ <b class="hash">${angka(hash)} H/s</b></span><span>24j <b>${w ? angka(w.avg24hashRate || 0) : 0} H/s</b></span><span><b>${hidup ? energi : 0}%</b></span></div>
+        </div>
+      </div>`);
+      adeganHtml.push(`<div class="kar${hidup ? '' : ' tidur'}">
+        <span class="zzz">Z z z</span>
+        <div class="wajah">${avatar(k, hidup)}</div>
+        <span class="chip"><span class="nm">${k.nama}</span><span class="hs">${hidup ? angka(hash) + ' H/s' : 'tidur…'}</span></span>
+      </div>`);
+    });
+    document.getElementById('daftarMiner').innerHTML = kartuHtml.join('');
+    document.getElementById('adeganKarakter').innerHTML = adeganHtml.join('');
+    document.getElementById('hudPower').textContent = angka(totalHash) + ' H/s';
+    document.getElementById('hudOnline').textContent = online + ' / ' + KELUARGA.length;
+
+    const rev = (stats && stats.revenue) || {};
+    const saldo = (rev.confirmedBalance || 0) / 1e12;
+    const totalBayar = (rev.totalPaid || 0) / 1e12;
+    const harian = (rev.dailyCredited || 0) / 1e12;
+
+    document.getElementById('hudSaldo').textContent = fmtXmr(saldo);
+    document.getElementById('hudLaju').textContent = harian > 0
+      ? '+' + fmtXmr(harian/24) + ' /jam • laju 24 jam'
+      : 'laju 24 jam belum terbaca';
+
+    const persen = Math.min(100, saldo / AMBANG * 100);
+    document.getElementById('persen').textContent = persen.toFixed(1).replace('.', ',') + '%';
+    document.getElementById('barPayout').style.width = persen + '%';
+    document.getElementById('saldoTeks').textContent =
+      'Saldo ' + fmtXmr(saldo) + ' dari ambang 0,001 XMR' + (hargaXmr ? ' • ≈ ' + rp(saldo*hargaXmr) : '');
+    const sisa = Math.max(0, AMBANG - saldo);
+    if(sisa <= 0){
+      targetCair = Date.now();
+      document.getElementById('estimasiTeks').textContent = 'Ambang payout tercapai — menunggu pembayaran pool berikutnya.';
+    } else if(harian > 0){
+      targetCair = Date.now() + (sisa / (harian/24)) * 3600000;
+      document.getElementById('hitungMundur').textContent = formatSisa(targetCair - Date.now());
+      document.getElementById('estimasiTeks').textContent =
+        'Sisa ' + fmtXmr(sisa) + ' • laju rata-rata 24 jam ' + fmtXmr(harian) + '/hari • perkiraan cair ' +
+        new Date(targetCair).toLocaleString('id-ID', {timeZone:'Asia/Jakarta', day:'numeric', month:'long', hour:'2-digit', minute:'2-digit'}) + ' WIB';
+    } else {
+      targetCair = 0;
+      document.getElementById('hitungMundur').textContent = '—';
+      document.getElementById('estimasiTeks').textContent = 'Laju kredit 24 jam belum terbaca.';
+    }
+
+    const kreditHariIni = rewards.filter(r => r.ts >= awalHariIniWib()).reduce((s,r) => s + r.amt/1e12, 0);
+    document.getElementById('kHariIni').textContent = fmtXmr(kreditHariIni);
+    if(hargaXmr) document.getElementById('kHariIniRp').textContent = '≈ ' + rp(kreditHariIni*hargaXmr) + ' • sejak 00:00 WIB';
+    document.getElementById('kEst24').textContent = fmtXmr(harian);
+    document.getElementById('kTotalBayar').textContent = fmtXmr(totalBayar);
+    if(hargaXmr) document.getElementById('kTotalBayarRp').textContent = '≈ ' + rp(totalBayar*hargaXmr) + ' • sepanjang masa';
+    const elHarga = document.getElementById('kHarga');
+    if(hargaXmr){ elHarga.textContent = rp(hargaXmr); elHarga.parentElement.style.display = ''; }
+    else { elHarga.parentElement.style.display = 'none'; }
+
+    if(rewards.length){
+      const b = rewards[0];
+      document.getElementById('blokTerbaru').innerHTML =
+        `<div class="baris"><span>Blok terakhir</span><b>#${(b.height || 0).toLocaleString('id-ID')}</b></div>
+         <div class="baris"><span>Waktu</span><b>${new Date(b.ts*1000).toLocaleString('id-ID', {timeZone:'Asia/Jakarta', day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'})} WIB</b></div>
+         <div class="baris"><span>Reward kita</span><b style="color:#2e7d1e">${fmtXmr(b.amt/1e12)}</b></div>`;
+    }
+    const bayar = (Array.isArray(payments) ? payments : (payments.payments || [])).slice(0, 5);
+    document.getElementById('bayarTerbaru').innerHTML = bayar.length ?
+      '<p class="kecil" style="margin-bottom:2px">Pembayaran terakhir</p>' + bayar.map(p => {
+        const mentah = (p.amount ?? p.amt ?? 0);
+        const xmr = mentah > 0.001 ? mentah/1e12 : mentah;
+        const ts = p.ts ? (p.ts < 1e12 ? p.ts*1000 : p.ts) : (p.timestamp || 0);
+        const tgl = ts ? new Date(ts).toLocaleString('id-ID', {timeZone:'Asia/Jakarta', day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'}) + ' WIB' : '—';
+        return `<div class="baris"><span>${tgl}</span><b style="color:#2e7d1e">${fmtXmr(xmr)}</b></div>`;
+      }).join('') : '<p class="kecil">Belum ada data pembayaran terbaca.</p>';
+
+    gambarGrafik(rewards);
+    document.getElementById('teksWaktu').textContent = 'diperbarui ' + new Date().toLocaleTimeString('id-ID', {timeZone:'Asia/Jakarta'}) + ' WIB • otomatis tiap 60 detik';
+  }catch(e){
+    document.getElementById('saldoTeks').textContent = 'Data pool belum bisa diambil — coba Segarkan lagi sebentar lagi.';
+  }
+}
+function jam(){
+  document.getElementById('jam').textContent =
+    new Date().toLocaleString('id-ID', {timeZone:'Asia/Jakarta', weekday:'long', day:'numeric', month:'long', hour:'2-digit', minute:'2-digit', second:'2-digit'}) + ' WIB';
+}
+jam(); setInterval(jam, 1000);
+muatSemua();
+setInterval(muatSemua, 60000);
+</script>
+</body>
+</html>
