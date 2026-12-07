@@ -66,15 +66,16 @@
   .ppGrid .sel b{font-size:16.5px;font-weight:900;color:#fff}
   /* ---------- Bar baterai payout ---------- */
   .bateraiBungkus{display:flex;align-items:center;gap:0;margin-bottom:14px}
-  .baterai{position:relative;flex:1;height:46px;border:3px solid var(--garis);border-radius:13px;background:#101736;overflow:hidden;box-shadow:0 4px 0 var(--garis);animation:denyutBaterai 1.8s ease-in-out infinite}
-  @keyframes denyutBaterai{0%,100%{box-shadow:0 4px 0 var(--garis),0 0 4px rgba(81,232,132,.25)}50%{box-shadow:0 4px 0 var(--garis),0 0 26px rgba(81,232,132,.85)}}
+  .baterai{position:relative;flex:1;height:46px;border:3px solid var(--garis);border-radius:13px;background:#101736;overflow:hidden;box-shadow:0 4px 0 var(--garis),0 0 14px rgba(81,232,132,.35)}
+  .baterai::after{content:'';position:absolute;inset:0;border-radius:10px;box-shadow:inset 0 0 24px rgba(81,232,132,.6);opacity:.3;animation:denyutGlow 1.8s ease-in-out infinite;pointer-events:none;z-index:2}
+  @keyframes denyutGlow{0%,100%{opacity:.22}50%{opacity:.75}}
   .bateraiIsi{position:relative;overflow:hidden;height:100%;width:0%;background:repeating-linear-gradient(45deg,#51e884 0 16px,#2fbf5f 16px 32px);background-size:46px 46px;transition:width .8s ease;box-shadow:inset 0 0 18px rgba(255,255,255,.25);animation:alurGaris .7s linear infinite}
   @keyframes alurGaris{to{background-position:46px 0}}
   .bateraiIsi::after{content:'';position:absolute;top:0;bottom:0;right:0;width:30px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.85),rgba(255,255,255,0));animation:kilauUjung 1.1s ease-in-out infinite}
   @keyframes kilauUjung{0%,100%{opacity:.15;transform:translateX(0)}50%{opacity:1;transform:translateX(-8px)}}
   .bateraiIsi::before{content:'';position:absolute;top:0;bottom:0;left:0;width:44px;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.45),rgba(255,255,255,0));animation:sapuKilau 2.2s linear infinite}
   @keyframes sapuKilau{from{transform:translateX(-60px)}to{transform:translateX(120vw)}}
-  .bateraiTeks{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:16.5px;letter-spacing:.6px;color:#fff;text-shadow:0 2px 0 rgba(11,16,48,.85);padding:0 8px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .bateraiTeks{position:absolute;z-index:3;inset:0;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:16.5px;letter-spacing:.6px;color:#fff;text-shadow:0 2px 0 rgba(11,16,48,.85);padding:0 8px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .bateraiKepala{flex:none;width:11px;height:24px;background:#101736;border:3px solid var(--garis);border-left:0;border-radius:0 7px 7px 0}
   /* ---------- Ruangan rak ala game ---------- */
   .ruangRak{
@@ -104,7 +105,7 @@
   .ledkedip{animation:kedip 1.5s ease-in-out infinite}
   @keyframes kedip{0%,100%{opacity:1}50%{opacity:.2}}
   .ledMini{animation:kedip 1.25s ease-in-out infinite}
-  .stripRGB{filter:drop-shadow(0 0 5px rgba(0,176,255,.65));animation:denyutStrip 2.4s ease-in-out infinite}
+  .stripRGB{animation:denyutStrip 2.4s ease-in-out infinite}
   @keyframes denyutStrip{0%,100%{opacity:1}50%{opacity:.72}}
   .pulsKabel{stroke-dasharray:.1 15;stroke-linecap:round;opacity:0}
   .kabelJalan .pulsKabel{opacity:.55;animation:alirPuls 1s linear infinite}
@@ -185,6 +186,25 @@
   .mahkotaGerak{animation:mahkotaNaik 1.8s ease-in-out infinite}
   @keyframes mahkotaNaik{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.2px)}}
   .lencana.tercepat{background:var(--kuning);color:#5b3a00}
+  /* ---------- Karakter duduk di meja (Ruang Rak) ---------- */
+  .tangan{transform-box:fill-box;transform-origin:50% 0%}
+  .tanganKiri{animation:ketik .3s ease-in-out infinite alternate}
+  .tanganKanan{animation:ketik .3s ease-in-out -.15s infinite alternate}
+  @keyframes ketik{from{transform:translateY(0)}to{transform:translateY(-2.6px)}}
+  .kepalaGrup{transform-box:fill-box;transform-origin:50% 90%;transition:transform .4s ease}
+  .unitMati .tangan{animation:none}
+  .unitMati .kepalaGrup{transform:translateY(5px) rotate(6deg)}
+  .unitMati .layarKaca{fill:#10131f}
+  .unitMati .layarGrafik{opacity:0}
+  .layarGrafik{transition:opacity .3s ease}
+  .sorotEl,.sorotElL{transition:opacity .3s ease}
+  .disorot .sorotEl{opacity:1}
+  .disorot .sorotElL{opacity:.45}
+  /* ---------- Jeda animasi di luar layar / hemat gerak ---------- */
+  .ruangRak.jedaAnim svg *,.ruangRak.jedaAnim .koinTerbang,.ruangRak.jedaAnim .neonSign{animation-play-state:paused !important}
+  @media (prefers-reduced-motion: reduce){
+    .ruangRak svg *,.koinTerbang,.bateraiIsi,.baterai::after,.neonSign{animation-play-state:paused !important}
+  }
   /* ---------- Sparkline sesi ---------- */
   .spark{width:100%;height:24px;display:block;margin-top:5px;background:rgba(9,13,38,.45);border:2px solid var(--garis);border-radius:8px}
   .sparkKosong{font-size:10px;color:var(--redup);font-weight:700;margin-top:5px}
@@ -596,15 +616,20 @@ function unitSVG(k){
     tengah += `<g fill="rgba(255,255,255,.15)" stroke="#101014" stroke-width="2.6"><circle cx="108" cy="42" r="12.5"/><circle cx="142" cy="42" r="12.5"/><path d="M120.5 42 h7 M95.5 40 l-8 -3 M154.5 40 l8 -3" fill="none"/></g>`;
   }
   return `<g id="ug-${k.worker}" class="unitKlik" onclick="bukaRincian('${k.worker}')">
-    <g id="ukabel-${k.worker}" class="kabelJalan" filter="url(#glowKabel)" fill="none" stroke-linecap="round">
+    <rect class="sorotEl" x="0" y="10" width="264" height="72" rx="14" fill="none" stroke="#ffd23c" stroke-width="3.5" opacity="0"/>
+    <g id="ukabel-${k.worker}" class="kabelJalan" fill="none" stroke-linecap="round">
+      <g opacity=".16">
+        <path d="M54 72 C50 84 43 87 45 99" stroke="url(#gradKabelRGB)" stroke-width="8"/>
+        <path d="M128 72 C134 85 124 89 129 100" stroke="url(#gradKabelRGB)" stroke-width="8.6"/>
+        <path d="M196 72 C192 83 186 87 188 97" stroke="url(#gradKabelRGB)" stroke-width="7.6"/>
+        <path d="M18 72 C14 84 17 92 15 103" stroke="url(#gradKabelRGB)" stroke-width="7.6"/>
+      </g>
       <path d="M54 72 C50 84 43 87 45 99" stroke="url(#gradKabelRGB)" stroke-width="4"/>
       <path d="M128 72 C134 85 124 89 129 100" stroke="url(#gradKabelRGB)" stroke-width="4.6"/>
       <path d="M196 72 C192 83 186 87 188 97" stroke="url(#gradKabelRGB)" stroke-width="3.6"/>
       <path d="M18 72 C14 84 17 92 15 103" stroke="url(#gradKabelRGB)" stroke-width="3.6"/>
       <path class="pulsKabel" d="M54 72 C50 84 43 87 45 99" stroke="#ffffff" stroke-width="1.5"/>
       <path class="pulsKabel" d="M128 72 C134 85 124 89 129 100" stroke="#ffffff" stroke-width="1.6"/>
-      <path class="pulsKabel" d="M196 72 C192 83 186 87 188 97" stroke="#ffffff" stroke-width="1.3"/>
-      <path class="pulsKabel" d="M18 72 C14 84 17 92 15 103" stroke="#ffffff" stroke-width="1.3"/>
       <circle cx="45" cy="99" r="2.7" fill="#060927" stroke="url(#gradKabelRGB)" stroke-width="1.6"/>
       <circle cx="129" cy="100" r="2.7" fill="#060927" stroke="url(#gradKabelRGB)" stroke-width="1.6"/>
       <circle cx="188" cy="97" r="2.4" fill="#060927" stroke="url(#gradKabelRGB)" stroke-width="1.5"/>
@@ -638,8 +663,8 @@ function unitSVG(k){
     <text id="uhs-${k.worker}" x="163" y="42" font-size="15" font-weight="900" fill="#ffd23c" font-family="Arial, sans-serif">… H/s</text>
     <text id="uavg-${k.worker}" x="224" y="58" text-anchor="end" font-size="10.5" font-weight="700" fill="#c9efff" font-family="Arial, sans-serif">24j …</text>
     <text id="ush-${k.worker}" x="224" y="72" text-anchor="end" font-size="10.5" font-weight="700" fill="#aeb9e8" font-family="Arial, sans-serif">⛏ …</text>
+    <rect x="12.5" y="74" width="211" height="8" rx="4" fill="url(#gradKabelRGB)" opacity=".22"/>
     <rect class="stripRGB" x="14" y="75.5" width="208" height="5" rx="2.5" fill="url(#gradKabelRGB)"/>
-    <svg x="227" y="40" width="37" height="37" viewBox="0 0 64 64">${wajahIsi(k, true)}</svg>
     <text id="uzzz-${k.worker}" class="zzzT" x="240" y="22" font-size="15" font-weight="900" fill="#bcd2ff" font-family="Arial, sans-serif" style="display:none">Z z z</text>
     <g id="umahkota-${k.worker}" style="display:none">
       <g transform="translate(230,20)"><g class="mahkotaGerak">
@@ -655,26 +680,79 @@ function unitSVG(k){
   </g>`;
 }
 
+
+/* ---------- Karakter duduk di meja di depan rak (PC lengkap: monitor + keyboard + tower) ---------- */
+function karakterSVG(k, i, n){
+  const b = k.bulu;
+  const W = 300 / n, x0 = W * i, cx = x0 + W / 2;
+  const lebarBadan = k.gemuk ? 47 : 39;
+  const isiTorso = k.jenis === 'naga' ? '#33333d' : (k.aksesoris === 'kerudung' ? '#f78fb8' : shade(b, .88));
+  let sayap = '', perut = '';
+  if(k.jenis === 'naga'){
+    sayap = `<path d="M${cx-16} 550 q-17 -3 -19 -19 q10 2 13 -2 q-1 -8 3 -13 q6 8 5 17z M${cx+16} 550 q17 -3 19 -19 q-10 2 -13 -2 q1 -8 -3 -13 q-6 8 -5 17z" fill="#a01e27"/>`;
+    perut = `<ellipse cx="${cx}" cy="566" rx="9.5" ry="10.5" fill="#d9d0bd"/>`;
+  } else if(k.aksesoris !== 'kerudung'){
+    perut = `<ellipse cx="${cx}" cy="568" rx="10" ry="9" fill="${shade(b, 1.16)}" opacity=".75"/>`;
+  }
+  const tx = x0 + 4, cupX = x0 + W - 16;
+  return `<g id="cg-${k.worker}" class="unitKlik" onclick="bukaRincian('${k.worker}')">
+    <ellipse cx="${cx}" cy="620" rx="${W/2 - 5}" ry="5.5" fill="#000000" opacity=".28"/>
+    <ellipse class="sorotElL" cx="${cx}" cy="620" rx="${W/2 - 3}" ry="7" fill="#ffd23c" opacity="0"/>
+    <rect x="${cx-23}" y="522" width="46" height="64" rx="11" fill="#1c2340" stroke="#8f97a8" stroke-width="2"/>
+    ${sayap}
+    <rect x="${cx - lebarBadan/2}" y="546" width="${lebarBadan}" height="35" rx="13" fill="${isiTorso}"/>
+    ${perut}
+    <g class="tangan tanganKiri"><path d="M${cx-14} 555 Q${cx-19} 567 ${cx-11} 573" stroke="${b}" stroke-width="6.5" fill="none" stroke-linecap="round"/></g>
+    <g class="tangan tanganKanan"><path d="M${cx+14} 555 Q${cx+19} 567 ${cx+11} 573" stroke="${b}" stroke-width="6.5" fill="none" stroke-linecap="round"/></g>
+    <g class="kepalaGrup"><g transform="translate(${cx-26},500) scale(0.8125)">${wajahIsi(k, true)}</g></g>
+    <rect x="${x0+2}" y="578" width="${W-4}" height="9" rx="3" fill="#7a4e24" stroke="#060927" stroke-width="2"/>
+    <rect x="${x0+2}" y="578" width="${W-4}" height="3.4" rx="1.7" fill="#a06a32"/>
+    <rect x="${x0+7}" y="587" width="5" height="27" fill="#4a2f16"/>
+    <rect x="${x0+W-12}" y="587" width="5" height="27" fill="#4a2f16"/>
+    <g>
+      <rect x="${tx}" y="551" width="13" height="27" rx="2.5" fill="#171c30" stroke="#46539c" stroke-width="1.6"/>
+      <circle cx="${tx+6.5}" cy="561" r="4.8" fill="#0d1226" stroke="#3a4a7a" stroke-width="1.2"/>
+      <g transform="translate(${tx+6.5},561)"><g id="ctfan-${k.worker}" class="kipas">${bilahKipas(4.4, '#9fd8ff')}</g></g>
+      <circle id="ctled-${k.worker}" class="ledkedip" cx="${tx+6.5}" cy="573.5" r="1.8" fill="#51e884"/>
+    </g>
+    <rect x="${cx-18}" y="539" width="36" height="28" rx="4" fill="#0a0e20" stroke="#8f97a8" stroke-width="2"/>
+    <rect class="layarKaca" x="${cx-15}" y="542" width="30" height="22" rx="2" fill="#0e2f22"/>
+    <g class="layarGrafik">
+      <path d="M${cx-15} 552 h30 M${cx-15} 558 h30" stroke="#51e884" stroke-width=".7" opacity=".25"/>
+      <polyline points="${cx-13},560 ${cx-8},550 ${cx-3},555 ${cx+2},547 ${cx+7},552 ${cx+12},549" fill="none" stroke="#51e884" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+    </g>
+    <path d="M${cx-3} 567 h6 l2.5 11 h-11z" fill="#232838"/>
+    <rect x="${cx-9}" y="576" width="18" height="3.5" rx="1.7" fill="#232838"/>
+    <rect x="${cx-13}" y="574.5" width="26" height="5.5" rx="2" fill="#131828" stroke="#46539c" stroke-width="1.2"/>
+    <circle cx="${cx-6}" cy="577.2" r=".9" fill="#aeb9e8" opacity=".6"/><circle cx="${cx}" cy="577.2" r=".9" fill="#aeb9e8" opacity=".6"/><circle cx="${cx+6}" cy="577.2" r=".9" fill="#aeb9e8" opacity=".6"/>
+    <circle cx="${cx-10}" cy="575.5" r="3.4" fill="${shade(b, 1.12)}"/>
+    <circle cx="${cx+10}" cy="575.5" r="3.4" fill="${shade(b, 1.12)}"/>
+    <g>
+      <rect x="${cupX}" y="567" width="9" height="11" rx="2" fill="#f5f2e8" stroke="#060927" stroke-width="1.4"/>
+      <ellipse cx="${cupX+4.5}" cy="568" rx="3.4" ry="1.3" fill="#6e4520"/>
+      <path d="M${cupX+9} 570 q4.5 1.5 0 5.5" fill="none" stroke="#060927" stroke-width="1.4"/>
+    </g>
+    <g>
+      <rect x="${cx-33}" y="468" width="66" height="30" rx="9" fill="rgba(9,13,38,.88)" stroke="#ffd23c" stroke-width="2"/>
+      <text x="${cx}" y="482" text-anchor="middle" font-size="11" font-weight="900" fill="#ffffff" font-family="Arial, sans-serif">${k.nama}</text>
+      <text id="chs-${k.worker}" x="${cx}" y="494" text-anchor="middle" font-size="9.5" font-weight="900" fill="#ffd23c" font-family="Arial, sans-serif">… H/s</text>
+    </g>
+    <text id="czzz-${k.worker}" class="zzzT" x="${cx+24}" y="516" font-size="14" font-weight="900" fill="#bcd2ff" font-family="Arial, sans-serif" style="display:none">Z z z</text>
+  </g>`;
+}
+
 /* ---------- Rak besi bertingkat 4 ---------- */
 function rakSVG(idx, anggota){
   let isi = `<defs><linearGradient id="gradRGB" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#ff5d73"/><stop offset=".35" stop-color="#ffc93c"/>
       <stop offset=".65" stop-color="#4be07a"/><stop offset="1" stop-color="#35c4ff"/>
     </linearGradient>
-    <linearGradient id="gradKabelRGB" x1="-1" y1="-1" x2="0" y2="0" spreadMethod="repeat">
+    <linearGradient id="gradKabelRGB" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0" stop-color="#ff004c"/><stop offset=".18" stop-color="#ff8a00"/>
       <stop offset=".36" stop-color="#ffee00"/><stop offset=".54" stop-color="#00e676"/>
       <stop offset=".72" stop-color="#00b0ff"/><stop offset=".9" stop-color="#7c4dff"/>
       <stop offset="1" stop-color="#ff004c"/>
-      <animate attributeName="x1" values="-1;0" dur="2.6s" repeatCount="indefinite"/>
-      <animate attributeName="x2" values="0;1" dur="2.6s" repeatCount="indefinite"/>
-      <animate attributeName="y1" values="-1;0" dur="2.6s" repeatCount="indefinite"/>
-      <animate attributeName="y2" values="0;1" dur="2.6s" repeatCount="indefinite"/>
     </linearGradient>
-    <filter id="glowKabel" x="-30%" y="-30%" width="160%" height="160%">
-      <feGaussianBlur stdDeviation="2.4" result="b"/>
-      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
     <linearGradient id="gradPerakB" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#f5f7fa"/><stop offset=".45" stop-color="#c7ccd4"/>
       <stop offset=".55" stop-color="#9aa1ad"/><stop offset="1" stop-color="#dde1e7"/>
@@ -700,7 +778,8 @@ function rakSVG(idx, anggota){
     isi += `<rect x="11" y="${shelfY}" width="278" height="9" rx="3" fill="url(#gradPerakB)" stroke="#060927" stroke-width="2"/>`;
   }
   isi += `<rect x="16" y="460" width="26" height="7" rx="2" fill="#060927"/><rect x="258" y="460" width="26" height="7" rx="2" fill="#060927"/>`;
-  return `<svg viewBox="0 24 300 444" xmlns="http://www.w3.org/2000/svg">${isi}</svg>`;
+  anggota.forEach((k, i) => { if(k) isi += karakterSVG(k, i, anggota.length); });
+  return `<svg viewBox="0 24 300 616" xmlns="http://www.w3.org/2000/svg">${isi}</svg>`;
 }
 function bangunRak(){
   document.getElementById('gridRak').innerHTML = SUSUNAN_RAK.map((grup, i) => {
@@ -768,10 +847,21 @@ function bukaRincian(worker){
       <div class="rBaris"><span>Detak terakhir</span><b>${w ? relatif(w.lastHeartBeat) : 'tidak ada di pool'}</b></div>
       ${d.tsShare ? `<div class="rBaris"><span>Share terakhir</span><b>${relatif(d.tsShare)}</b></div>` : ''}`;
   }
+  sorotMiner(worker);
   document.getElementById('rincianLatar').classList.add('tampil');
+}
+function sorotMiner(worker){
+  KELUARGA.forEach(k => {
+    const nyala = k.worker === worker;
+    const ug = document.getElementById('ug-' + k.worker);
+    if(ug) ug.classList.toggle('disorot', nyala);
+    const cg = document.getElementById('cg-' + k.worker);
+    if(cg) cg.classList.toggle('disorot', nyala);
+  });
 }
 function tutupRincian(){
   document.getElementById('rincianLatar').classList.remove('tampil');
+  sorotMiner(null);
 }
 
 /* ---------- Data riwayat ---------- */
@@ -928,6 +1018,20 @@ async function muatSemua(){
         const uz = document.getElementById('uzzz-' + k.worker);
         if(uz) uz.style.display = hidup ? 'none' : 'block';
       }
+      /* perbarui karakter duduk di meja depan rak */
+      const cg = document.getElementById('cg-' + k.worker);
+      if(cg){
+        cg.style.opacity = hidup ? '1' : '.55';
+        cg.style.filter = hidup ? '' : 'grayscale(.7) brightness(.6)';
+        cg.classList.toggle('unitMati', !hidup);
+        animasiAngka(document.getElementById('chs-' + k.worker), 'chs-' + k.worker, hash, v => angka(v) + ' H/s');
+        const ctf = document.getElementById('ctfan-' + k.worker);
+        if(ctf) ctf.setAttribute('class', hidup ? 'kipas' : '');
+        const ctl = document.getElementById('ctled-' + k.worker);
+        if(ctl){ ctl.setAttribute('fill', hidup ? '#51e884' : '#ff5d73'); ctl.setAttribute('class', hidup ? 'ledkedip' : ''); }
+        const cz = document.getElementById('czzz-' + k.worker);
+        if(cz) cz.style.display = hidup ? 'none' : 'block';
+      }
     });
     /* mahkota miner tercepat (berpindah mengikuti data) */
     if(tercepatWorker && DATA_MINER[tercepatWorker]) DATA_MINER[tercepatWorker].tercepat = true;
@@ -1077,6 +1181,16 @@ function jam(){
   putarJarum('jarumJam', jm * 30);
 }
 jam(); setInterval(jam, 1000);
+/* jeda animasi adegan rak saat tidak terlihat / tab disembunyikan (hemat CPU & baterai) */
+const elRuangRak = document.getElementById('ruangRak');
+if('IntersectionObserver' in window && elRuangRak){
+  new IntersectionObserver(es => {
+    es.forEach(e => elRuangRak.classList.toggle('jedaAnim', !e.isIntersecting));
+  }, {threshold: 0.02}).observe(elRuangRak);
+}
+document.addEventListener('visibilitychange', () => {
+  if(elRuangRak) elRuangRak.classList.toggle('jedaAnim', document.hidden);
+});
 bangunRak();
 muatSemua();
 setInterval(muatSemua, 60000);
