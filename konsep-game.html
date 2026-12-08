@@ -6,7 +6,7 @@
 <title>RZX Mining — Game Simulator</title>
 <style>
   :root{
-    --langit:#0b0f2a; --panel:#232b5e; --panel2:#2d3780; --garis:#060927;
+    --langit:#0b0f2a; --panel:#1a2049; --panel2:#252d5f; --garis:#060927;
     --teks:#ffffff; --redup:#aeb9e8; --cyan:#3fd2ff; --kuning:#ffd23c; --hijau:#51e884;
     --oranye:#ff9a3c; --pink:#ff7eb0; --merah:#ff5d73; --krim:#fff3d6; --ungu:#b388ff;
   }
@@ -17,7 +17,7 @@
       radial-gradient(rgba(255,255,255,.05) 1.5px, transparent 1.6px) 0 0/22px 22px,
       var(--langit);
     color:var(--teks);
-    font-family:'Arial Rounded MT Bold','Segoe UI Rounded','Segoe UI',system-ui,-apple-system,sans-serif;
+    font-family:'Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;
     font-variant-numeric:tabular-nums; line-height:1.45;
     padding:14px 12px 30px; max-width:1360px; margin:0 auto;
   }
@@ -302,6 +302,23 @@
   .barmisi{border:1px solid rgba(120,85,0,.30)}
   .rakKartu{border:1px solid rgba(174,185,232,.20);box-shadow:0 12px 24px rgba(2,4,18,.40),inset 0 1px 0 rgba(255,255,255,.10)}
   .lencana{border:1px solid rgba(255,255,255,.22)}
+
+  /* ===== MODERN 2: misi gelap + baterai ramping ===== */
+  .misi{background:linear-gradient(180deg,#2c3674,#1f2757);color:#eef1ff}
+  .misi h2{color:#ffd23c;border-bottom:2px solid rgba(174,185,232,.18);padding-bottom:8px}
+  .submisi{background:rgba(13,18,46,.55);border:1px solid rgba(174,185,232,.18);box-shadow:none;color:#eef1ff}
+  .submisi .label{color:#aeb9e8}
+  .misi .kecil{color:#aeb9e8}
+  .misi .baris{border-bottom:1px solid rgba(174,185,232,.16);color:#eef1ff}
+  .misi .baris b{color:#ffffff}
+  .misi .persen{color:#51e884}
+  .misi .hitung{color:#3fd2ff}
+  .barmisi{background:#101736;border:1px solid rgba(174,185,232,.30)}
+  .baterai{height:30px;border-radius:999px;background:#121a3d}
+  .baterai::after{opacity:.14}
+  .bateraiIsi{background:linear-gradient(90deg,#2fbf5f,#51e884 60%,#3fd2ff)}
+  .bateraiTeks{font-size:14px;text-shadow:none;letter-spacing:.4px}
+  .bateraiKepala{display:none}
 </style>
 </head>
 <body class="memuatAwal">
@@ -665,24 +682,25 @@ function unitSVG(k){
       <circle class="ledMini" cx="211" cy="23.5" r="2.4" fill="#ffd23c" style="animation-delay:.45s"/>
       <circle class="ledMini" cx="222" cy="23.5" r="2.4" fill="#ff7eb0" style="animation-delay:.9s"/>
     </g>
-    <text x="97" y="26" font-size="13" font-weight="900" fill="#ffffff" font-family="Arial, sans-serif">${k.nama}</text>
+    <rect x="93" y="31" width="166" height="46" rx="9" fill="#0d1330" opacity=".55"/>
+    <text x="97" y="26" font-size="13" font-weight="900" fill="#ffffff" stroke="#060927" stroke-width="3" paint-order="stroke" font-family="'Segoe UI', Arial, sans-serif">${k.nama}</text>
     ${tengah}
-    <text id="uhs-${k.worker}" x="163" y="42" font-size="15" font-weight="900" fill="#ffd23c" font-family="Arial, sans-serif">… H/s</text>
-    <text id="uavg-${k.worker}" x="224" y="58" text-anchor="end" font-size="10.5" font-weight="700" fill="#c9efff" font-family="Arial, sans-serif">24j …</text>
-    <text id="ush-${k.worker}" x="224" y="72" text-anchor="end" font-size="10.5" font-weight="700" fill="#aeb9e8" font-family="Arial, sans-serif">⛏ …</text>
+    <text id="uhs-${k.worker}" x="163" y="43" font-size="17" font-weight="900" fill="#ffd23c" stroke="#060927" stroke-width="3.5" paint-order="stroke" font-family="'Segoe UI', Arial, sans-serif">… H/s</text>
+    <text id="uavg-${k.worker}" x="224" y="58" text-anchor="end" font-size="11.5" font-weight="700" fill="#c9efff" stroke="#060927" stroke-width="2.5" paint-order="stroke" font-family="'Segoe UI', Arial, sans-serif">24j …</text>
+    <text id="ush-${k.worker}" x="224" y="72" text-anchor="end" font-size="11.5" font-weight="700" fill="#aeb9e8" stroke="#060927" stroke-width="2.5" paint-order="stroke" font-family="'Segoe UI', Arial, sans-serif">⛏ …</text>
     <rect x="12.5" y="74" width="211" height="8" rx="4" fill="url(#gradKabelRGB)" opacity=".22"/>
     <rect class="stripRGB" x="14" y="75.5" width="208" height="5" rx="2.5" fill="url(#gradKabelRGB)"/>
-    <text id="uzzz-${k.worker}" class="zzzT" x="240" y="22" font-size="15" font-weight="900" fill="#bcd2ff" font-family="Arial, sans-serif" style="display:none">Z z z</text>
+    <text id="uzzz-${k.worker}" class="zzzT" x="240" y="22" font-size="15" font-weight="900" fill="#bcd2ff" font-family="'Segoe UI', Arial, sans-serif" style="display:none">Z z z</text>
     <g id="umahkota-${k.worker}" style="display:none">
       <g transform="translate(230,20)"><g class="mahkotaGerak">
         <path d="M1 13 L4 3 L10 9 L14 1 L18 9 L24 3 L27 13 L26 17.5 L2 17.5 Z" fill="#ffd23c" stroke="#060927" stroke-width="1.8"/>
         <circle cx="14" cy="12.5" r="1.9" fill="#ff5d73"/><circle cx="5" cy="14.5" r="1.3" fill="#3fd2ff"/><circle cx="23" cy="14.5" r="1.3" fill="#3fd2ff"/>
       </g></g>
-      <text x="244" y="88" text-anchor="middle" font-size="9" font-weight="900" fill="#ffd23c" font-family="Arial, sans-serif">TERCEPAT</text>
+      <text x="244" y="88" text-anchor="middle" font-size="9" font-weight="900" fill="#ffd23c" font-family="'Segoe UI', Arial, sans-serif">TERCEPAT</text>
     </g>
     <g>
       <rect x="2" y="2" width="37" height="21" rx="5" fill="#ffd23c" stroke="#060927" stroke-width="2.5"/>
-      <text id="ulvl-${k.worker}" x="20.5" y="16.5" text-anchor="middle" font-size="12.5" font-weight="900" fill="#5b3a00" font-family="Arial, sans-serif">I</text>
+      <text id="ulvl-${k.worker}" x="20.5" y="16.5" text-anchor="middle" font-size="12.5" font-weight="900" fill="#5b3a00" font-family="'Segoe UI', Arial, sans-serif">I</text>
     </g>
   </g>`;
 }
