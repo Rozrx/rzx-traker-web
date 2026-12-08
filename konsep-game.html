@@ -82,10 +82,16 @@
     position:relative;border:3px solid var(--garis);border-radius:20px;overflow:hidden;box-shadow:0 5px 0 var(--garis);
     padding:16px 12px 20px;margin-bottom:14px;
     background:
-      linear-gradient(180deg,#232c52 0%,#1b2244 84%,#3d3230 84.2%,#2b2320 100%);
+      repeating-linear-gradient(45deg,rgba(255,216,150,.07) 0 2px,transparent 2px 52px) 0 100%/100% 15.8% no-repeat,
+      repeating-linear-gradient(-45deg,rgba(255,216,150,.07) 0 2px,transparent 2px 52px) 0 100%/100% 15.8% no-repeat,
+      linear-gradient(180deg,rgba(255,246,220,.16),rgba(255,246,220,0) 45%) 0 100%/100% 15.8% no-repeat,
+      linear-gradient(180deg,#2d376c 0%,#232c58 55%,#1c2347 82.8%,#e9cb7d 82.8%,#a87f2c 84%,#5d4830 84.2%,#46351f 92%,#33261a 100%);
   }
   .ruangRak::before{content:'';position:absolute;left:0;right:0;top:0;height:84%;
-    background:radial-gradient(rgba(255,255,255,.09) 1.5px, transparent 1.6px) 0 0/26px 26px;pointer-events:none}
+    background:
+      radial-gradient(rgba(255,240,200,.06) 1.5px, transparent 1.6px) 0 0/22px 22px,
+      repeating-linear-gradient(90deg, rgba(233,203,125,.13) 0 2px, transparent 2px 190px),
+      linear-gradient(180deg, rgba(255,226,160,.12), transparent 55%);pointer-events:none}
   .ruangRak h2{position:relative;font-size:17px;font-weight:900;letter-spacing:.8px;margin:0 2px 12px;color:#fff;text-shadow:0 2px 0 rgba(11,16,48,.8);text-align:center}
   .ruangRak h2 .kuning{color:var(--kuning)}
   .gridRak{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;align-items:stretch}
@@ -274,6 +280,27 @@
     .stat{padding:10px 12px}
     .stat .nilai{font-size:18px}
   }
+
+  /* ===== TEMA MODERN (menimpa gaya game jadul) ===== */
+  body{background:radial-gradient(1100px 520px at 50% -180px,#31449f 0%,transparent 60%),radial-gradient(rgba(255,255,255,.035) 1px,transparent 1.4px) 0 0/26px 26px,linear-gradient(180deg,#0d1233,#090d24)}
+  .logo,.pil,.powerPanel,.ruangRak,.kotak,.misi,.stat,.modalKartu{
+    border:1px solid rgba(174,185,232,.20);
+    box-shadow:0 14px 30px rgba(2,4,18,.45),inset 0 1px 0 rgba(255,255,255,.10);
+    border-radius:20px;
+  }
+  .pil,.stat{border-radius:16px}
+  .logo{background:linear-gradient(180deg,#35458f,#1d2653)}
+  .pil,.stat{background:linear-gradient(180deg,#2c3674,#222b5c)}
+  .kotak{background:linear-gradient(180deg,#2c3674,#1f2757)}
+  .powerPanel{background:linear-gradient(135deg,#2e3a7d,#1d2450)}
+  .logo .rzx,.kotak h2,.ruangRak h2,.misi h2,.ppTotal,.hitung,.misi .persen{text-shadow:none}
+  .baterai{border:1px solid rgba(174,185,232,.28);box-shadow:0 10px 22px rgba(2,4,18,.40),inset 0 2px 6px rgba(0,0,0,.45)}
+  .bateraiKepala{border:1px solid rgba(174,185,232,.28)}
+  button.tombol{border:1px solid rgba(120,85,0,.35);box-shadow:0 8px 18px rgba(2,4,18,.40)}
+  button.tombol:active{transform:translateY(1px);box-shadow:0 3px 8px rgba(2,4,18,.40)}
+  .submisi{border:1px solid rgba(174,185,232,.15);background:rgba(10,14,40,.35);box-shadow:none}
+  .rakKartu{border:1px solid rgba(174,185,232,.20);box-shadow:0 12px 24px rgba(2,4,18,.40),inset 0 1px 0 rgba(255,255,255,.10)}
+  .lencana{border:1px solid rgba(255,255,255,.22)}
 </style>
 </head>
 <body class="memuatAwal">
