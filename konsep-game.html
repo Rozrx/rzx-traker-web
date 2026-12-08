@@ -82,15 +82,15 @@
     position:relative;border:3px solid var(--garis);border-radius:20px;overflow:hidden;box-shadow:0 5px 0 var(--garis);
     padding:16px 12px 20px;margin-bottom:14px;
     background:
-      linear-gradient(180deg,#232c52 0%,#1b2244 76%,#3d3230 76.2%,#2b2320 100%);
+      linear-gradient(180deg,#232c52 0%,#1b2244 84%,#3d3230 84.2%,#2b2320 100%);
   }
-  .ruangRak::before{content:'';position:absolute;left:0;right:0;top:0;height:76%;
+  .ruangRak::before{content:'';position:absolute;left:0;right:0;top:0;height:84%;
     background:radial-gradient(rgba(255,255,255,.09) 1.5px, transparent 1.6px) 0 0/26px 26px;pointer-events:none}
-  .ruangRak h2{position:relative;font-size:17px;font-weight:900;letter-spacing:.8px;margin:0 2px 12px;color:#fff;text-shadow:0 2px 0 rgba(11,16,48,.8)}
+  .ruangRak h2{position:relative;font-size:17px;font-weight:900;letter-spacing:.8px;margin:0 2px 12px;color:#fff;text-shadow:0 2px 0 rgba(11,16,48,.8);text-align:center}
   .ruangRak h2 .kuning{color:var(--kuning)}
-  .gridRak{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .gridRak{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;align-items:stretch}
   @media (max-width:900px){ .gridRak{grid-template-columns:repeat(2,1fr)} }
-  .rakKartu{padding:0 2px}
+  .rakKartu{padding:12px 10px 10px;border:2px solid rgba(174,185,232,.22);border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.015) 55%,rgba(0,0,0,.25));box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 6px 14px rgba(0,0,0,.28)}
   .rakKartu svg{width:100%;height:auto;display:block}
   .koinTerbang{position:absolute;top:-34px;width:26px;height:26px;border-radius:50%;pointer-events:none;z-index:5;
     background:radial-gradient(circle at 35% 30%,#fff3a0,var(--kuning) 62%,#d9930d);border:2px solid #a86e00;
@@ -120,7 +120,7 @@
   .utama2{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
   @media (max-width:900px){ .utama2{grid-template-columns:1fr} }
   .kotak{background:linear-gradient(180deg,var(--panel2),var(--panel));border:3px solid var(--garis);border-radius:20px;box-shadow:0 5px 0 var(--garis),inset 0 1px 0 rgba(255,255,255,.14);padding:14px}
-  .kotak h2{font-size:17px;font-weight:900;letter-spacing:.8px;margin-bottom:11px;color:#fff;text-shadow:0 2px 0 rgba(11,16,48,.7)}
+  .kotak h2{font-size:17px;font-weight:900;letter-spacing:.8px;margin-bottom:11px;color:#fff;text-shadow:0 2px 0 rgba(11,16,48,.7);border-bottom:2px solid rgba(174,185,232,.18);padding-bottom:8px}
   .kotak h2 .kuning{color:var(--kuning)}
   /* ---------- Daftar miner ala kartu karakter ---------- */
   .daftar{display:flex;flex-direction:column;gap:9px;max-height:760px;overflow-y:auto;padding-right:2px}
@@ -181,6 +181,7 @@
   .unitMati .bob,.unitMati .ekor,.unitMati .telinga{animation:none}
   .unitKlik{cursor:pointer}
   .kartuKlik{cursor:pointer;transition:transform .15s ease}
+  @media (hover:hover){ .kartuKlik:hover{transform:translateY(-1px)} }
   .kartuKlik:active{transform:scale(.98)}
   /* ---------- Mahkota tercepat ---------- */
   .mahkotaGerak{animation:mahkotaNaik 1.8s ease-in-out infinite}
@@ -262,7 +263,7 @@
     .bateraiTeks{font-size:13.5px}
     .ruangRak{padding:12px 8px 16px}
     .gridRak{gap:8px}
-    .rakKartu{padding:0}
+    .rakKartu{padding:8px 6px 6px}
     .kotak,.misi{padding:11px}
     .daftar{max-height:560px}
     .kartu{padding:7px 8px;gap:8px}
