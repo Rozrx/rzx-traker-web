@@ -86,18 +86,13 @@
       radial-gradient(260px 64px at 38% 93%,rgba(255,196,90,.13),transparent 70%),
       radial-gradient(260px 64px at 62% 93%,rgba(255,196,90,.13),transparent 70%),
       radial-gradient(260px 64px at 86% 93%,rgba(255,196,90,.16),transparent 70%),
-      repeating-linear-gradient(45deg,rgba(255,216,150,.10) 0 2px,transparent 2px 64px) 0 100%/100% 15.8% no-repeat,
-      repeating-linear-gradient(-45deg,rgba(255,216,150,.10) 0 2px,transparent 2px 64px) 0 100%/100% 15.8% no-repeat,
-      linear-gradient(180deg,rgba(255,246,220,.22),rgba(255,246,220,0) 45%) 0 100%/100% 15.8% no-repeat,
-      linear-gradient(180deg,#2d376c 0%,#232c58 55%,#1c2347 82.8%,#e9cb7d 82.8%,#a87f2c 84%,#5d4830 84.2%,#46351f 92%,#33261a 100%);
+      linear-gradient(180deg,rgba(255,246,220,.20),rgba(255,246,220,0) 45%) 0 100%/100% 15.8% no-repeat,
+      url('lantai.webp') 0 100%/100% 15.8% no-repeat,
+      url('tembok.webp') 0 0/100% 82.8% no-repeat,
+      linear-gradient(180deg,#2d376c 0%,#232c58 55%,#1c2347 82.8%,#e9cb7d 82.8%,#a87f2c 84%,#5d4830 84.2%,#46351f 92%,#33261a 100%)
   }
   .ruangRak::before{content:'';position:absolute;left:0;right:0;top:0;height:84%;
-    background:
-      radial-gradient(rgba(255,240,200,.06) 1.5px, transparent 1.6px) 0 0/22px 22px,
-      repeating-linear-gradient(115deg, rgba(255,255,255,.05) 0 2px, transparent 2px 90px),
-      repeating-linear-gradient(90deg, rgba(233,203,125,.13) 0 2px, transparent 2px 190px),
-      linear-gradient(180deg, transparent 61.5%, rgba(233,203,125,.22) 61.5%, rgba(233,203,125,.22) 63%, transparent 63%),
-      linear-gradient(180deg, rgba(255,226,160,.12), transparent 55%);pointer-events:none}
+    background:linear-gradient(180deg, rgba(255,226,160,.10), transparent 55%);pointer-events:none}
   .ruangRak h2{position:relative;font-size:17px;font-weight:900;letter-spacing:.8px;margin:0 2px 12px;color:#fff;text-shadow:0 2px 0 rgba(11,16,48,.8);text-align:center}
   .ruangRak h2 .kuning{color:var(--kuning)}
   .gridRak{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;align-items:stretch}
