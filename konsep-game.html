@@ -1190,6 +1190,7 @@ if('IntersectionObserver' in window && elRuangRak){
 }
 document.addEventListener('visibilitychange', () => {
   if(elRuangRak) elRuangRak.classList.toggle('jedaAnim', document.hidden);
+  if(!document.hidden) muatSemua();
 });
 bangunRak();
 muatSemua();
