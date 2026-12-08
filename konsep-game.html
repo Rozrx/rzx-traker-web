@@ -186,20 +186,9 @@
   .mahkotaGerak{animation:mahkotaNaik 1.8s ease-in-out infinite}
   @keyframes mahkotaNaik{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.2px)}}
   .lencana.tercepat{background:var(--kuning);color:#5b3a00}
-  /* ---------- Karakter duduk di meja (Ruang Rak) ---------- */
-  .tangan{transform-box:fill-box;transform-origin:50% 0%}
-  .tanganKiri{animation:ketik .3s ease-in-out infinite alternate}
-  .tanganKanan{animation:ketik .3s ease-in-out -.15s infinite alternate}
-  @keyframes ketik{from{transform:translateY(0)}to{transform:translateY(-2.6px)}}
-  .kepalaGrup{transform-box:fill-box;transform-origin:50% 90%;transition:transform .4s ease}
-  .unitMati .tangan{animation:none}
-  .unitMati .kepalaGrup{transform:translateY(5px) rotate(6deg)}
-  .unitMati .layarKaca{fill:#10131f}
-  .unitMati .layarGrafik{opacity:0}
-  .layarGrafik{transition:opacity .3s ease}
-  .sorotEl,.sorotElL{transition:opacity .3s ease}
+  /* ---------- Sorot unit terpilih ---------- */
+  .sorotEl{transition:opacity .3s ease}
   .disorot .sorotEl{opacity:1}
-  .disorot .sorotElL{opacity:.45}
   /* ---------- Jeda animasi di luar layar / hemat gerak ---------- */
   .ruangRak.jedaAnim svg *,.ruangRak.jedaAnim .koinTerbang,.ruangRak.jedaAnim .neonSign{animation-play-state:paused !important}
   @media (prefers-reduced-motion: reduce){
@@ -681,66 +670,6 @@ function unitSVG(k){
 }
 
 
-/* ---------- Karakter duduk di meja di depan rak (PC lengkap: monitor + keyboard + tower) ---------- */
-function karakterSVG(k, i, n){
-  const b = k.bulu;
-  const W = 300 / n, x0 = W * i, cx = x0 + W / 2;
-  const lebarBadan = k.gemuk ? 47 : 39;
-  const isiTorso = k.jenis === 'naga' ? '#33333d' : (k.aksesoris === 'kerudung' ? '#f78fb8' : shade(b, .88));
-  let sayap = '', perut = '';
-  if(k.jenis === 'naga'){
-    sayap = `<path d="M${cx-16} 550 q-17 -3 -19 -19 q10 2 13 -2 q-1 -8 3 -13 q6 8 5 17z M${cx+16} 550 q17 -3 19 -19 q-10 2 -13 -2 q1 -8 -3 -13 q-6 8 -5 17z" fill="#a01e27"/>`;
-    perut = `<ellipse cx="${cx}" cy="566" rx="9.5" ry="10.5" fill="#d9d0bd"/>`;
-  } else if(k.aksesoris !== 'kerudung'){
-    perut = `<ellipse cx="${cx}" cy="568" rx="10" ry="9" fill="${shade(b, 1.16)}" opacity=".75"/>`;
-  }
-  const tx = x0 + 4, cupX = x0 + W - 16;
-  return `<g id="cg-${k.worker}" class="unitKlik" onclick="bukaRincian('${k.worker}')">
-    <ellipse cx="${cx}" cy="620" rx="${W/2 - 5}" ry="5.5" fill="#000000" opacity=".28"/>
-    <ellipse class="sorotElL" cx="${cx}" cy="620" rx="${W/2 - 3}" ry="7" fill="#ffd23c" opacity="0"/>
-    <rect x="${cx-23}" y="522" width="46" height="64" rx="11" fill="#1c2340" stroke="#8f97a8" stroke-width="2"/>
-    ${sayap}
-    <rect x="${cx - lebarBadan/2}" y="546" width="${lebarBadan}" height="35" rx="13" fill="${isiTorso}"/>
-    ${perut}
-    <g class="tangan tanganKiri"><path d="M${cx-14} 555 Q${cx-19} 567 ${cx-11} 573" stroke="${b}" stroke-width="6.5" fill="none" stroke-linecap="round"/></g>
-    <g class="tangan tanganKanan"><path d="M${cx+14} 555 Q${cx+19} 567 ${cx+11} 573" stroke="${b}" stroke-width="6.5" fill="none" stroke-linecap="round"/></g>
-    <g class="kepalaGrup"><g transform="translate(${cx-26},500) scale(0.8125)">${wajahIsi(k, true)}</g></g>
-    <rect x="${x0+2}" y="578" width="${W-4}" height="9" rx="3" fill="#7a4e24" stroke="#060927" stroke-width="2"/>
-    <rect x="${x0+2}" y="578" width="${W-4}" height="3.4" rx="1.7" fill="#a06a32"/>
-    <rect x="${x0+7}" y="587" width="5" height="27" fill="#4a2f16"/>
-    <rect x="${x0+W-12}" y="587" width="5" height="27" fill="#4a2f16"/>
-    <g>
-      <rect x="${tx}" y="551" width="13" height="27" rx="2.5" fill="#171c30" stroke="#46539c" stroke-width="1.6"/>
-      <circle cx="${tx+6.5}" cy="561" r="4.8" fill="#0d1226" stroke="#3a4a7a" stroke-width="1.2"/>
-      <g transform="translate(${tx+6.5},561)"><g id="ctfan-${k.worker}" class="kipas">${bilahKipas(4.4, '#9fd8ff')}</g></g>
-      <circle id="ctled-${k.worker}" class="ledkedip" cx="${tx+6.5}" cy="573.5" r="1.8" fill="#51e884"/>
-    </g>
-    <rect x="${cx-18}" y="539" width="36" height="28" rx="4" fill="#0a0e20" stroke="#8f97a8" stroke-width="2"/>
-    <rect class="layarKaca" x="${cx-15}" y="542" width="30" height="22" rx="2" fill="#0e2f22"/>
-    <g class="layarGrafik">
-      <path d="M${cx-15} 552 h30 M${cx-15} 558 h30" stroke="#51e884" stroke-width=".7" opacity=".25"/>
-      <polyline points="${cx-13},560 ${cx-8},550 ${cx-3},555 ${cx+2},547 ${cx+7},552 ${cx+12},549" fill="none" stroke="#51e884" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
-    </g>
-    <path d="M${cx-3} 567 h6 l2.5 11 h-11z" fill="#232838"/>
-    <rect x="${cx-9}" y="576" width="18" height="3.5" rx="1.7" fill="#232838"/>
-    <rect x="${cx-13}" y="574.5" width="26" height="5.5" rx="2" fill="#131828" stroke="#46539c" stroke-width="1.2"/>
-    <circle cx="${cx-6}" cy="577.2" r=".9" fill="#aeb9e8" opacity=".6"/><circle cx="${cx}" cy="577.2" r=".9" fill="#aeb9e8" opacity=".6"/><circle cx="${cx+6}" cy="577.2" r=".9" fill="#aeb9e8" opacity=".6"/>
-    <circle cx="${cx-10}" cy="575.5" r="3.4" fill="${shade(b, 1.12)}"/>
-    <circle cx="${cx+10}" cy="575.5" r="3.4" fill="${shade(b, 1.12)}"/>
-    <g>
-      <rect x="${cupX}" y="567" width="9" height="11" rx="2" fill="#f5f2e8" stroke="#060927" stroke-width="1.4"/>
-      <ellipse cx="${cupX+4.5}" cy="568" rx="3.4" ry="1.3" fill="#6e4520"/>
-      <path d="M${cupX+9} 570 q4.5 1.5 0 5.5" fill="none" stroke="#060927" stroke-width="1.4"/>
-    </g>
-    <g>
-      <rect x="${cx-33}" y="468" width="66" height="30" rx="9" fill="rgba(9,13,38,.88)" stroke="#ffd23c" stroke-width="2"/>
-      <text x="${cx}" y="482" text-anchor="middle" font-size="11" font-weight="900" fill="#ffffff" font-family="Arial, sans-serif">${k.nama}</text>
-      <text id="chs-${k.worker}" x="${cx}" y="494" text-anchor="middle" font-size="9.5" font-weight="900" fill="#ffd23c" font-family="Arial, sans-serif">… H/s</text>
-    </g>
-    <text id="czzz-${k.worker}" class="zzzT" x="${cx+24}" y="516" font-size="14" font-weight="900" fill="#bcd2ff" font-family="Arial, sans-serif" style="display:none">Z z z</text>
-  </g>`;
-}
-
 /* ---------- Rak besi bertingkat 4 ---------- */
 function rakSVG(idx, anggota){
   let isi = `<defs><linearGradient id="gradRGB" x1="0" y1="0" x2="1" y2="1">
@@ -778,8 +707,7 @@ function rakSVG(idx, anggota){
     isi += `<rect x="11" y="${shelfY}" width="278" height="9" rx="3" fill="url(#gradPerakB)" stroke="#060927" stroke-width="2"/>`;
   }
   isi += `<rect x="16" y="460" width="26" height="7" rx="2" fill="#060927"/><rect x="258" y="460" width="26" height="7" rx="2" fill="#060927"/>`;
-  anggota.forEach((k, i) => { if(k) isi += karakterSVG(k, i, anggota.length); });
-  return `<svg viewBox="0 24 300 616" xmlns="http://www.w3.org/2000/svg">${isi}</svg>`;
+  return `<svg viewBox="0 24 300 452" xmlns="http://www.w3.org/2000/svg">${isi}</svg>`;
 }
 function bangunRak(){
   document.getElementById('gridRak').innerHTML = SUSUNAN_RAK.map((grup, i) => {
@@ -855,8 +783,6 @@ function sorotMiner(worker){
     const nyala = k.worker === worker;
     const ug = document.getElementById('ug-' + k.worker);
     if(ug) ug.classList.toggle('disorot', nyala);
-    const cg = document.getElementById('cg-' + k.worker);
-    if(cg) cg.classList.toggle('disorot', nyala);
   });
 }
 function tutupRincian(){
@@ -1017,20 +943,6 @@ async function muatSemua(){
         if(umn) umn.style.display = hidup ? '' : 'none';
         const uz = document.getElementById('uzzz-' + k.worker);
         if(uz) uz.style.display = hidup ? 'none' : 'block';
-      }
-      /* perbarui karakter duduk di meja depan rak */
-      const cg = document.getElementById('cg-' + k.worker);
-      if(cg){
-        cg.style.opacity = hidup ? '1' : '.55';
-        cg.style.filter = hidup ? '' : 'grayscale(.7) brightness(.6)';
-        cg.classList.toggle('unitMati', !hidup);
-        animasiAngka(document.getElementById('chs-' + k.worker), 'chs-' + k.worker, hash, v => angka(v) + ' H/s');
-        const ctf = document.getElementById('ctfan-' + k.worker);
-        if(ctf) ctf.setAttribute('class', hidup ? 'kipas' : '');
-        const ctl = document.getElementById('ctled-' + k.worker);
-        if(ctl){ ctl.setAttribute('fill', hidup ? '#51e884' : '#ff5d73'); ctl.setAttribute('class', hidup ? 'ledkedip' : ''); }
-        const cz = document.getElementById('czzz-' + k.worker);
-        if(cz) cz.style.display = hidup ? 'none' : 'block';
       }
     });
     /* mahkota miner tercepat (berpindah mengikuti data) */
