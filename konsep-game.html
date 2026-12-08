@@ -82,15 +82,21 @@
     position:relative;border:3px solid var(--garis);border-radius:20px;overflow:hidden;box-shadow:0 5px 0 var(--garis);
     padding:16px 12px 20px;margin-bottom:14px;
     background:
-      repeating-linear-gradient(45deg,rgba(255,216,150,.07) 0 2px,transparent 2px 52px) 0 100%/100% 15.8% no-repeat,
-      repeating-linear-gradient(-45deg,rgba(255,216,150,.07) 0 2px,transparent 2px 52px) 0 100%/100% 15.8% no-repeat,
-      linear-gradient(180deg,rgba(255,246,220,.16),rgba(255,246,220,0) 45%) 0 100%/100% 15.8% no-repeat,
+      radial-gradient(260px 64px at 14% 93%,rgba(255,196,90,.16),transparent 70%),
+      radial-gradient(260px 64px at 38% 93%,rgba(255,196,90,.13),transparent 70%),
+      radial-gradient(260px 64px at 62% 93%,rgba(255,196,90,.13),transparent 70%),
+      radial-gradient(260px 64px at 86% 93%,rgba(255,196,90,.16),transparent 70%),
+      repeating-linear-gradient(45deg,rgba(255,216,150,.10) 0 2px,transparent 2px 64px) 0 100%/100% 15.8% no-repeat,
+      repeating-linear-gradient(-45deg,rgba(255,216,150,.10) 0 2px,transparent 2px 64px) 0 100%/100% 15.8% no-repeat,
+      linear-gradient(180deg,rgba(255,246,220,.22),rgba(255,246,220,0) 45%) 0 100%/100% 15.8% no-repeat,
       linear-gradient(180deg,#2d376c 0%,#232c58 55%,#1c2347 82.8%,#e9cb7d 82.8%,#a87f2c 84%,#5d4830 84.2%,#46351f 92%,#33261a 100%);
   }
   .ruangRak::before{content:'';position:absolute;left:0;right:0;top:0;height:84%;
     background:
       radial-gradient(rgba(255,240,200,.06) 1.5px, transparent 1.6px) 0 0/22px 22px,
+      repeating-linear-gradient(115deg, rgba(255,255,255,.05) 0 2px, transparent 2px 90px),
       repeating-linear-gradient(90deg, rgba(233,203,125,.13) 0 2px, transparent 2px 190px),
+      linear-gradient(180deg, transparent 61.5%, rgba(233,203,125,.22) 61.5%, rgba(233,203,125,.22) 63%, transparent 63%),
       linear-gradient(180deg, rgba(255,226,160,.12), transparent 55%);pointer-events:none}
   .ruangRak h2{position:relative;font-size:17px;font-weight:900;letter-spacing:.8px;margin:0 2px 12px;color:#fff;text-shadow:0 2px 0 rgba(11,16,48,.8);text-align:center}
   .ruangRak h2 .kuning{color:var(--kuning)}
@@ -319,6 +325,13 @@
   .bateraiIsi{background:linear-gradient(90deg,#2fbf5f,#51e884 60%,#3fd2ff)}
   .bateraiTeks{font-size:14px;text-shadow:none;letter-spacing:.4px}
   .bateraiKepala{display:none}
+
+  /* ===== LAMPU GANTUNG RUANGAN ===== */
+  .lampuBaris{position:relative;display:flex;justify-content:space-around;margin:-4px 10px 0;pointer-events:none}
+  .lampu{width:56px;filter:drop-shadow(0 8px 12px rgba(255,190,80,.30));transform-origin:top center;animation:goyangLampu 7s ease-in-out infinite alternate}
+  .bolaLampu{animation:nyalaLampu 3.2s ease-in-out infinite}
+  @keyframes goyangLampu{from{transform:rotate(1.6deg)}to{transform:rotate(-1.6deg)}}
+  @keyframes nyalaLampu{0%,100%{opacity:1}50%{opacity:.75}}
 </style>
 </head>
 <body class="memuatAwal">
@@ -373,7 +386,13 @@
 <!-- ===== Ruangan rak miner ===== -->
 <div class="ruangRak" id="ruangRak">
   <h2>🏭 RUANG MINING — <span class="kuning">RAK KELUARGA RZX</span></h2>
-  <div class="pitaDekor">
+<div class="lampuBaris" aria-hidden="true">
+    <svg class="lampu" viewBox="0 0 60 74"><line x1="30" y1="0" x2="30" y2="15" stroke="#8a93b8" stroke-width="2.5"/><path d="M13 35 L23 15 H37 L47 35 Z" fill="#f3c96b" stroke="#a87f2c" stroke-width="2"/><circle class="bolaLampu" cx="30" cy="38" r="6" fill="#ffe9a8"/><ellipse cx="30" cy="57" rx="26" ry="12" fill="#ffca7a" opacity=".16"/><ellipse cx="30" cy="55" rx="16" ry="8" fill="#ffca7a" opacity=".22"/></svg>
+    <svg class="lampu" style="animation-delay:-2s" viewBox="0 0 60 74"><line x1="30" y1="0" x2="30" y2="15" stroke="#8a93b8" stroke-width="2.5"/><path d="M13 35 L23 15 H37 L47 35 Z" fill="#f3c96b" stroke="#a87f2c" stroke-width="2"/><circle class="bolaLampu" cx="30" cy="38" r="6" fill="#ffe9a8"/><ellipse cx="30" cy="57" rx="26" ry="12" fill="#ffca7a" opacity=".16"/><ellipse cx="30" cy="55" rx="16" ry="8" fill="#ffca7a" opacity=".22"/></svg>
+    <svg class="lampu" style="animation-delay:-4.5s" viewBox="0 0 60 74"><line x1="30" y1="0" x2="30" y2="15" stroke="#8a93b8" stroke-width="2.5"/><path d="M13 35 L23 15 H37 L47 35 Z" fill="#f3c96b" stroke="#a87f2c" stroke-width="2"/><circle class="bolaLampu" cx="30" cy="38" r="6" fill="#ffe9a8"/><ellipse cx="30" cy="57" rx="26" ry="12" fill="#ffca7a" opacity=".16"/><ellipse cx="30" cy="55" rx="16" ry="8" fill="#ffca7a" opacity=".22"/></svg>
+    <svg class="lampu" style="animation-delay:-1.2s" viewBox="0 0 60 74"><line x1="30" y1="0" x2="30" y2="15" stroke="#8a93b8" stroke-width="2.5"/><path d="M13 35 L23 15 H37 L47 35 Z" fill="#f3c96b" stroke="#a87f2c" stroke-width="2"/><circle class="bolaLampu" cx="30" cy="38" r="6" fill="#ffe9a8"/><ellipse cx="30" cy="57" rx="26" ry="12" fill="#ffca7a" opacity=".16"/><ellipse cx="30" cy="55" rx="16" ry="8" fill="#ffca7a" opacity=".22"/></svg>
+  </div>
+    <div class="pitaDekor">
     <svg class="jendela" viewBox="0 0 120 92" aria-hidden="true">
       <rect x="3" y="3" width="114" height="86" rx="9" fill="#0a1030" stroke="#46539c" stroke-width="5"/>
       <circle class="bintangKelip" cx="22" cy="20" r="1.9" fill="#ffffff"/>
