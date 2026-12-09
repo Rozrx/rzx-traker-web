@@ -346,7 +346,7 @@
   </div>
   <div class="pil">
     <div class="ikon miner">✓</div>
-    <div><div class="label">Miner Online</div><div class="nilai" id="hudOnline">…</div><div class="kaki" style="color:var(--redup)">dari 14 miner keluarga</div></div>
+    <div><div class="label">Miner Online</div><div class="nilai" id="hudOnline">…</div><div class="kaki" style="color:var(--redup)">dari 15 miner keluarga</div></div>
   </div>
   <div class="pil">
     <div class="ikon jam">◷</div>
@@ -462,7 +462,7 @@
 <div class="stat-row">
   <div class="stat"><div class="label">Total Shares Keluarga</div><div class="nilai" style="color:var(--cyan)" id="kTotalShares">…</div><div class="kaki">akumulasi semua miner</div></div>
   <div class="stat"><div class="label">Rata-rata 24 Jam Keluarga</div><div class="nilai" id="kAvg24Keluarga">…</div><div class="kaki">jumlah avg24 semua miner</div></div>
-  <div class="stat"><div class="label">Miner Online</div><div class="nilai" style="color:var(--hijau)" id="kOnlineFam">…</div><div class="kaki">dari 14 miner keluarga</div></div>
+  <div class="stat"><div class="label">Miner Online</div><div class="nilai" style="color:var(--hijau)" id="kOnlineFam">…</div><div class="kaki">dari 15 miner keluarga</div></div>
   <div class="stat"><div class="label">Miner Tercepat Saat Ini</div><div class="nilai" style="color:var(--pink)" id="kTercepat">…</div><div class="kaki" id="kTercepatHash">hashrate sesaat tertinggi</div></div>
 </div>
 
@@ -501,13 +501,14 @@ const KELUARGA = [
   {worker:'Badrih', nama:'Badrih',  rzx:12, bulu:'#f5f2ee', pola:'bercak', aksesoris:'kerudung'},
   {worker:'Baros',  nama:'Baros',   rzx:13, bulu:'#e8913a', pola:'lorek', aksesoris:'kacamata'},
   {worker:'Wowo',   nama:'Wowo',    rzx:14, bulu:'#8a7a68', pola:'lorek', aksesoris:'kopiah', gemuk:true},
+  {worker:'wiwi',   nama:'Wiwi',    rzx:15, bulu:'#e8862e', pola:'lorek', aksesoris:'kopiah'},
 ];
-const DETAK_SAJA = {AntoJr:true, Badrih:true, Baros:true, Wowo:true};
+const DETAK_SAJA = {AntoJr:true, Badrih:true, Baros:true, Wowo:true, wiwi:true};
 const SUSUNAN_RAK = [
   ['ryu-vm','vm2','adik2','adik3'],
   ['adik4','rzx6','rzx7','rzx8'],
   ['joko','mega','AntoJr'],
-  ['Badrih','Baros','Wowo'],
+  ['Badrih','Baros','Wowo','wiwi'],
 ];
 
 async function ambil(path){
