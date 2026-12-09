@@ -631,8 +631,8 @@ function avatar(k, online){
 /* ---------- Unit miner bertema per anggota (desain orisinal RZX) ---------- */
 function bilahKipas(r, warna){
   let s = '';
-  for(let i = 0; i < 5; i++){
-    s += `<path d="M0 0 Q ${0.52*r} ${-0.30*r} ${0.28*r} ${-0.82*r} Q ${-0.10*r} ${-0.44*r} 0 0 Z" fill="${warna}" opacity=".93" transform="rotate(${i*72})"/>`;
+  for(let i = 0; i < 7; i++){
+    s += `<path d="M0 0 Q ${0.52*r} ${-0.30*r} ${0.28*r} ${-0.82*r} Q ${-0.10*r} ${-0.44*r} 0 0 Z" fill="${warna}" opacity=".93" transform="rotate(${(i*360/7).toFixed(1)})"/>`;
   }
   return s;
 }
@@ -695,18 +695,35 @@ function unitSVG(k){
       <circle cx="188" cy="97" r="2.4" fill="#060927" stroke="url(#gradKabelRGB)" stroke-width="1.5"/>
       <circle cx="15" cy="103" r="2.4" fill="#060927" stroke="url(#gradKabelRGB)" stroke-width="1.5"/>
     </g>
-    <rect x="4" y="14" width="256" height="64" rx="11" fill="${shade(b,.94)}" stroke="#060927" stroke-width="3"/>
-    <rect x="10" y="19" width="244" height="9" rx="4.5" fill="#ffffff" opacity=".16"/>
+    <defs>
+      <linearGradient id="gu-${k.worker}" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="${shade(b,1.28)}"/><stop offset=".45" stop-color="${shade(b,.97)}"/><stop offset="1" stop-color="${shade(b,.68)}"/>
+      </linearGradient>
+      <radialGradient id="gf-${k.worker}">
+        <stop offset="0" stop-color="#ffffff" stop-opacity=".22"/><stop offset=".7" stop-color="#ffffff" stop-opacity=".05"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <ellipse cx="132" cy="83" rx="118" ry="4.5" fill="#000000" opacity=".18"/>
+    <rect x="4" y="14" width="256" height="64" rx="11" fill="url(#gu-${k.worker})" stroke="#060927" stroke-width="3"/>
+    <rect x="7.5" y="17.5" width="249" height="57" rx="9" fill="none" stroke="#ffffff" stroke-width="1.4" opacity=".22"/>
+    <rect x="10" y="19" width="244" height="9" rx="4.5" fill="#ffffff" opacity=".20"/>
+    <path d="M12 22 L118 22 L58 72 L12 72 Z" fill="#ffffff" opacity=".05"/>
+    <rect x="10" y="63" width="244" height="11" rx="5.5" fill="#000000" opacity=".13"/>
+    <g fill="#060927" opacity=".5"><circle cx="13" cy="23" r="2.1"/><circle cx="251" cy="23" r="2.1"/><circle cx="13" cy="69" r="2.1"/><circle cx="251" cy="69" r="2.1"/></g>
+    <g fill="#ffffff" opacity=".55"><circle cx="12.3" cy="22.3" r=".7"/><circle cx="250.3" cy="22.3" r=".7"/><circle cx="12.3" cy="68.3" r=".7"/><circle cx="250.3" cy="68.3" r=".7"/></g>
     ${lapis}
     ${ornamen}
     <g transform="translate(50,46)">
+      <circle r="29" fill="url(#gf-${k.worker})"/>
       <circle r="27" fill="#10182e" stroke="#060927" stroke-width="3"/>
+      <circle r="24.8" fill="none" stroke="#ffffff" stroke-width="1.2" opacity=".14"/>
       <circle class="ringRGB" r="23.5" fill="none" stroke="url(#gradRGB)" stroke-width="3.5"/>
       <circle r="16.5" fill="none" stroke="#2c3a5f" stroke-width="1.8"/>
       <circle r="9" fill="none" stroke="#2c3a5f" stroke-width="1.8"/>
       <path d="M-23.5 0 H23.5 M0 -23.5 V23.5 M-16.6 -16.6 L16.6 16.6 M16.6 -16.6 L-16.6 16.6" stroke="#2c3a5f" stroke-width="1.6"/>
       <g id="ufan-${k.worker}" class="kipas">${bilahKipas(21, warnaBilah)}</g>
       <circle r="5.5" fill="#060927" stroke="#46539c" stroke-width="1.8"/>
+      <circle r="2.2" fill="${warnaBilah}"/>
     </g>
     <g id="uled-${k.worker}" class="ledkedip" fill="#51e884">
       <circle cx="88" cy="24" r="8.5" opacity=".25"/>
@@ -718,8 +735,10 @@ function unitSVG(k){
       <circle class="ledMini" cx="211" cy="23.5" r="2.4" fill="#ffd23c" style="animation-delay:.45s"/>
       <circle class="ledMini" cx="222" cy="23.5" r="2.4" fill="#ff7eb0" style="animation-delay:.9s"/>
     </g>
+    <g fill="#060927" opacity=".35"><rect x="82" y="38" width="6" height="2.8" rx="1.4"/><rect x="82" y="45" width="6" height="2.8" rx="1.4"/><rect x="82" y="52" width="6" height="2.8" rx="1.4"/><rect x="82" y="59" width="6" height="2.8" rx="1.4"/></g>
     <rect x="93" y="31" width="166" height="46" rx="9" fill="#0d1330" opacity=".55"/>
     <text x="97" y="26" font-size="13" font-weight="900" fill="#ffffff" stroke="#060927" stroke-width="3" paint-order="stroke" font-family="'Segoe UI', Arial, sans-serif">${k.nama}</text>
+    <rect x="97" y="29.3" width="34" height="2.6" rx="1.3" fill="#ffd23c" opacity=".85"/>
     ${tengah}
     <text id="uhs-${k.worker}" x="163" y="43" font-size="17" font-weight="900" fill="#ffd23c" stroke="#060927" stroke-width="3.5" paint-order="stroke" font-family="'Segoe UI', Arial, sans-serif">… H/s</text>
     <text id="uavg-${k.worker}" x="224" y="58" text-anchor="end" font-size="11.5" font-weight="700" fill="#c9efff" stroke="#060927" stroke-width="2.5" paint-order="stroke" font-family="'Segoe UI', Arial, sans-serif">24j …</text>
