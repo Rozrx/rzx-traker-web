@@ -346,7 +346,7 @@
   </div>
   <div class="pil">
     <div class="ikon miner">✓</div>
-    <div><div class="label">Miner Online</div><div class="nilai" id="hudOnline">…</div><div class="kaki" style="color:var(--redup)">dari 15 miner keluarga</div></div>
+    <div><div class="label">Miner Online</div><div class="nilai" id="hudOnline">…</div><div class="kaki" style="color:var(--redup)">dari 16 miner keluarga</div></div>
   </div>
   <div class="pil">
     <div class="ikon jam">◷</div>
@@ -462,7 +462,7 @@
 <div class="stat-row">
   <div class="stat"><div class="label">Total Shares Keluarga</div><div class="nilai" style="color:var(--cyan)" id="kTotalShares">…</div><div class="kaki">akumulasi semua miner</div></div>
   <div class="stat"><div class="label">Rata-rata 24 Jam Keluarga</div><div class="nilai" id="kAvg24Keluarga">…</div><div class="kaki">jumlah avg24 semua miner</div></div>
-  <div class="stat"><div class="label">Miner Online</div><div class="nilai" style="color:var(--hijau)" id="kOnlineFam">…</div><div class="kaki">dari 15 miner keluarga</div></div>
+  <div class="stat"><div class="label">Miner Online</div><div class="nilai" style="color:var(--hijau)" id="kOnlineFam">…</div><div class="kaki">dari 16 miner keluarga</div></div>
   <div class="stat"><div class="label">Miner Tercepat Saat Ini</div><div class="nilai" style="color:var(--pink)" id="kTercepat">…</div><div class="kaki" id="kTercepatHash">hashrate sesaat tertinggi</div></div>
 </div>
 
@@ -502,12 +502,13 @@ const KELUARGA = [
   {worker:'Baros',  nama:'Baros',   rzx:13, bulu:'#e8913a', pola:'lorek', aksesoris:'kacamata'},
   {worker:'Wowo',   nama:'Wowo',    rzx:14, bulu:'#8a7a68', pola:'lorek', aksesoris:'kopiah', gemuk:true},
   {worker:'Wiwi',   nama:'Wiwi',    rzx:15, bulu:'#e8862e', pola:'lorek', aksesoris:'kopiah'},
+  {worker:'Rezoxs', nama:'Rezoxs',  rzx:16, bulu:'#d93a2b', jenis:'phoenix'},
 ];
-const DETAK_SAJA = {AntoJr:true, Badrih:true, Baros:true, Wowo:true, Wiwi:true};
+const DETAK_SAJA = {AntoJr:true, Badrih:true, Baros:true, Wowo:true, Wiwi:true, Rezoxs:true};
 const SUSUNAN_RAK = [
   ['ryu-vm','vm2','adik2','adik3'],
   ['adik4','rzx6','rzx7','rzx8'],
-  ['joko','mega','AntoJr'],
+  ['joko','mega','AntoJr','Rezoxs'],
   ['Badrih','Baros','Wowo','Wiwi'],
 ];
 
@@ -573,6 +574,21 @@ function wajahIsi(k, online){
       <path d="M26 49 q6 4 12 0 l-2 3.4 h-2.4 l-1.6 -2.6 l-1.6 2.6 h-2.4z" fill="#5a5344"/>
     </g></g>`;
   }
+  if(k.jenis === 'phoenix'){
+    return `<g class="bob" style="animation-duration:${3 + (k.rzx % 4) * .5}s;animation-delay:${(-k.rzx * .6).toFixed(1)}s"><g${redup}>
+      <path class="ekor" style="animation-duration:${(2.4 + (k.rzx % 3) * .5).toFixed(1)}s" d="M32 52 q-16 9 -25 3 q8 -3 11 -9 M32 54 q-1 10 -7 15 q9 -1 11 -9 M32 52 q16 9 25 3 q-8 -3 -11 -9" stroke="#f07f13" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+      <circle cx="32" cy="36" r="20" fill="${b}"/>
+      <path d="M22 21 q-4 -13 4 -18 q1 8 4 10 q-1 -9 4 -13 q3 6 2 12 q4 -4 6 -9 q5 7 2 15 q-11 -5 -22 3z" fill="#f5a623"/>
+      <path d="M25 20 q-1 -8 3 -11 q1 5 3 8 q0 -7 4 -10 q2 6 1 11 q-6 -3 -11 2z" fill="#f07f13"/>
+      <path d="M19 28.5 q4 -2.8 8 -.8 M45 28.5 q-4 -2.8 -8 -.8" stroke="#7c1d12" stroke-width="1.7" fill="none" stroke-linecap="round" opacity=".8"/>
+      <circle class="mata" cx="24.5" cy="35" r="2.9" fill="#14141c"/><circle class="mata" cx="39.5" cy="35" r="2.9" fill="#14141c"/>
+      <circle cx="25.4" cy="34" r=".95" fill="#fff"/><circle cx="40.4" cy="34" r=".95" fill="#fff"/>
+      <ellipse cx="17.5" cy="43" rx="4" ry="2.4" fill="#ffb03a" opacity=".6"/>
+      <ellipse cx="46.5" cy="43" rx="4" ry="2.4" fill="#ffb03a" opacity=".6"/>
+      <path d="M26 41 h12 l-6 9z" fill="#f5a623" stroke="#c47b12" stroke-width="1.2" stroke-linejoin="round"/>
+      <path d="M27.5 44.5 h9" stroke="#c47b12" stroke-width="1.2" stroke-linecap="round"/>
+    </g></g>`;
+  }
   let belakang = '', pola = '', atas = '';
   if(k.aksesoris === 'kerudung'){
     belakang = `<circle cx="32" cy="37" r="24.5" fill="#f78fb8"/><path d="M9 44 q23 9 46 0 l2 13 q-25 6 -50 0z" fill="#f78fb8"/>`;
@@ -635,6 +651,11 @@ function unitSVG(k){
     ornamen = `<path d="M92 14 v-7 a40 13 0 0 1 80 0 v7z" fill="#101014" stroke="#060927" stroke-width="2"/><rect x="92" y="10" width="80" height="4.6" fill="#efe3c2"/>`;
   } else if(k.aksesoris === 'rambut'){
     lapis = `<path d="M5 14 q-4 32 2 60 l13 0 q-5 -30 -3 -60z M259 14 q4 32 -2 60 l-13 0 q5 -30 3 -60z" fill="#e9e2f5"/>`;
+  } else if(k.jenis === 'phoenix'){
+    ornamen = `<path d="M94 15 q3 -13 11 -16 q0 8 4 11 q2 -10 10 -14 q1 9 5 13 q4 -8 12 -10 q-1 9 3 14 q6 -6 13 -6 q-4 6 -3 12 l-1 5 h-53z" fill="#f5a623" stroke="#060927" stroke-width="2"/>
+      <path d="M96 14 q2 -8 7 -11 q1 6 3 8 q2 -7 7 -9 q1 7 4 10 q-10 -3 -21 2z" fill="#f07f13"/>
+      <path d="M6 36 q-8 11 -3 23 l11 -5 q-7 -10 -5 -18z M258 36 q8 11 3 23 l-11 -5 q7 -10 5 -18z" fill="#f07f13" stroke="#060927" stroke-width="2" opacity=".95"/>
+      <path d="M12 60 q10 6 20 3 M252 60 q-10 6 -20 3" stroke="#d93a2b" stroke-width="3.4" fill="none" stroke-linecap="round"/>`;
   } else {
     ornamen = `<path d="M24 15 L31 -5 L48 12 Z M60 12 L76 -5 L84 15 Z" fill="${b}" stroke="#060927" stroke-width="2"/>
       <path d="M30 11 L33 1 L42 9 Z M66 9 L73 1 L77 11 Z" fill="#f7a8c0"/>`;
